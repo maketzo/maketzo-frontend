@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why accepting small losses is so hard in day trading</title>
+<meta name="description" content="Most blowups start as small losses that got negotiated. Here is the reframe that makes paying the stop feel like a transaction, not a failure.">
+<meta name="theme-color" content="#06070A">
+<meta property="og:title" content="A small loss is rent. A big loss is eviction.">
+<meta property="og:description" content="Most blowups start as small losses that got negotiated. Here is the reframe that makes paying the stop feel like a transaction, not a failure.">
+<meta property="og:url" content="https://maketzo.co/blog/small-loss-is-rent">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://images.unsplash.com/photo-1605239435870-67df4c54a0b3?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxyZW50JTIwZW52ZWxvcGUlMjBraXRjaGVuJTIwdGFibGV8ZW58MXwwfHx8MTc5NjEzMzcyNHww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://maketzo.co/blog/small-loss-is-rent">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A small loss is rent. A big loss is eviction.",
+  "description": "Most blowups start as small losses that got negotiated. Here is the reframe that makes paying the stop feel like a transaction, not a failure.",
+  "datePublished": "2026-12-01T14:02:16.000Z",
+  "dateModified": "2026-12-01T14:02:16.000Z",
+  "url": "https://maketzo.co/blog/small-loss-is-rent",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://maketzo.co/blog/small-loss-is-rent"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "John P."
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MAKETZO",
+    "url": "https://maketzo.co",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://maketzo.co/assets/logo-mark.png"
+    }
+  },
+  "image": "https://images.unsplash.com/photo-1605239435870-67df4c54a0b3?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxyZW50JTIwZW52ZWxvcGUlMjBraXRjaGVuJTIwdGFibGV8ZW58MXwwfHx8MTc5NjEzMzcyNHww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=crop"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maketzo.co/assets/css/tokens.css">
+<link rel="stylesheet" href="https://maketzo.co/assets/css/components.css">
+<link rel="stylesheet" href="https://maketzo.co/assets/css/audio-player.css?v=11">
+<script src="https://maketzo.co/assets/js/mkt-analytics.js?v=21" defer></script>
+<script src="https://maketzo.co/assets/js/newsletter.js?v=4" defer></script>
+<script src="https://maketzo.co/assets/js/mkt-consent.js?v=2" defer></script>
+<script src="https://maketzo.co/assets/js/motion-rest.js?v=1" defer></script>
+<script src="https://maketzo.co/assets/js/checkout.js?v=10" defer></script>
+<script src="https://maketzo.co/assets/js/phone-bar.js?v=2" defer></script>
+<script src="https://maketzo.co/assets/js/support-chat.js?v=1" defer></script>
+<script src="https://maketzo.co/assets/js/audio-player.js?v=11" defer></script>
+<style>
+/* ════════════════════════════════════════════════════════════════
+   All of the following CSS is a verbatim clone of the inline <style>
+   block from maketzo-frontend/why.html (lines 24-261). Per
+   memory/feedback-detail-page-css-inline.md, page-layout CSS is
+   intentionally inline per-page rather than centralized in
+   components.css — every new detail page must clone this block whole.
+   ════════════════════════════════════════════════════════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-y: scroll; }
+body { background: var(--mk-surface-page); color: var(--mk-text-primary); font-family: var(--mk-font-sans); font-size: var(--mk-text-md); line-height: var(--mk-lead-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+em, i { font-style: italic; }
+strong { color: var(--mk-text-primary); font-weight: 600; }
+
+.mobile-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.6); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity var(--mk-dur-med), visibility 0s linear var(--mk-dur-med); /* closed: not drawn, so its blur never runs under the page (Ed's fans, 2026-11-10) */ }
+.mobile-overlay.open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity var(--mk-dur-med); }
+.mobile-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(320px, 88%); background: var(--mk-surface-base); border-left: var(--mk-border-soft); padding: 80px 28px 28px; transform: translateX(100%); transition: transform var(--mk-dur-med) var(--mk-ease-out); display: flex; flex-direction: column; gap: 20px; }
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-links li { padding: 12px 0; border-bottom: var(--mk-border-hairline); }
+.mobile-drawer-links a { font-family: var(--mk-font-display); font-size: var(--mk-display-md); letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); }
+.mobile-drawer-cta { display: inline-flex; align-items: center; justify-content: center; background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); font-family: var(--mk-font-sans); font-weight: 600; font-size: var(--mk-text-sm); letter-spacing: var(--mk-track-cap); text-transform: uppercase; padding: 14px 22px; border: 1px solid rgba(0,0,0,.18); border-radius: var(--mk-radius-button); cursor: pointer; margin-top: auto; }
+
+#mainNav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(6,7,10,.92); /* no backdrop blur: it re-blurred the bar on every frame of a scroll (Ed's fans, 2026-11-10); near solid, as the app's top bar since 2026-06-01 */ border-bottom: 1px solid rgba(212,175,55,.12); transition: border-color var(--mk-dur-snap); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 32px 14px 64px; }
+.nav-logo.mk-brand-lockup { --mk-brand-lockup-mark-h: 44px; --mk-brand-lockup-wordmark-h: 22px; --mk-brand-lockup-gap: 10px; }
+.nav-links { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
+.nav-links > li > a:not(.nav-login-btn) { font-size: var(--mk-text-sm); color: var(--mk-text-secondary); font-weight: 500; letter-spacing: 0.02em; transition: color var(--mk-dur-fast); }
+.nav-links > li > a:not(.nav-login-btn):hover { color: var(--mk-text-primary); }
+.nav-links > li > a[aria-current="page"] { color: var(--mk-brand); }
+.nav-login-btn { display: inline-flex; align-items: center; font-size: var(--mk-text-sm); font-weight: 600; letter-spacing: var(--mk-track-cap); text-transform: uppercase; padding: 7px 14px; color: var(--mk-text-secondary); border: 1px solid var(--mk-smoke-700); border-radius: var(--mk-radius-button); transition: color var(--mk-dur-fast), border-color var(--mk-dur-fast), background var(--mk-dur-fast); }
+.nav-login-btn:hover { color: var(--mk-text-primary); border-color: var(--mk-smoke-600); background: rgba(255,255,255,.03); }
+.nav-auth-in { display: none; }
+html.mkt-auth .nav-auth-out { display: none; }
+html.mkt-auth .nav-auth-in { display: inline; }
+html.mkt-auth .nav-links li:has(.nav-cta){display:none;}
+html.mkt-auth .mobile-drawer-cta{display:none;}
+html.mkt-auth .nav-login-btn{background:var(--mk-gold-gradient);color:var(--mk-text-on-gold);border-color:rgba(0,0,0,.18);}
+html.mkt-auth .nav-login-btn:hover{color:var(--mk-text-on-gold);background:var(--mk-gold-gradient);border-color:rgba(0,0,0,.18);transform:translateY(-1px);box-shadow:var(--mk-glow-gold-sm);}
+.nav-cta { display: inline-flex; align-items: center; justify-content: center; font-family: var(--mk-font-sans); font-size: var(--mk-text-sm); font-weight: 600; letter-spacing: var(--mk-track-cap); text-transform: uppercase; padding: 7px 14px; border: 1px solid rgba(0,0,0,.18); border-radius: var(--mk-radius-button); cursor: pointer; background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); transition: transform var(--mk-dur-snap), box-shadow var(--mk-dur-snap); white-space: nowrap; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: var(--mk-glow-gold-sm); }
+.hamburger { display: none; background: transparent; border: 0; padding: 8px; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--mk-text-primary); transition: transform var(--mk-dur-snap), opacity var(--mk-dur-snap); }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+@media (max-width: 900px) { #mainNav { padding: 12px 20px; gap: 16px; } .nav-links { display: none; } .hamburger { display: flex; } }
+/* The nav on one line at every width (Ed, 2026-10-16: it wrapped at about 1024px). The full bar fits from 1024px, so below that the menu button takes over (it was 900px, which left 901-1140 wrapping); items never break, and the bar tightens up to 1180px. */
+.nav-links > li > a{white-space:nowrap}
+@media (max-width:1180px){#mainNav{padding-left:28px;padding-right:24px;gap:16px}.nav-links{gap:18px}}
+@media (max-width:1023px){#mainNav{padding:12px 20px;gap:16px}.nav-links{display:none}.hamburger{display:flex}}
+
+.btn-primary, .btn-secondary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--mk-font-sans); font-size: var(--mk-text-sm); font-weight: 600; letter-spacing: var(--mk-track-cap); text-transform: uppercase; padding: 12px 22px; border-radius: var(--mk-radius-button); border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform var(--mk-dur-snap), box-shadow var(--mk-dur-snap), background var(--mk-dur-snap), border-color var(--mk-dur-snap), color var(--mk-dur-snap); }
+.btn-primary { background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); border-color: rgba(0,0,0,.18); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: var(--mk-glow-gold-md); color: var(--mk-text-on-gold); }
+
+.section { position: relative; z-index: 1; padding: 88px 0; background: var(--mk-surface-page); }
+.section.section-dark { background: var(--mk-surface-base); }
+.section-inner { max-width: var(--mk-container-marketing); margin: 0 auto; padding: 0 32px; }
+.section-eyebrow { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-brand); text-align: center; margin-bottom: 14px; }
+.section-title { font-family: var(--mk-font-display); font-size: clamp(2rem, 4.5vw, 3.4rem); letter-spacing: var(--mk-track-display); line-height: 1.04; text-transform: uppercase; text-align: center; margin-bottom: 18px; font-weight: 400; }
+.section-title em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+hr.mk-rule-gold, hr.mk-rule-gold--bold { margin: 0 auto; max-width: 1180px; }
+
+.mk-cta-repeat { display: none; }
+@media (max-width: 600px) { .mk-cta-repeat { display: flex; justify-content: center; margin: 36px auto 0; padding: 0 16px; } .mk-cta-repeat .btn-primary { width: 100%; max-width: 320px; padding: 16px 24px; font-size: var(--mk-text-md); } }
+
+/* End-of-post CTA section (cloned from why.html's .final-cta-section). */
+.final-cta-section { padding: 96px 0; background: var(--mk-obsidian-950); text-align: center; border-top: var(--mk-border-hairline); }
+.final-cta-eyebrow { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-brand); margin-bottom: 18px; }
+.final-cta-title { font-family: var(--mk-font-display); font-size: clamp(2.2rem, 4.6vw, 3.2rem); letter-spacing: var(--mk-track-display); line-height: 1.04; text-transform: uppercase; font-weight: 400; margin-bottom: 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+.final-cta-title em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.final-cta-sub { font-size: var(--mk-text-lg); color: var(--mk-text-secondary); max-width: 600px; margin: 0 auto 36px; line-height: var(--mk-lead-body); }
+.final-cta-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.final-cta-note { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: 0.04em; color: var(--mk-text-tertiary); }
+
+.page-hero { position: relative; z-index: 1; padding: 152px 0 80px; background: var(--mk-obsidian-950); text-align: center; border-bottom: var(--mk-border-hairline); }
+.page-hero-inner { max-width: 820px; margin: 0 auto; padding: 0 32px; }
+.page-hero-eyebrow { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-brand); margin-bottom: 18px; }
+.page-hero-title { font-family: var(--mk-font-display); font-size: clamp(2.4rem, 5.4vw, 4rem); letter-spacing: var(--mk-track-display); line-height: 1.04; text-transform: uppercase; font-weight: 400; margin-bottom: 28px; }
+.page-hero-title em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-hero-sub { font-size: var(--mk-text-lg); color: var(--mk-text-secondary); line-height: var(--mk-lead-body); max-width: 720px; margin: 0 auto; }
+
+.prose-wrap { max-width: 660px; margin: 0 auto; }
+.prose-wrap h2, .prose-wrap h3 { font-family: var(--mk-font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); font-weight: 400; line-height: 1.08; margin: 44px 0 18px; }
+.prose-wrap h2 em, .prose-wrap h3 em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prose-wrap p { font-size: var(--mk-text-md); color: var(--mk-text-secondary); line-height: var(--mk-lead-body); margin-bottom: 18px; }
+.prose-wrap p strong { color: var(--mk-text-primary); }
+.prose-wrap .mk-gold { background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prose-wrap p:last-child { margin-bottom: 0; }
+.prose-wrap ul, .prose-wrap ol { padding-left: 24px; margin-bottom: 18px; color: var(--mk-text-secondary); list-style: revert; }
+.prose-wrap ul li, .prose-wrap ol li { margin-bottom: 10px; line-height: var(--mk-lead-body); }
+.prose-wrap .section-eyebrow { text-align: left; margin-top: 40px; }
+.pull-quote { margin: 56px 0; padding: 40px 44px; background: linear-gradient(135deg, rgba(212,175,55,.06), transparent 60%), var(--mk-surface-raised); border-left: 3px solid var(--mk-brand); border-radius: var(--mk-radius-card); font-family: var(--mk-font-display); font-size: clamp(1.4rem, 2.6vw, 1.8rem); line-height: 1.18; letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); }
+.pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairline); padding: 56px 0 28px; }
+.footer-inner { max-width: var(--mk-container-marketing); margin: 0 auto; padding: 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 32px; padding-bottom: 32px; border-bottom: var(--mk-border-hairline); }
+.footer-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 12px; }
+.footer-logo-wrap .mk-brand-lockup { --mk-brand-lockup-mark-h: 40px; --mk-brand-lockup-wordmark-h: 20px; }
+.footer-tagline { font-size: var(--mk-text-sm); color: var(--mk-text-tertiary); line-height: var(--mk-lead-body); max-width: 360px; }
+.footer-tagline strong { display: block; color: var(--mk-text-primary); margin-bottom: 4px; }
+.footer-col-title { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-brand); margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; padding: 0; }
+.footer-links a { font-size: var(--mk-text-sm); color: var(--mk-text-secondary); transition: color var(--mk-dur-fast); }
+.footer-links a:hover { color: var(--mk-text-primary); }
+.footer-bottom { display: flex; flex-direction: column; gap: 10px; }
+.footer-copy { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: 0.04em; color: var(--mk-text-tertiary); }
+.footer-disclaimer { font-size: var(--mk-text-xs); color: var(--mk-text-tertiary); line-height: var(--mk-lead-body); max-width: 900px; }
+@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ── Blog-specific additions (NOT in why.html) ──────────────── */
+.blog-byline-strip { display: inline-flex; align-items: center; gap: 14px; font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); color: var(--mk-text-tertiary); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; margin-top: 28px; }
+.blog-byline-strip .dot { color: var(--mk-text-tertiary); opacity: 0.5; }
+.blog-byline-wrap { text-align: center; }
+/* Compact share button placed on its own centered line below the byline.
+   Gold-bordered by default so it reads as a real action (not invisible
+   until hover), brighter gold on hover. */
+.blog-share-mini-wrap { text-align: center; margin-top: 18px; }
+.blog-share-mini { display: inline-flex; }
+.blog-share-mini .mk-share__trigger {
+  padding: 6px; border-radius: 999px; border: 1px solid var(--mk-brand); background: rgba(212,175,55,.08);
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  color: var(--mk-brand);
+  transition: background var(--mk-dur-fast), transform var(--mk-dur-snap), box-shadow var(--mk-dur-snap);
+}
+.blog-share-mini .mk-share__trigger:hover { background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); transform: translateY(-1px); box-shadow: var(--mk-glow-gold-sm); }
+.blog-share-mini .mk-share__trigger span { display: none; }
+.blog-share-mini .mk-share__icon { width: 15px; height: 15px; fill: currentColor; }
+/* Magazine-style floated hero with feathered edges that blend the image
+   into the dark page background. No tilt — pseudo-element radial overlay
+   approach (paints a transparent-center → page-bg edge gradient OVER the
+   image) for maximum browser reliability. CSS mask-image is unreliable
+   across rendering engines; this approach works everywhere. */
+/* Shared figure base — both the hero and the mid-article image use this. The
+   placement modifier (-left / -right / -full) is chosen per-post so layout
+   varies across the feed instead of every post floating right in the same spot. */
+.blog-fig { position: relative; aspect-ratio: 4/3; overflow: visible; }
+.blog-fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: drop-shadow(0 20px 48px rgba(0,0,0,0.65));
+}
+.blog-fig::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 75% at center, transparent 40%, var(--mk-surface-page) 95%);
+  /* Page background fades INTO the image edges, creating the feather illusion. */
+}
+.blog-fig-right { float: right; width: 46%; max-width: 400px; margin: 6px 0 28px 36px; }
+.blog-fig-left  { float: left;  width: 46%; max-width: 400px; margin: 6px 36px 28px 0; }
+.blog-fig-full  { float: none; width: 100%; max-width: 660px; margin: 40px auto; aspect-ratio: 16/9; }
+@media (max-width: 720px) {
+  .blog-fig-right, .blog-fig-left, .blog-fig-full { float: none; width: 100%; max-width: none; margin: 0 0 28px; aspect-ratio: 4/3; }
+}
+.blog-fig-clear { clear: both; }
+/* Author-placed inline images (editor "Insert image"). Distinct from .blog-fig:
+   rendered at NATURAL aspect (no crop, no edge-feather) since these are content
+   images / graphics, not decorative Unsplash heroes. */
+.blog-embed { margin: 28px 0; max-width: 100%; }
+.blog-embed img { display: block; width: 100%; height: auto; border-radius: var(--mk-radius-card); }
+.blog-embed-left { float: left; width: 46%; max-width: 400px; margin: 6px 36px 20px 0; }
+.blog-embed-right { float: right; width: 46%; max-width: 400px; margin: 6px 0 20px 36px; }
+.blog-embed-full { float: none; width: 100%; max-width: 660px; margin: 32px auto; }
+.blog-embed figcaption { font-size: var(--mk-text-sm); color: var(--mk-text-tertiary); text-align: center; padding-top: 10px; line-height: var(--mk-lead-body); }
+@media (max-width: 720px) { .blog-embed-left, .blog-embed-right, .blog-embed-full { float: none; width: 100%; max-width: none; margin: 0 0 24px; } }
+.blog-prose-clear::after { content: ''; display: block; clear: both; }
+.blog-author-card { display: flex; gap: 20px; align-items: center; max-width: 660px; margin: 0 auto; padding-top: 32px; border-top: var(--mk-border-hairline); }
+.blog-author-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.blog-author-name { font-family: var(--mk-font-display); font-size: var(--mk-display-md); letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); margin-bottom: 4px; }
+.blog-author-bio { font-size: var(--mk-text-sm); color: var(--mk-text-tertiary); line-height: var(--mk-lead-body); }
+.blog-credit { max-width: 660px; margin: 28px auto 0; font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); color: var(--mk-text-tertiary); letter-spacing: 0.04em; text-align: center; opacity: 0.7; }
+.blog-credit a { color: inherit; text-decoration: underline; }
+.blog-share-section { padding: 24px 0 48px; background: var(--mk-obsidian-950); text-align: center; }
+.blog-share-section .section-eyebrow { margin-top: 0; }
+.blog-share-section .section-title { margin: 0 auto 18px; }
+.final-cta-section { padding-bottom: 36px !important; }
+
+/* Back-to-index navigation: small chip near the top of the post (above
+   the title) so the reader sees they're inside a collection, plus a
+   bigger "Browse all posts" card at the end of the body before the CTA. */
+.blog-back-strip { max-width: 820px; margin: 0 auto; padding: 16px 32px 0; }
+.blog-back-strip--bottom { max-width: 820px; margin: 56px auto 0; padding: 0 32px; text-align: center; }
+.blog-back-link { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--mk-smoke-800, #1a1a1a); border: 1px solid var(--mk-smoke-700); border-radius: var(--mk-radius-button); font-family: var(--mk-font-mono); font-size: var(--mk-mono-sm, .8125rem); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-text-primary); font-weight: 500; transition: background var(--mk-dur-fast), border-color var(--mk-dur-fast), transform var(--mk-dur-fast); }
+.blog-back-link:hover { background: var(--mk-smoke-700); border-color: var(--mk-smoke-600, #444); transform: translateY(-1px); }
+.blog-browse-more { display: block; max-width: 660px; margin: 64px auto 0; padding: 36px 32px; text-align: center; background: linear-gradient(135deg, rgba(212,175,55,.04), transparent 70%); border: 1px solid rgba(212,175,55,.18); border-radius: var(--mk-radius-card); transition: border-color var(--mk-dur-fast), background var(--mk-dur-fast); }
+.blog-browse-more:hover { border-color: rgba(212,175,55,.4); background: linear-gradient(135deg, rgba(212,175,55,.08), transparent 70%); }
+.blog-browse-more-eyebrow { font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-brand); margin-bottom: 12px; }
+.blog-browse-more-title { font-family: var(--mk-font-display); font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.1; letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); margin-bottom: 8px; }
+.blog-browse-more-arrow { font-family: var(--mk-font-mono); font-size: var(--mk-text-sm); color: var(--mk-brand); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; }
+</style>
+<style id="blog-layout">
+.page-hero { padding: 100px 0 30px; }
+.blog-back-wrap { margin: 0 0 18px; }
+.blog-back-wrap .blog-back-link { padding: 10px 4px; background: none; border: 0; border-radius: 0; font-family: var(--mk-font-mono); font-size: var(--mk-mono-xs); letter-spacing: var(--mk-track-eyebrow); text-transform: uppercase; color: var(--mk-text-tertiary); }
+.blog-back-wrap .blog-back-link:hover { background: none; color: var(--mk-text-primary); transform: none; }
+.page-hero-title { margin-bottom: 18px; }
+.page-hero-inner .blog-byline-wrap, .page-hero-inner .blog-share-mini-wrap { display: inline-flex; align-items: center; height: 40px; vertical-align: top; margin-top: 20px; }
+.page-hero-inner .blog-share-mini-wrap { margin-left: 14px; }
+.page-hero-inner .blog-byline-strip { margin-top: 0; }
+.blog-share-mini .mk-share__trigger { width: 40px; height: 40px; }
+.section.blog-article { padding: 36px 0 28px; }
+.blog-article .prose-wrap, .blog-article .blog-author-card, .blog-article .blog-credit { max-width: 620px; }
+.blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 17px; line-height: 1.65; }
+.blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow) { margin-bottom: 20px; }
+.blog-article .prose-wrap .prose-wrap a { color: var(--mk-brand); text-decoration: underline; text-underline-offset: 3px; }
+.blog-article .prose-wrap .prose-wrap a:hover { color: var(--mk-text-primary); }
+.blog-article .prose-wrap .section-eyebrow { text-align: left; margin: 44px 0 8px; }
+.blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
+.blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
+.blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
+.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+.blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
+.blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
+.blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
+/* A photo that opens its own section keeps the title beside it. Only an image from the section before gets cleared. */
+.blog-article .prose-wrap > .prose-wrap > figure + h2, .blog-article .prose-wrap > .prose-wrap > figure + .section-eyebrow + h2 { clear: none; }
+/* A real screen of the app (lib/guide-shots.js). Never cropped or feathered the way a stock photo is, and no frame of its own. */
+.blog-article .blog-shot { margin: 28px 0 32px; }
+.blog-article .blog-shot a { display: block; }
+.blog-article .blog-shot img { display: block; width: 100%; height: auto; }
+.blog-article .blog-shot a:hover img { opacity: 0.92; }
+.blog-article .blog-shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--mk-text-tertiary); }
+.blog-article .blog-shot-right { float: right; width: 46%; max-width: 400px; margin: 6px 0 20px 28px; }
+.blog-article .blog-shot-left { float: left; width: 46%; max-width: 400px; margin: 6px 28px 20px 0; }
+@media (max-width: 720px) {
+  .blog-article .blog-shot-right, .blog-article .blog-shot-left { float: none; width: 100%; max-width: none; margin: 20px 0 24px; }
+}
+.blog-article .blog-author-card { margin-top: 36px; padding-top: 24px; }
+.blog-share-row { max-width: 620px; margin: 24px auto 0; padding-top: 24px; border-top: var(--mk-border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.blog-share-row .blog-share-row__ask { margin: 0; font-family: var(--mk-font-display); font-size: 1.5rem; line-height: 1; letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-share-row .mk-share { display: inline-flex; }
+.blog-share-row .mk-share__trigger { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--mk-brand); border-radius: var(--mk-radius-button); background: rgba(212,175,55,.06); color: var(--mk-brand); font-family: var(--mk-font-sans); font-size: var(--mk-text-sm); font-weight: 600; letter-spacing: var(--mk-track-cap); text-transform: uppercase; cursor: pointer; transition: background var(--mk-dur-fast), color var(--mk-dur-fast); }
+.blog-share-row .mk-share__trigger:hover { background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); }
+.blog-share-row .mk-share__icon { width: 16px; height: 16px; fill: currentColor; }
+.blog-article .blog-credit { margin: 28px auto 0; text-align: left; }
+.final-cta-section { padding: 40px 0 44px !important; }
+.final-cta-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.final-cta-sub { margin-bottom: 28px; }
+@media (max-width: 720px) {
+  .page-hero { padding: 92px 0 24px; }
+  .page-hero-inner, .section-inner { padding-left: 20px; padding-right: 20px; }
+  .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
+  .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
+  .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .final-cta-section { padding: 32px 20px 36px !important; }
+}
+</style>
+<!-- Image lightbox. Root-relative on purpose, unlike the absolute asset URLs above:
+     that lets dev.maketzo.co and staging.maketzo.co serve their own copy so the
+     feature is QA-able on a tier. Cost is the admin post-preview (rendered from the
+     api origin) not loading it, which is a preview-only gap. Loaded last so it wins
+     any tie with the inline <style> block. -->
+<link rel="stylesheet" href="/assets/css/lightbox.css?v=2">
+<script src="/assets/js/lightbox.js?v=1" defer></script>
+<script>try{if(document.cookie.indexOf('mkt_csrf=')>-1)document.documentElement.classList.add('mkt-auth');}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/blog-keep-reading.css?v=2">
+</head>
+<body>
+
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeDrawer()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <ul class="mobile-drawer-links">
+    <li><a href="https://maketzo.co/journal" onclick="closeDrawer()">Journal</a></li>
+    <li><a href="https://maketzo.co/system" onclick="closeDrawer()">The System</a></li>
+    <li><a href="https://maketzo.co/focus" onclick="closeDrawer()">Focus Room</a></li>
+    <li><a href="https://maketzo.co/tools" onclick="closeDrawer()">Free Tools</a></li>
+    <li><a href="https://maketzo.co/blog" onclick="closeDrawer()">Blog</a></li>
+    <li><a href="https://maketzo.co/pricing" onclick="closeDrawer()">Pricing</a></li>
+    <li><a href="https://maketzo.co/app" onclick="closeDrawer()"><span class="nav-auth-out">Log In</span><span class="nav-auth-in">LAUNCH</span></a></li>
+  </ul>
+  <button class="mobile-drawer-cta" onclick="handleCheckout('pro',{preventDefault:()=>{},currentTarget:null});closeDrawer()">Start Free Trial &rarr;</button>
+</div>
+
+<nav id="mainNav">
+  <a href="https://maketzo.co" class="nav-logo mk-brand-lockup">
+    <img class="mk-brand-lockup__mark" src="https://maketzo.co/assets/logo-mark.png" alt="">
+    <img class="mk-brand-lockup__wordmark" src="https://maketzo.co/assets/logo-wordmark.png" alt="MAKETZO">
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://maketzo.co/journal">Journal</a></li>
+    <li><a href="https://maketzo.co/system">The System</a></li>
+    <li><a href="https://maketzo.co/focus">Focus Room</a></li>
+    <li><a href="https://maketzo.co/tools">Free Tools</a></li>
+    <li><a href="https://maketzo.co/blog" aria-current="page">Blog</a></li>
+    <li><a href="https://maketzo.co/pricing">Pricing</a></li>
+    <li><a href="https://maketzo.co/app" class="nav-login-btn"><span class="nav-auth-out">Log In</span><span class="nav-auth-in">LAUNCH</span></a></li>
+    <li><button class="nav-cta" onclick="handleCheckout('pro',event)">Start Free Trial</button></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Article header — uses the design-system .page-hero pattern from /why -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="blog-back-wrap"><a class="blog-back-link" href="/blog">&larr; All posts</a></p>
+    <p class="page-hero-eyebrow">RISK</p>
+    <h1 class="page-hero-title">A small loss is rent. A big loss is eviction.</h1>
+    <p class="page-hero-sub">The trader who lasts is the one who pays the stop like a bill, not the one who argues with it until the account is gone.</p>
+    <div class="blog-byline-wrap"><span class="blog-byline-strip">John P. <span class="dot">&middot;</span> Tue Dec 01</span></div><div class="blog-share-mini-wrap"><span class="mk-share blog-share-mini">
+    <button class="mk-share__trigger" type="button" data-share-source="blog-small-loss-is-rent-byline" data-share-title="A small loss is rent. A big loss is eviction." data-share-url="https://maketzo.co/blog/small-loss-is-rent" data-share-text="The trader who lasts is the one who pays the stop like a bill, not the one who argues with it until the account is gone." data-share-subject="A small loss is rent. A big loss is eviction." aria-haspopup="dialog" aria-label="Share this post">
+      <svg class="mk-share__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+      <span>Share</span>
+    </button>
+  </span></div>
+  </div>
+</section>
+
+<hr class="mk-rule-gold">
+
+<!-- Article body — wraps Claude's bodyHtml in a section + prose-wrap so
+     design-system typography (paragraphs, h2, .pull-quote, lists) all
+     resolve through components.css. Both images sit inside the body
+     (placeFigures): the story opens the post. -->
+<section class="section blog-article">
+  <div class="section-inner">
+    <div class="prose-wrap blog-prose-clear">
+      <div class="prose-wrap">
+  <p>Picture a trader who calls his stops &quot;rent payments.&quot; Every morning before the open, he writes a number on an index card: what he is willing to pay to be in the game that day. If the day takes it, the rent is paid. He closes the platform and goes for a walk.</p>
+  <p>Most trading content sells the trade or the setup. Almost nobody sells the cost of staying in, and the trader still here in five years is the one who paid it on time.</p>
+  <p><strong>A small loss is rent. A big loss is eviction.</strong> Your entries determine what you might earn. Your exits determine whether you get to keep trading.</p>
+</div>
+
+<figure class="blog-fig blog-fig-full"><img src="https://images.unsplash.com/photo-1605239435870-67df4c54a0b3?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxyZW50JTIwZW52ZWxvcGUlMjBraXRjaGVuJTIwdGFibGV8ZW58MXwwfHx8MTc5NjEzMzcyNHww&amp;ixlib=rb-4.1.0&amp;w=1600&amp;q=80&amp;fm=jpg&amp;fit=crop" alt="brown ceramic mug on round table"></figure><div class="prose-wrap">
+  <p class="section-eyebrow">THE NEGOTIATION</p>
+  <h2 class="section-title">The moment a loss stops being small</h2>
+  <p>A loss stops being small the second you start negotiating with it. The stock runs through your stop, and you tell yourself the fill was bad, the wick was fake, or the next five cents will tell you. That is not analysis. It is hoping the stop didn't count.</p>
+  <p>The negotiation has a feel, and you know it.</p>
+  <p>Your mouse hovers over the exit button and does not click. Your chest tightens. You open the Level 2 you were not looking at thirty seconds ago. You scroll for someone else's take on the name.</p>
+  <p>None of that is trading. All of it is eviction defense.</p>
+  <blockquote class="pull-quote">A small loss is a complete sentence. A big loss is a sentence that started small and got negotiated into a paragraph.</blockquote>
+  <p>The loss that sinks an account is rarely one that was big on entry. It is usually a small loss that got reopened: the trader took a 1R hit, refused to pay it, and watched it become 4R while shopping for a reason not to.</p>
+  <p>Not every big loss is a negotiated one. A halt, a gap through your stop or a thin book can fill you well past your number, especially in a low float. <strong>You cannot always control what a loss ends up costing. You can control whether you make the risk larger after you're in.</strong></p>
+</div>
+
+<div class="prose-wrap"><figure class="blog-fig blog-fig-left"><img src="https://images.unsplash.com/photo-1788550524007-f52e0bacd630?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxqaXUlMjBqaXRzdSUyMGdpJTIwZm9sZGVkfGVufDF8MHx8fDE3OTYxMzM3MjR8MA&amp;ixlib=rb-4.1.0&amp;w=1600&amp;q=80&amp;fm=jpg&amp;fit=crop" alt="A person in a white gi kneeling on a black mat in a gym" loading="lazy" decoding="async"></figure>
+  <p class="section-eyebrow">HOW YOU DESTROY YOUR OWN EDGE</p>
+  <h2 class="section-title">What the expectancy formula actually measures</h2>
+  <p>You have seen the formula: win rate times average win, minus loss rate times average loss. It gives the average result per trade if every input holds. It measures two things at once, the strategy and your execution of it, and it is a hypothesis about your trading, not a promise.</p>
+  <p>Here is an illustrative example. Same strategy, a 50% win rate, a $150 average winner:</p>
+  <ul><li><strong>Stops respected:</strong> half your trades lose the planned $100. That's $75 minus $50, or <strong>+$25 per trade</strong>.</li><li><strong>Stops negotiated:</strong> your average loss drifts to $200. That's $75 minus $100, or <strong>-$25 per trade</strong>.</li></ul>
+  <p>Identical win rate, identical winners, before commissions and fees. Only the average loss changed. <strong>You didn't lose your edge because the market changed. You lost it because you changed the terms of your trades.</strong></p>
+  <p>Your edge on paper assumes you will honor your risk in practice. To test that, put your actual average loss next to the risk you planned per trade, and if it runs higher, sort the gap into losses a halt or gap caused and losses where you moved the stop.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">THE DISCIPLINE OF TAPPING</p>
+  <h2 class="section-title">In the training room, you tap</h2>
+  <p>In jiu jitsu, nobody who lasts refuses to tap. The blue belts who argue with armbars become the blue belts who show up to class in a sling, and then the ones who stop showing up. <strong>The tap is how you buy tomorrow's roll.</strong></p>
+  <p>Trading is the same shape. The stop is how you buy tomorrow's trade. Pay a planned 0.5R and you come back for the next setup with a clear head and a working account. Refuse, and you spend the next three hours trying to win it back with the account you were trying to protect.</p>
+  <blockquote class="pull-quote">The experienced practitioner doesn't confuse tapping with weakness. They know what refusing to tap could cost.</blockquote>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">SAME SETUP. DIFFERENT BEHAVIOR.</p>
+  <h2 class="section-title">Two traders, one chart</h2>
+  <p>Picture two traders in the same low float at the same moment. Both get long on the first push off the opening range, both watch the move stall and pull back into their entry, and both have a stop fifteen cents below.</p>
+  <p>Trader A pays. The stop hits and he is out, logged in one sentence: paid rent on a failed push. Maybe the next setup runs and he is green by lunch, or maybe it fails and he finishes red on losses he planned. Either way, his account and his head are intact for tomorrow.</p>
+  <p>Trader B negotiates. He cancels the stop to give it a little more room, the stock goes another twenty cents against him, and he adds because he needs it to work. He is down 3R on a trade that should have cost 1R, and he starts tomorrow trading smaller because he has to.</p>
+  <p>Sometimes Trader B gets lucky. The stock comes back and he finishes greener than Trader A. <strong>That may be the most dangerous outcome of all: the market just paid him for the behavior that can end his account.</strong></p>
+  <p>Same chart, same setup, same stop on entry. The only difference was the decision at the stop, and that is what deserves the grade, not the day's P&amp;L.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">THE NON-NEGOTIABLE</p>
+  <h2 class="section-title">Make the decision before the decision gets hard</h2>
+  <p><strong>The MAKETZO Protocol: Pay the Rent.</strong> Your next session has one assignment, to honor the risk you agreed to before you entered.</p>
+  <ol><li><strong>Before the open:</strong> write down your maximum risk per trade and your maximum loss for the day, from your own written rules.</li><li><strong>Before the entry:</strong> know the price that proves the trade wrong, and size so that price costs what you wrote down.</li><li><strong>When the stop hits:</strong> execute. No widening it, no averaging down, no negotiation.</li><li><strong>After the session:</strong> judge whether you kept your rules separately from your P&amp;L. That is what the discipline grade on every trade in the <a href="/journal">MAKETZO journal</a> is for.</li></ol>
+  <p>A disciplined red day is not a failed day. A small exit that broke your plan isn't a disciplined one either.</p>
+  <p>Write those numbers while you are calm, with nothing to recover and no position on the screen asking you to defend it. The trader who writes the rules before the open and the trader staring at an unrealized loss are not in the same state. The first is protecting a business. The second is protecting an ego.</p>
+  <p>That is what the <a href="/focus">Morning Lock-In</a> in MAKETZO is for: you sign the day's rules before the first order, before the market gives you a reason to break them. As you enter your P&amp;L during the day, COACH SAYS tells you when you're nearing the limits you set.</p>
+<figure class="blog-shot blog-shot-full"><a href="/focus" data-cta-source="guide-screen-todays-pick" data-cta-target="focus"><img src="/assets/guides/todays-pick.webp?v=3" alt="The MAKETZO Lock-In recommending an A+ Only Day, the highest bar, for a fresh session." width="1704" height="514" loading="lazy" decoding="async"></a><figcaption>The Lock-In suggests what kind of day to trade. Then you sign the rules for it.</figcaption></figure>
+  <p>A small loss is rent, the price of trading tomorrow. A big loss is eviction, and it almost always starts as rent you refused to pay.</p>
+  <p>Pay the rent. Keep the account. Come back tomorrow.</p>
+</div>
+      <div class="blog-fig-clear" aria-hidden="true"></div>
+      <p class="blog-credit">Photo by Mark Farías on Unsplash &middot; Photo by Daniel Delgado on Unsplash</p>
+      <aside class="blog-author-card">
+        
+        <div>
+          <p class="blog-author-name">Written by John P.</p>
+          <p class="blog-author-bio">Day Trader. 5 years experience with Large and Small Cap Stocks. BJJ Brown Belt.</p>
+        </div>
+      </aside>
+      <div class="blog-share-row">
+        <p class="blog-share-row__ask">Know a trader who needs this?</p>
+        <div class="mk-share blog-share">
+          <button class="mk-share__trigger" type="button" data-share-source="blog-small-loss-is-rent" data-share-title="A small loss is rent. A big loss is eviction." data-share-url="https://maketzo.co/blog/small-loss-is-rent" data-share-text="The trader who lasts is the one who pays the stop like a bill, not the one who argues with it until the account is gone." data-share-subject="A small loss is rent. A big loss is eviction." aria-haspopup="dialog">
+            <svg class="mk-share__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            <span>Share with a trading friend</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEEP-READING:START -->
+<section class="section kr" aria-labelledby="kr-h">
+  <div class="section-inner">
+    <p class="kr-eye">Keep Reading</p>
+    <h2 class="kr-h" id="kr-h">More on <em>Risk</em></h2>
+    <div class="kr-grid">
+      <a class="kr-card" href="/blog/small-account-one-engine-compounding" data-cta-source="blog-keep-reading" data-cta-target="blog-small-account-one-engine-compounding"><div class="th"><img src="https://media.maketzo.co/blog-images/8a95d63d-b6d1-4630-a643-01409406f65d.jpg" alt="Two trading accounts suffer the same loss: a large funded account barely dips, while a small account loses 20%." loading="lazy" decoding="async"></div><p class="e">RISK</p><p class="t">A small account has one engine, and overtrading burns it</p><p class="m">Ludy D. &middot; 2026-11-09</p></a>
+      <a class="kr-card" href="/blog/hold-winners-cut-losers-clean" data-cta-source="blog-keep-reading" data-cta-target="blog-hold-winners-cut-losers-clean"><div class="th"><img src="https://media.maketzo.co/blog-images/8768f232-c405-47c7-b273-d42a83555e6f.jpg" alt="Golden pruning shears cutting a falling run of red candles, with a green rising candle path curving up to a golden arrow" loading="lazy" decoding="async"></div><p class="e">RISK</p><p class="t">You hold winners with the hand that cuts losers clean</p><p class="m">Ludy D. &middot; 2026-11-06</p></a>
+      <a class="kr-card" href="/blog/bigger-clip-different-trade" data-cta-source="blog-keep-reading" data-cta-target="blog-bigger-clip-different-trade"><div class="th"><img src="https://media.maketzo.co/blog-images/300db937-5dba-4872-b52a-b0e53472a65c.jpg" alt="Illustration of a small jeep crossing a glowing bridge, and a heavy truck marked 2x risk teetering at a crumbling cliff edge" loading="lazy" decoding="async"></div><p class="e">RISK</p><p class="t">A bigger clip is a different trade than the one you won</p><p class="m">Kelly M. &middot; 2026-10-23</p></a>
+    </div>
+    <p class="kr-all"><a href="/blog" data-cta-source="blog-keep-reading-all">All posts &rarr;</a></p>
+  </div>
+</section>
+<!-- KEEP-READING:END -->
+
+<hr class="mk-rule-gold mk-rule-gold--bold" aria-hidden="true">
+
+<!-- Final CTA — matches the .final-cta-section pattern used on every
+     other detail page. Always visible (not the mobile-only mk-cta-repeat). -->
+<section class="final-cta-section">
+  <p class="final-cta-eyebrow">Stop Losing to Yourself</p>
+  <h2 class="final-cta-title">Start trading <em>with discipline.</em></h2>
+  <p class="final-cta-sub">MAKETZO checks every P&amp;L you type against your rules and ends your day in the app when they say you are done.</p>
+  <div class="final-cta-btn-wrap">
+    <button class="btn-primary" data-cta-source="blog-small-loss-is-rent" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
+    <p class="final-cta-note">7-day free trial &middot; cancel anytime</p>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col-brand">
+        <div class="footer-logo-wrap">
+          <a href="https://maketzo.co" class="mk-brand-lockup mk-brand-lockup--stacked">
+            <img class="mk-brand-lockup__mark" src="https://maketzo.co/assets/logo-mark.png" alt="">
+            <img class="mk-brand-lockup__wordmark" src="https://maketzo.co/assets/logo-wordmark.png" alt="MAKETZO">
+          </a>
+        </div>
+        <p class="footer-tagline"><strong>Stop the trade you'd regret.</strong></p>
+      </div>
+      <div><div class="footer-col-title">Product</div><ul class="footer-links"><li><a href="https://maketzo.co/journal">Journal</a></li><li><a href="https://maketzo.co/system">The System</a></li><li><a href="https://maketzo.co/indicators">Indicators</a></li><li><a href="https://maketzo.co/focus">Focus Room</a></li><li><a href="https://maketzo.co/tools">Free Tools</a></li><li><a href="https://maketzo.co/dilution-check">Dilution Check</a></li><li><a href="https://maketzo.co/pricing">Pricing</a></li><li><a href="https://maketzo.co/deals">Deals</a></li></ul></div>
+      <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="https://maketzo.co/guides">Guides</a></li><li><a href="https://maketzo.co/trade-replay">Trade Replay</a></li><li><a href="https://maketzo.co/trading-os">Trading OS</a></li><li><a href="https://maketzo.co/why">Why MAKETZO</a></li><li><a href="https://maketzo.co/blog">Blog</a></li><li><a href="https://maketzo.co/contact">Contact Us</a></li></ul></div>
+      <div><div class="footer-col-title">Legal</div><ul class="footer-links"><li><a href="https://maketzo.co/privacy">Privacy</a></li><li><a href="https://maketzo.co/terms">Terms</a></li><li><a href="https://maketzo.co/disclaimer">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Abinic, LLC. All rights reserved. MAKETZO&reg; is a product of Abinic, LLC. maketzo.co</p>
+      <p class="footer-disclaimer">Trading involves substantial risk of loss. MAKETZO is a journaling, behavioral accountability, educational, and decision-support platform, not investment advice, not a broker-dealer, not a registered investment adviser. See full disclaimer at <a href="https://maketzo.co/disclaimer">maketzo.co/disclaimer</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleDrawer(){
+  document.getElementById('mobileOverlay').classList.toggle('open');
+  document.getElementById('mobileDrawer').classList.toggle('open');
+}
+function closeDrawer(){
+  document.getElementById('mobileOverlay').classList.remove('open');
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+</script>
+
+</body>
+</html>

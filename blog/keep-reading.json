@@ -407,7 +407,7 @@
    "trader-operating-system-not-setup"
   ],
   "size-up-silent-promotion": [
-   "hold-winners-cut-losers-clean",
+   "small-loss-is-rent",
    "bigger-clip-different-trade",
    "small-losses-keep-you-dangerous"
   ],
@@ -417,7 +417,7 @@
    "the-trade-you-dont-take-luj2"
   ],
   "small-account-one-engine-compounding": [
-   "size-up-silent-promotion",
+   "small-loss-is-rent",
    "small-losses-keep-you-dangerous",
    "big-winners-sit-on-small-losses"
   ],
@@ -430,6 +430,11 @@
    "small-accounts-die-from-frequency",
    "small-loss-keeps-you-here",
    "small-loss-keeps-you-trader"
+  ],
+  "small-loss-is-rent": [
+   "small-account-one-engine-compounding",
+   "hold-winners-cut-losers-clean",
+   "bigger-clip-different-trade"
   ],
   "small-loss-keeps-you-here": [
    "small-account-one-engine-compounding",
