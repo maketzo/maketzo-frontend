@@ -27,8 +27,8 @@
    "winning-traders-skip-more-trades"
   ],
   "big-winners-sit-on-small-losses": [
+   "small-loss-is-rent",
    "size-up-silent-promotion",
-   "small-account-one-engine-compounding",
    "small-loss-keeps-you-trader"
   ],
   "bigger-clip-different-trade": [
@@ -447,8 +447,8 @@
    "small-loss-keeps-you-here"
   ],
   "small-losses-keep-you-dangerous": [
+   "small-loss-is-rent",
    "size-up-silent-promotion",
-   "bigger-clip-different-trade",
    "hold-winners-cut-losers-clean"
   ],
   "stop-trading-randomly": [
