@@ -40,15 +40,17 @@
 (function () {
   'use strict';
 
-  // v7 (2026-10-20, Ed: "Re-shoot at full 4k"): the same cut recorded at 4K, in two files. A screen with 2560 or more
-  // device pixels across that is not a phone gets 2160p; everything else gets 1080p, cut from the same 4K master.
-  // The files live on the CDN (Cloudflare R2, the bucket the music plays from), never in this repo (Ed: "Shouldn't
-  // this be there for scalability"). v6 is there too (video/maketzo-see-how-it-works.mp4), so going back is one line.
+  // v8 (2026-12-01, Ed: "Truly exceptional"): the journal first, then a red day saved, scored to "Forward Momentum".
+  // A screen with 2560 or more device pixels across that is not a phone gets 2160p; everything else gets 1080p, cut
+  // from the same 4K master. The files live on the CDN (Cloudflare R2, the bucket the music plays from), never in this
+  // repo (Ed: "Shouldn't this be there for scalability"). v7 (maketzo-see-how-it-works-v7-1080/-2160.mp4, poster
+  // maketzo-see-how-it-works-poster.jpg) is still there, so going back is these three lines.
+  var VERSION = 'v8';
   var CDN = 'https://media.maketzo.co/video/';
-  var SRC_1080 = CDN + 'maketzo-see-how-it-works-v7-1080.mp4';
-  var SRC_2160 = CDN + 'maketzo-see-how-it-works-v7-2160.mp4';
+  var SRC_1080 = CDN + 'maketzo-see-how-it-works-v8-1080.mp4';
+  var SRC_2160 = CDN + 'maketzo-see-how-it-works-v8-2160.mp4';
   var CARD_LEAD = 5.7;   // the end card is the last 5.8s of the cut, dissolving in over 0.8s
-  var POSTER = 'assets/see-it-work/maketzo-see-how-it-works-poster.jpg?v=1';
+  var POSTER = 'assets/see-it-work/maketzo-see-how-it-works-v8-poster.jpg?v=1';
   var MUTE_KEY = 'mk_shiw_muted';
   var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>';
@@ -187,7 +189,7 @@
     video.play().catch(function () { video.muted = true; paintMute(); video.play().catch(function () {}); });
     var full = goFull();
     muteBtn.focus();
-    track('see_how_it_works_open', { muted: video.muted, fullscreen: full, cut: BIG ? '2160' : '1080' });
+    track('see_how_it_works_open', { muted: video.muted, fullscreen: full, cut: BIG ? '2160' : '1080', version: VERSION });
   }
 
   function close() {
