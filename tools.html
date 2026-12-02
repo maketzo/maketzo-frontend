@@ -70,6 +70,9 @@
 <script src="assets/js/newsletter.js?v=5" defer></script>
 <script src="assets/js/mkt-consent.js?v=2" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/css/see-how-it-works.css?v=6">
+<script src="assets/js/phone-fullscreen.js?v=1" defer></script>
+<script src="assets/js/see-how-it-works.js?v=16" defer></script>
 <script src="assets/js/checkout.js?v=10" defer></script>
 <script src="assets/js/phone-bar.js?v=2" defer></script>
 <script src="assets/js/support-chat.js?v=1" defer></script>
@@ -560,7 +563,10 @@ body:has(.sticky-bar.visible) { padding-bottom: 80px; }
 <section class="tools-cta" id="tools-cta">
   <h2 class="reveal">Now do it for real. <em>The system keeps you honest.</em></h2>
   <p class="reveal">The tools are the warm-up. MAKETZO is the desk behind them: a journal that scores your discipline, a Focus Room that gets you ready before the open and resets you after a loss, and COACH SAYS, which tells you what to do after every P&amp;L you type, before one red morning becomes a red month.</p>
-  <button class="btn-primary reveal" data-cta-source="tools" data-cta-target="trial" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
+  <div class="shiw-pair reveal">
+    <button class="btn-primary" data-cta-source="tools" data-cta-target="trial" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
+    <a class="btn-secondary" href="see-how-it-works.html" data-shiw data-shiw-from="tools-end" data-cta-source="tools-end" data-cta-target="see-how-it-works"><span class="shiw-play" aria-hidden="true"></span>See How It Works</a>
+  </div>
   <p class="tools-cta-hint reveal">7 days free &middot; No charge until day 8 &middot; Cancel anytime.</p>
 </section>
 <script>
@@ -680,7 +686,7 @@ body:has(.sticky-bar.visible) { padding-bottom: 80px; }
         </div>
         <p class="footer-tagline"><strong>Stop the trade you'd regret.</strong></p>
       </div>
-      <div><div class="footer-col-title">Product</div><ul class="footer-links"><li><a href="journal.html">Journal</a></li><li><a href="system.html">The System</a></li><li><a href="focus.html">Focus Room</a></li><li><a href="tools.html">Free Tools</a></li><li><a href="dilution-check.html">Dilution Check</a></li><li><a href="indicators.html">Indicators</a></li><li><a href="pricing.html" data-cta-source="footer-product" data-cta-target="pricing">Pricing</a></li><li><a href="deals.html" data-cta-source="footer-product" data-cta-target="deals">Deals</a></li></ul></div>
+      <div><div class="footer-col-title">Product</div><ul class="footer-links"><li><a href="see-how-it-works.html" data-cta-source="footer-product" data-cta-target="see-how-it-works">See How It Works</a></li><li><a href="journal.html">Journal</a></li><li><a href="system.html">The System</a></li><li><a href="focus.html">Focus Room</a></li><li><a href="tools.html">Free Tools</a></li><li><a href="dilution-check.html">Dilution Check</a></li><li><a href="indicators.html">Indicators</a></li><li><a href="pricing.html" data-cta-source="footer-product" data-cta-target="pricing">Pricing</a></li><li><a href="deals.html" data-cta-source="footer-product" data-cta-target="deals">Deals</a></li></ul></div>
       <div><div class="footer-col-title">Explore</div><ul class="footer-links"><li><a href="guides.html" data-cta-source="footer-explore" data-cta-target="guides">Guides</a></li><li><a href="trader-type.html" data-cta-source="footer-explore" data-cta-target="trader-type">Trader Type</a></li><li><a href="trade-replay.html" data-cta-source="footer-explore" data-cta-target="trade-replay">Trade Replay</a></li><li><a href="trading-os.html" data-cta-source="footer-explore" data-cta-target="trading-os">Trading OS</a></li><li><a href="soundtrack.html" data-cta-source="footer-explore" data-cta-target="soundtrack">Soundtrack</a></li><li><a href="why.html" data-cta-source="footer-explore" data-cta-target="why">Why MAKETZO</a></li><li><a href="contact.html" data-cta-source="footer-explore" data-cta-target="contact">Contact Us</a></li></ul></div>
       <div><div class="footer-col-title">Legal</div><ul class="footer-links"><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="disclaimer.html">Risk Disclaimer</a></li></ul></div>
     </div>

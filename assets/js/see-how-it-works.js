@@ -6,8 +6,18 @@
    control sits on the frame the whole time (Ed, 2026-10-16: "Make sure there's
    an easy way to mute it"), and the choice is remembered for the next visit.
 
-   The trigger stays a plain link to #see-it-work, so with no script the button
-   still does what it did before: scroll to the section.
+   Every way in is a plain link to the watch page, /see-how-it-works (the
+   homepage hero's still points at its own section), so with no script it still
+   goes somewhere. data-shiw-from on a way in names it ("journal", "blog-end"),
+   and every event carries that name as `from`, so the site report can say which
+   ways in get watched (Ed, 2026-12-01: the video served in context across the
+   site, "not pushy"; one way in per page, nothing opens by itself). Without it,
+   from is the page.
+
+   THE WATCH PAGE (see-how-it-works.html) plays the same video in the page, not
+   over it: a [data-shiw-inline] block holds the <video> in its own HTML, because
+   Google lists a video only when it finds it on the page. This player adopts
+   that block (no dialog, no Close), and its ways in play it in place.
 
    A click on the picture pauses it, and a pause sign sits in the middle of the
    frame until the next click plays it again (Ed, 2026-10-16: "If i click the
@@ -27,10 +37,11 @@
    this whole player full screen, its controls and the real trial button
    included. An iPhone can put only a video full screen, in its own player, and
    only once the video has read its header, so on an iPhone the player is built
-   at load with the header fetched (78 KB, it sits at the front of the file),
-   and the video comes back to this player when the end card arrives, so the
-   trial button on the card is the real one. Leaving full screen (Done, or the
-   back gesture) closes the video.
+   and the header fetched (78 KB, it sits at the front of the file) as soon as a
+   way in comes near the screen (at load when one is already in view), and the
+   video comes back to this player when the end card arrives, so the trial
+   button on the card is the real one. Leaving full screen (Done, or the back
+   gesture) closes the video.
 
    On a desktop a Full Screen button sits beside Close (Ed, 2026-10-20: "Player
    needs a fullscreen control on desktop. Otherwise sizing is capped"). It takes
@@ -40,17 +51,21 @@
 (function () {
   'use strict';
 
-  // v8 (2026-12-01, Ed: "Truly exceptional"): the journal first, then a red day saved, scored to "Forward Momentum".
-  // A screen with 2560 or more device pixels across that is not a phone gets 2160p; everything else gets 1080p, cut
-  // from the same 4K master. The files live on the CDN (Cloudflare R2, the bucket the music plays from), never in this
-  // repo (Ed: "Shouldn't this be there for scalability"). v7 (maketzo-see-how-it-works-v7-1080/-2160.mp4, poster
-  // maketzo-see-how-it-works-poster.jpg) is still there, so going back is these three lines.
+  // v8 (2026-12-01, Ed: "Truly exceptional"): the journal first, then one trading day with the rules running, scored
+  // to "Forward Momentum". A screen with 2560 or more device pixels across that is not a phone gets 2160p; everything
+  // else gets 1080p, cut from the same 4K master. The files live on the CDN (Cloudflare R2, the bucket the music plays
+  // from), never in this repo (Ed: "Shouldn't this be there for scalability"). v7 (maketzo-see-how-it-works-v7-1080/
+  // -2160.mp4, poster maketzo-see-how-it-works-poster.jpg) is still there, so going back is these three lines.
   var VERSION = 'v8';
   var CDN = 'https://media.maketzo.co/video/';
   var SRC_1080 = CDN + 'maketzo-see-how-it-works-v8-1080.mp4';
   var SRC_2160 = CDN + 'maketzo-see-how-it-works-v8-2160.mp4';
   var CARD_LEAD = 5.7;   // the end card is the last 5.8s of the cut, dissolving in over 0.8s
-  var POSTER = 'assets/see-it-work/maketzo-see-how-it-works-v8-poster.jpg?v=1';
+  // The site's own files are found from where this script was loaded, so the same file works on the homepage, one
+  // folder down (blog/, badge/) and from https://maketzo.co/assets/js/ on a blog post. A relative path broke there.
+  var SELF = (document.currentScript && document.currentScript.src) || '';
+  var BASE = SELF.indexOf('assets/js/') > 0 ? SELF.slice(0, SELF.indexOf('assets/js/')) : '';
+  var POSTER = BASE + 'assets/see-it-work/maketzo-see-how-it-works-v8-poster.jpg?v=1';
   var MUTE_KEY = 'mk_shiw_muted';
   var ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
   var ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>';
@@ -66,10 +81,18 @@
   var DESK_FULL = !!(FULL && !FULL.phone && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
   var BIG = !(FULL && FULL.phone) && Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 2560;
   var SRC = BIG ? SRC_2160 : SRC_1080;
+  // The watch page's own block, when this page has one: the video plays there, in the page.
+  var INLINE = document.querySelector('[data-shiw-inline]');
 
   var root = null, video = null, muteBtn = null, fullBtn = null, endBox = null, bar = null, opener = null;
+  var from = '';   // the way in this viewing came through
 
-  function track(name, props) { try { if (window.MKT && window.MKT.trackEvent) window.MKT.trackEvent(name, props || {}); } catch (e) {} }
+  // The page, as the site's analytics names it: /journal, /blog/the-third-loss-cost, / for the homepage.
+  function pageName() { return location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+  function track(name, props) {
+    props = props || {}; if (!props.from) props.from = from || pageName();
+    try { if (window.MKT && window.MKT.trackEvent) window.MKT.trackEvent(name, props); } catch (e) {}
+  }
   function savedMuted() { try { return localStorage.getItem(MUTE_KEY) === '1'; } catch (e) { return false; } }
   function saveMuted(v) { try { localStorage.setItem(MUTE_KEY, v ? '1' : '0'); } catch (e) {} }
 
@@ -95,44 +118,60 @@
     track('see_how_it_works_fullscreen', { on: !on, at_s: Math.round(video.currentTime) });
   }
 
+  // The controls on the frame. The watch page has no Close: the video is the page.
+  function controls() {
+    return '<div class="shiw-paused" aria-hidden="true"><span>' + ICON_PAUSE + '</span></div>' +
+      '<button type="button" class="shiw-btn shiw-mute"></button>' +
+      (DESK_FULL ? '<button type="button" class="shiw-btn shiw-full"></button>' : '') +
+      (INLINE ? '' : '<button type="button" class="shiw-btn shiw-close" aria-label="Close the video">' + ICON_X + '</button>') +
+      '<div class="shiw-card">' +
+        '<button type="button" class="btn-primary" data-shiw-trial tabindex="-1">Start 7-Day Free Trial &rarr;</button>' +
+        '<p class="shiw-fine">No charge until day 8. Cancel anytime.</p>' +
+      '</div>' +
+      '<div class="shiw-end" hidden>' +
+        '<button type="button" class="btn-secondary" data-shiw-again>Watch Again</button>' +
+      '</div>' +
+      '<div class="shiw-bar"><i></i></div>';
+  }
+
   function build() {
-    root = document.createElement('div');
-    root.className = 'shiw'; root.hidden = true;
-    root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'See How It Works video');
-    root.innerHTML =
-      '<div class="shiw-frame">' +
+    if (INLINE) {
+      root = INLINE;
+      var frame = root.querySelector('.shiw-frame');
+      video = frame.querySelector('video');
+      frame.insertAdjacentHTML('beforeend', controls());
+      if (video.getAttribute('src') !== SRC) video.setAttribute('src', SRC);   // the page names 1080p; a 4K screen gets 2160p
+    } else {
+      root = document.createElement('div');
+      root.className = 'shiw'; root.hidden = true;
+      root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'See How It Works video');
+      root.innerHTML = '<div class="shiw-frame">' +
         '<video class="shiw-video" data-mk-full playsinline preload="' + (PRIME ? 'metadata' : 'none') + '" poster="' + POSTER + '"></video>' +
-        '<div class="shiw-paused" aria-hidden="true"><span>' + ICON_PAUSE + '</span></div>' +
-        '<button type="button" class="shiw-btn shiw-mute"></button>' +
-        (DESK_FULL ? '<button type="button" class="shiw-btn shiw-full"></button>' : '') +
-        '<button type="button" class="shiw-btn shiw-close" aria-label="Close the video">' + ICON_X + '</button>' +
-        '<div class="shiw-card">' +
-          '<button type="button" class="btn-primary" data-shiw-trial tabindex="-1">Start 7-Day Free Trial &rarr;</button>' +
-          '<p class="shiw-fine">No charge until day 8. Cancel anytime.</p>' +
-        '</div>' +
-        '<div class="shiw-end" hidden>' +
-          '<button type="button" class="btn-secondary" data-shiw-again>Watch Again</button>' +
-        '</div>' +
-        '<div class="shiw-bar"><i></i></div>' +
-      '</div>';
-    document.body.appendChild(root);
-    video = root.querySelector('.shiw-video'); muteBtn = root.querySelector('.shiw-mute'); fullBtn = root.querySelector('.shiw-full');
+        controls() + '</div>';
+      document.body.appendChild(root);
+      video = root.querySelector('.shiw-video');
+    }
+    muteBtn = root.querySelector('.shiw-mute'); fullBtn = root.querySelector('.shiw-full');
     endBox = root.querySelector('.shiw-end'); bar = root.querySelector('.shiw-bar i');
     if (fullBtn) { paintFull(false); fullBtn.addEventListener('click', toggleFull); }
+    paintMute();
 
     muteBtn.addEventListener('click', function () {
       video.muted = !video.muted; saveMuted(video.muted); paintMute();
       track('see_how_it_works_mute', { muted: video.muted, at_s: Math.round(video.currentTime) });
     });
-    root.querySelector('.shiw-close').addEventListener('click', close);
-    root.addEventListener('click', function (e) { if (e.target === root) close(); });
-    video.addEventListener('click', function () {
+    if (!INLINE) {
+      root.querySelector('.shiw-close').addEventListener('click', close);
+      root.addEventListener('click', function (e) { if (e.target === root) close(); });
+    }
+    video.addEventListener('click', function (e) {
+      if (INLINE && !root.classList.contains('is-started')) { open(e); return; }   // the first click on the watch page plays it
       if (root.classList.contains('is-card')) return;   // the end card is up: its button is the thing to press
       if (video.paused) video.play().catch(function () {}); else video.pause();
       track('see_how_it_works_pause', { paused: video.paused, at_s: Math.round(video.currentTime) });
     });
     // The pause sign shows only for a pause the viewer chose: not at the end (the end card takes over) and not on close.
-    video.addEventListener('pause', function () { if (!video.ended && !root.hidden) root.classList.add('is-paused'); });
+    video.addEventListener('pause', function () { if (!video.ended && !root.hidden && root.classList.contains('is-started')) root.classList.add('is-paused'); });
     video.addEventListener('play', function () { root.classList.remove('is-paused'); endBox.hidden = true; });
     video.addEventListener('timeupdate', function () {
       if (!video.duration) return;
@@ -146,7 +185,8 @@
     // The iPhone's own player has its own mute: keep this button's word true, and remember the choice the same way.
     video.addEventListener('volumechange', function () { paintMute(); if (FULL && FULL.state(null, video) === 'video') saveMuted(video.muted); });
     // On a phone, leaving full screen closes the video, except when the iPhone player hands back at the end card. On a
-    // desktop it only returns to the frame: the viewer chose full screen with the button and chose to leave it.
+    // desktop it only returns to the frame: the viewer chose full screen with the button and chose to leave it. On the
+    // watch page it pauses where it is, in the page.
     if (FULL) FULL.watch(root, video, function (now, before) {
       root.classList.toggle('is-full', now === 'page'); paintFull(now === 'page');
       if (FULL.phone && !now && !root.hidden && !(before === 'video' && root.classList.contains('is-card'))) close();
@@ -157,7 +197,7 @@
       if (typeof window.handleCheckout === 'function') window.handleCheckout('pro', e);
     });
     // Escape in full screen belongs to the browser (it leaves full screen); otherwise it closes the video.
-    document.addEventListener('keydown', function (e) {
+    if (!INLINE) document.addEventListener('keydown', function (e) {
       if (root.hidden || e.key !== 'Escape' || (FULL && FULL.state(root, video) === 'page')) return;
       close();
     });
@@ -176,35 +216,57 @@
   // before the header arrived, so it stays in the page).
   function goFull() { return FULL ? FULL.enter(root, video) : 'none'; }
 
-  function open(e) {
+  function open(e, way) {
     if (e) e.preventDefault();
     if (!root) build();
+    from = (way && way.getAttribute('data-shiw-from')) || (INLINE ? 'watch-page' : pageName());
     opener = document.activeElement;
     if (!video.getAttribute('src')) video.setAttribute('src', SRC);
     video.muted = savedMuted(); paintMute();
     endBox.hidden = true; showCard(false); video.currentTime = 0; bar.style.width = '0'; root.classList.remove('is-paused');
-    root.hidden = false; document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(function () { root.classList.add('is-open'); });
+    root.classList.add('is-started');
+    if (INLINE) {
+      if (way && way !== video && !way.closest('[data-shiw-inline]')) root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      root.hidden = false; document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(function () { root.classList.add('is-open'); });
+    }
     // Opened by a click, so sound is allowed; if the browser still refuses, start muted rather than not at all.
     video.play().catch(function () { video.muted = true; paintMute(); video.play().catch(function () {}); });
     var full = goFull();
-    muteBtn.focus();
+    muteBtn.focus({ preventScroll: true });
     track('see_how_it_works_open', { muted: video.muted, fullscreen: full, cut: BIG ? '2160' : '1080', version: VERSION });
   }
 
   function close() {
     if (!root || root.hidden) return;
     track('see_how_it_works_close', { at_s: Math.round(video.currentTime), ended: !endBox.hidden });
-    root.hidden = true; video.pause(); video.currentTime = 0;
-    root.classList.remove('is-open', 'is-paused', 'is-full'); document.documentElement.style.overflow = '';
+    video.pause();
     if (FULL) FULL.exit(root, video);
+    root.classList.remove('is-paused', 'is-full');
+    if (INLINE) return;   // the watch page keeps the video where it stopped, in the page
+    root.hidden = true; video.currentTime = 0;
+    root.classList.remove('is-open'); document.documentElement.style.overflow = '';
     if (opener && opener.focus) opener.focus();
   }
 
-  if (PRIME) { build(); video.setAttribute('src', SRC); }   // iPhone: read the header now, so the tap can go full screen
+  // iPhone: the video must have read its header before the tap. The watch page's video names its file with
+  // preload="metadata", so it is ready at load. Elsewhere the header is read when a way in comes within about a screen
+  // of view, so a long blog post costs nothing until its reader nears the end.
+  function prime() { if (!root) build(); if (!video.getAttribute('src')) video.setAttribute('src', SRC); }
+  if (INLINE) build();
+  else if (PRIME) {
+    var ways = document.querySelectorAll('[data-shiw]');
+    if (ways.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (seen) {
+        for (var i = 0; i < seen.length; i++) if (seen[i].isIntersecting) { io.disconnect(); prime(); return; }
+      }, { rootMargin: '900px 0px' });
+      for (var w = 0; w < ways.length; w++) io.observe(ways[w]);
+    } else if (ways.length) prime();
+  }
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-shiw]');
-    if (t) open(e);
+    if (t) open(e, t);
   });
 })();

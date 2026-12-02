@@ -5,8 +5,10 @@
      lib/blog-publisher.js on every post publish (mirrors how blog/index.html is
      re-rendered) — so new posts appear here automatically. Do not hand-edit
      between the markers; edits there are overwritten on the next publish. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://maketzo.co/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <!-- The watch page (2026-12-01): the See How It Works video as the page's main content, so search can list it. -->
+  <url><loc>https://maketzo.co/see-how-it-works</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><video:video><video:thumbnail_loc>https://maketzo.co/assets/see-it-work/maketzo-see-how-it-works-v8-poster.jpg</video:thumbnail_loc><video:title>See How MAKETZO Works</video:title><video:description>One trader's night review in the MAKETZO journal, then one trading day with the rules running: the contract signed before the open, strike one, a three-minute Loss Reset, the Profit Floor ending the day, and the Picard Score that night. Every screen is the real app.</video:description><video:content_loc>https://media.maketzo.co/video/maketzo-see-how-it-works-v8-1080.mp4</video:content_loc><video:duration>89</video:duration><video:publication_date>2026-12-01T21:51:00-05:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://maketzo.co/why</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://maketzo.co/system</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://maketzo.co/indicators</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
