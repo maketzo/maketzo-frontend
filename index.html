@@ -1814,6 +1814,41 @@ body.hero-loaded .hero-proof    { opacity: 1; transform: translateY(0); transiti
   }
 }
 
+/* SEE HOW IT WORKS CUE (Ed, 2026-12-02: "make a short, elegant animation that draws the eyes to SEE HOW IT WORKS",
+   pick A of three, https://claude.ai/artifact/W3kQoFHXgD6nYm1k7F45X4). Once the hero's buttons settle, one band of gold
+   light crosses the button, its border glows once and the play arrow nods: about 1.8 s. It plays once, and again only
+   when someone comes back to the tab after 2+ minutes with the button on screen; never on a timer. Only transform and
+   opacity move, every animation runs once, and the class comes off when the glow ends, so nothing is left running
+   (Ed's heat rule, memory feedback-no-sustained-heat-only-temporary-load). Under reduced motion only the glow fades in
+   and out. The gap keeps the arrow where the old space put it. */
+.hero-shiw { position: relative; isolation: isolate; gap: .3em; }
+.shiw-cue-band { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: -1; }
+.shiw-cue-band i {
+  position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%; opacity: 0;
+  transform: translateX(-110%) skewX(-12deg);
+  background: linear-gradient(100deg, rgba(229,197,114,0) 0%, rgba(229,197,114,.30) 45%, rgba(255,240,200,.42) 50%, rgba(229,197,114,.30) 55%, rgba(229,197,114,0) 100%);
+}
+.shiw-cue-glow {
+  position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(229,197,114,.9), 0 0 22px rgba(212,175,55,.35);
+}
+.shiw-cue-tri { display: inline-block; }
+.hero-shiw.is-cueing .shiw-cue-band i { animation: shiwCueBand 1000ms ease-in-out 1; }
+.hero-shiw.is-cueing .shiw-cue-glow   { animation: shiwCueGlow 1500ms ease-in-out 300ms 1; }
+.hero-shiw.is-cueing .shiw-cue-tri    { animation: shiwCueNod 420ms cubic-bezier(.16,1,.3,1) 900ms 1; }
+@keyframes shiwCueBand {
+  0%   { transform: translateX(-110%) skewX(-12deg); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateX(330%) skewX(-12deg); opacity: 0; }
+}
+@keyframes shiwCueGlow { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes shiwCueNod  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-shiw.is-cueing .shiw-cue-band i, .hero-shiw.is-cueing .shiw-cue-tri { animation: none; }
+  .hero-shiw.is-cueing .shiw-cue-glow { animation-delay: 0ms; animation-duration: 1400ms; }
+}
+
 /* BEGIN journal-positioning section styles */
 .journal-hp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; max-width: 1180px; margin: 0 auto; }
 .journal-hp-card { padding: 26px 22px; background: var(--mk-surface-raised); border: 1px solid rgba(212,175,55,.14); border-radius: var(--mk-radius-card); display: flex; flex-direction: column; gap: 10px; }
@@ -2288,7 +2323,7 @@ body.hero-loaded .hero-proof    { opacity: 1; transform: translateY(0); transiti
     <p class="hero-sub">MAKETZO is a trading journal that starts before the bell. Sign your rules before the open and type your P&amp;L as you trade. Every loss bigger than the limit you set is a strike, and so is breaking some contract rules, like trading too often. MAKETZO warns you before your last strike and ends your day in the app when your rules say stop.</p>
     <div class="hero-ctas">
       <button class="btn-primary" data-cta-source="hero" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
-      <a href="#see-it-work" class="btn-secondary" data-shiw data-shiw-from="home-hero">&#9654; See How It Works</a>
+      <a href="#see-it-work" class="btn-secondary hero-shiw" data-shiw data-shiw-from="home-hero"><span class="shiw-cue-band" aria-hidden="true"><i></i></span><span class="shiw-cue-glow" aria-hidden="true"></span><span class="shiw-cue-tri" aria-hidden="true">&#9654;</span>See How It Works</a>
     </div>
     <p class="hero-terms">Pro free for 7 days, then $49 a month. Card required, cancel anytime. <a href="#pricing" data-cta-source="hero-journal" data-cta-target="pricing">Journal only: $19.95 a month&nbsp;&rarr;</a></p>
     <div class="hero-proof">
@@ -2945,6 +2980,34 @@ const API='https://api.maketzo.co';
   }
   if (document.readyState === 'complete') { go(); }
   else { window.addEventListener('load', go); }
+})();
+
+// SEE HOW IT WORKS CUE (Ed, 2026-12-02, pick A; the CSS beside .hero-shiw says what it draws). It plays once, 0.7 s
+// after the hero's buttons finish arriving, if the button is on screen (else the first time it comes into view), and
+// again only when the visitor returns to the tab after 2+ minutes with the button on screen. No timer repeats it;
+// every animation runs once and the class comes off when the glow ends, so nothing runs at rest.
+(function shiwCue(){
+  var btn = document.querySelector('.hero-shiw'), ctas = document.querySelector('.hero-ctas');
+  if (!btn || !ctas) return;
+  var AWAY = 120000, onScreen = false, pending = false, armed = false, last = 0, hiddenAt = 0;
+  function play(){
+    if (!onScreen) { pending = true; return; }
+    pending = false; last = Date.now();
+    btn.classList.remove('is-cueing'); void btn.offsetWidth; btn.classList.add('is-cueing');
+  }
+  btn.addEventListener('animationend', function (e) { if (e.animationName === 'shiwCueGlow') btn.classList.remove('is-cueing'); });
+  function arm(){ if (armed) return; armed = true; setTimeout(play, 700); }
+  ctas.addEventListener('transitionend', function (e) { if (e.target === ctas && e.propertyName === 'opacity') arm(); });
+  // in case the arrival transition never reports its end (a background tab, an interrupted load), once, after it
+  window.addEventListener('load', function () { setTimeout(arm, 3600); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen && pending) play(); }, { threshold: 0.6 }).observe(btn);
+  } else { onScreen = true; }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    var now = Date.now();
+    if (armed && hiddenAt && now - hiddenAt >= AWAY && now - last >= AWAY && onScreen) setTimeout(play, 700);
+  });
 })();
 
 // MOBILE DRAWER
