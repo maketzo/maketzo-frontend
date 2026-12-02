@@ -172,7 +172,7 @@
    "tap-skill-market-wont-teach"
   ],
   "hold-winners-cut-losers-clean": [
-   "small-loss-is-rent",
+   "your-small-trading-account-is-already-red-before",
    "small-loss-complete-trade",
    "small-accounts-die-from-frequency"
   ],
@@ -417,7 +417,7 @@
    "the-trade-you-dont-take-luj2"
   ],
   "small-account-one-engine-compounding": [
-   "small-loss-is-rent",
+   "your-small-trading-account-is-already-red-before",
    "small-losses-keep-you-dangerous",
    "big-winners-sit-on-small-losses"
   ],
