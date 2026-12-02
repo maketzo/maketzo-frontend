@@ -99,11 +99,14 @@
 <link rel="stylesheet" href="https://maketzo.co/assets/css/tokens.css">
 <link rel="stylesheet" href="https://maketzo.co/assets/css/components.css">
 <link rel="stylesheet" href="https://maketzo.co/assets/css/audio-player.css?v=11">
+<link rel="stylesheet" href="https://maketzo.co/assets/css/see-how-it-works.css?v=6">
 <script src="https://maketzo.co/assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="https://maketzo.co/assets/js/newsletter.js?v=4" defer></script>
 <script src="https://maketzo.co/assets/js/mkt-consent.js?v=2" defer></script>
 <script src="https://maketzo.co/assets/js/motion-rest.js?v=1" defer></script>
 <script src="https://maketzo.co/assets/js/checkout.js?v=10" defer></script>
+<script src="https://maketzo.co/assets/js/phone-fullscreen.js?v=1" defer></script>
+<script src="https://maketzo.co/assets/js/see-how-it-works.js?v=16" defer></script>
 <script src="https://maketzo.co/assets/js/phone-bar.js?v=2" defer></script>
 <script src="https://maketzo.co/assets/js/support-chat.js?v=1" defer></script>
 <script src="https://maketzo.co/assets/js/audio-player.js?v=11" defer></script>
@@ -526,7 +529,10 @@ body:has(.sticky-bar.visible) { padding-bottom: 80px; }
   <h2 class="final-cta-title">Start trading <em>with discipline.</em></h2>
   <p class="final-cta-sub">MAKETZO checks every P&amp;L you type against your rules and ends your day in the app when they say you are done.</p>
   <div class="final-cta-btn-wrap">
-    <button class="btn-primary" data-cta-source="page-warrior-trading" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
+    <div class="shiw-pair">
+      <button class="btn-primary" data-cta-source="page-warrior-trading" onclick="handleCheckout('pro',event)">Start 7-Day Free Trial &rarr;</button>
+      <a class="btn-secondary" href="https://maketzo.co/see-how-it-works" data-shiw data-shiw-from="guide-end" data-cta-source="page-warrior-trading" data-cta-target="see-how-it-works"><span class="shiw-play" aria-hidden="true"></span>See How It Works</a>
+    </div>
     <p class="final-cta-note">7-day free trial &middot; cancel anytime</p>
   </div>
 </section>
