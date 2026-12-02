@@ -58,11 +58,12 @@
   // -2160.mp4, poster maketzo-see-how-it-works-poster.jpg) is still there, so going back is these three lines.
   // v8b (2026-12-02) is v8's picture with a recorded exhale at the reset (Ed: "I just don't hear the breathing"; his
   // pick A). v8c adds a scanner as the playhead crosses the equity curve and a kung fu yell on the wall (his picks A
-  // and B); every other sound is unchanged, so the events still say v8. The v8 and v8b files stay on the CDN.
+  // and B). v8d adds a rising tap as each rule lights Followed (his pick A); every other sound is unchanged, so the
+  // events still say v8. The v8, v8b and v8c files stay on the CDN.
   var VERSION = 'v8';
   var CDN = 'https://media.maketzo.co/video/';
-  var SRC_1080 = CDN + 'maketzo-see-how-it-works-v8c-1080.mp4';
-  var SRC_2160 = CDN + 'maketzo-see-how-it-works-v8c-2160.mp4';
+  var SRC_1080 = CDN + 'maketzo-see-how-it-works-v8d-1080.mp4';
+  var SRC_2160 = CDN + 'maketzo-see-how-it-works-v8d-2160.mp4';
   var CARD_LEAD = 5.7;   // the end card is the last 5.8s of the cut, dissolving in over 0.8s
   // The site's own files are found from where this script was loaded, so the same file works on the homepage, one
   // folder down (blog/, badge/) and from https://maketzo.co/assets/js/ on a blog post. A relative path broke there.
