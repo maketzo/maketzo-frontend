@@ -198,6 +198,7 @@
     $('coAddress').textContent = '';
     $('coPayment').textContent = '';
     made.address.mount('#coAddress');
+    made.address.on('change', function (e) { optInFor(e && e.value && e.value.address && e.value.address.country); });
     made.payment.mount('#coPayment');
     return checkout.loadActions().then(function (r) {
       if (!r || r.type !== 'success') throw new Error((r && r.error && r.error.message) || 'actions');
@@ -406,6 +407,18 @@
     phoneEl.value = e164;
   }
 
+  // ── The email opt-in: ticked by default (Ed, 2026-12-02) ────
+  // Legal in the US (CAN-SPAM is opt-out). In the EU, EEA, UK and Switzerland a pre-ticked box is not valid consent,
+  // so it starts unticked when the billing country is one of them. Once the trader touches the box, it is theirs.
+  var NEEDS_ASK = { AT: 1, BE: 1, BG: 1, HR: 1, CY: 1, CZ: 1, DK: 1, EE: 1, FI: 1, FR: 1, DE: 1, GR: 1, HU: 1, IE: 1, IT: 1,
+    LV: 1, LT: 1, LU: 1, MT: 1, NL: 1, PL: 1, PT: 1, RO: 1, SK: 1, SI: 1, ES: 1, SE: 1, IS: 1, LI: 1, NO: 1, GB: 1, CH: 1 };
+  var optTouched = false;
+  $('coOptIn').addEventListener('change', function () { optTouched = true; });
+  function optInFor(country) {
+    if (optTouched || !country || (page && page.optedIn)) return;
+    $('coOptIn').checked = !NEEDS_ASK[country];
+  }
+
   // ── Promo code ──────────────────────────────────────────────
   $('coPromoOpen').addEventListener('click', function () {
     var f = $('coPromoForm');
@@ -532,7 +545,7 @@
         page = x.d;
         $('coEmail').textContent = page.email || '';
         showSavedPhone(page.phone);
-        $('coOptIn').checked = !!page.optedIn;
+        $('coOptIn').checked = true;   // ticked by default (Ed, 2026-12-02); optInFor() unticks it for the EU and UK
         if (page.note) { $('coGiftText').textContent = page.note; $('coGift').hidden = false; }
         $('coPromo').hidden = !page.promo;
         var plan = page.tier ? '?tier=' + encodeURIComponent(page.tier) + '&interval=' + encodeURIComponent(page.interval || 'month') : '';
