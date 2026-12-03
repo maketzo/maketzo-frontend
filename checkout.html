@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
-<link rel="stylesheet" href="assets/css/checkout.css?v=1">
+<link rel="stylesheet" href="assets/css/checkout.css?v=2">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
 <script src="https://js.stripe.com/endive/stripe.js" defer></script>
-<script src="assets/js/checkout-page.js?v=2" defer></script>
+<script src="assets/js/checkout-page.js?v=3" defer></script>
 </head>
 <body class="auth-body mk-slate co-body">
 
@@ -75,6 +75,12 @@
         </div>
         <p class="co-promo-msg" id="coPromoMsg" role="status"></p>
       </div>
+      <!-- One real review from the homepage wall (index.html, owner-confirmed real, 2026-10-14), word for word. -->
+      <figure class="co-quote">
+        <div class="co-quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"The free trial got me in the door. The results on day five kept me subscribed for good."</blockquote>
+        <figcaption><span class="co-quote-avatar" aria-hidden="true">JW</span><span><b>Jake W.</b> Retail trader &middot; Pennsylvania</span></figcaption>
+      </figure>
     </div>
   </aside>
 
@@ -103,18 +109,25 @@
         <div class="co-field">
           <label for="coPhone">Mobile phone number <span class="co-opt">(optional)</span></label>
           <input id="coPhone" class="co-input" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="24" aria-describedby="coPhoneHelp coPhoneError">
-          <span class="co-field-help" id="coPhoneHelp">Only used to reach you about your account. We never sell it.</span>
+          <span class="co-field-help" id="coPhoneHelp">Only used to reach you about your account or a payment. We never sell it.</span>
           <span class="co-field-error" id="coPhoneError" role="alert"></span>
         </div>
       </fieldset>
 
+      <hr class="co-rule">
+
       <fieldset class="co-section">
         <legend>Billing Information</legend>
-        <p class="co-hint">Your bank checks this address against your card.</p>
+        <p class="co-hint co-hint--secure">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Your card's bank checks this address to confirm the card is yours. Start typing your street and pick it from the list. City, state and ZIP fill in for you.</span>
+        </p>
         <div class="co-stripe-slot" id="coAddress">
           <div class="co-skel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </div>
       </fieldset>
+
+      <hr class="co-rule">
 
       <fieldset class="co-section">
         <legend>Payment</legend>
@@ -142,7 +155,7 @@
           <span id="coSubmitLabel">Start Free Trial</span>
         </button>
         <p class="co-promise" id="coPromise"></p>
-        <p class="co-legal">By continuing you agree to our <a href="/terms">Terms</a>, <a href="/privacy">Privacy Policy</a> and <a href="/disclaimer">Risk Disclaimer</a>.</p>
+        <p class="co-legal">By continuing you allow MAKETZO to charge this card for your plan until you cancel, and you agree to our <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>.</p>
       </div>
     </form>
   </section>
@@ -153,6 +166,18 @@
     <a class="btn-primary" id="coStateBtn" href="/pricing">Back to Plans</a>
   </section>
 </main>
+
+<!-- The standard footer for the purchase path (signup.html has the same). Links open a new tab so a half-filled
+     checkout is never lost. -->
+<footer class="mk-foot-mini">
+  <nav class="mk-foot-mini__links" aria-label="Legal and contact">
+    <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
+    <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>
+    <a href="/contact" target="_blank" rel="noopener">Contact Us</a>
+  </nav>
+  <p class="mk-foot-mini__copy">&copy; 2026 Abinic, LLC. All rights reserved. MAKETZO&reg; is a product of Abinic, LLC.</p>
+</footer>
 
 </body>
 </html>

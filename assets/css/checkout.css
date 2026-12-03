@@ -59,7 +59,25 @@
 .mk-slate .auth-divider { color: var(--sl-text3); }
 .mk-slate .auth-foot,
 .mk-slate .auth-legal { color: var(--sl-text3); }
+.mk-slate .auth-legal { font-family: var(--mk-font-sans); font-size: 13px; letter-spacing: 0; line-height: 1.55; }
 .mk-slate .auth-legal a { color: var(--sl-text2); }
+/* The footer sits at the bottom of the window when the page is short. */
+.mk-slate.auth-body { display: flex; flex-direction: column; }
+.mk-slate .auth-shell { flex: 1 0 auto; min-height: 0; }
+
+/* ── The purchase path's footer (signup.html and checkout.html) ── */
+.mk-foot-mini {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--sl-edge);
+  padding: 22px 24px 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center;
+}
+.mk-foot-mini__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; font-size: 13px; }
+.mk-foot-mini__links a { color: var(--sl-text2); padding: 4px 0; }
+.mk-foot-mini__links a:hover { color: var(--sl-gold-hi); }
+.mk-foot-mini__links a + a::before { content: '\00B7'; color: var(--sl-text3); padding: 0 12px; }
+.mk-foot-mini__copy { margin: 0; font-size: 12px; line-height: 1.5; color: var(--sl-text3); }
 
 /* Two fields that belong together share a row (Baymard: first and last name may; nothing else). */
 .mk-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -68,8 +86,10 @@
 
 /* ── checkout.html ──────────────────────────────────────────── */
 .co-body { min-height: 100vh; }
+.co-body .co-shell { flex: 1 0 auto; }
 .co-top {
   position: relative; z-index: 1;
+  width: 100%;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1080px; margin: 0 auto;
   padding: 22px 24px 8px;
@@ -85,16 +105,21 @@
 }
 .co-secure svg { color: var(--sl-ok); flex: 0 0 auto; }
 
+/* The form leads on the left; the summary rides beside it on the right. The summary comes first in the page so a
+   phone shows it at the top. */
 .co-shell {
   position: relative; z-index: 1;
+  width: 100%;
   max-width: 1080px; margin: 0 auto;
   padding: 18px 24px 64px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 392px);
+  grid-template-areas: "main summary";
+  gap: 56px;
   align-items: start;
 }
-.co-main { min-width: 0; max-width: 580px; }
+.co-main { grid-area: main; min-width: 0; max-width: 580px; }
+.co-summary { grid-area: summary; }
 
 .co-steps { list-style: none; display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 0; font-size: 13px; color: var(--sl-text3); }
 .co-steps li { display: inline-flex; align-items: center; gap: 8px; }
@@ -129,10 +154,14 @@
 .co-gift svg { color: var(--sl-gold); flex: 0 0 auto; margin-top: 2px; }
 .co-gift[hidden] { display: none; }
 
-.co-form { margin-top: 26px; display: flex; flex-direction: column; gap: 28px; }
+.co-form { margin-top: 30px; display: flex; flex-direction: column; gap: 30px; }
 .co-section { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .co-section > legend { padding: 0; margin-bottom: 14px; font-size: 19px; font-weight: 700; color: var(--sl-text); }
+/* A hairline between sections: its own element, since a fieldset draws its top edge through the legend. */
+.co-rule { border: 0; height: 1px; margin: 0; background: var(--sl-edge); }
 .co-hint { margin: -6px 0 2px; font-size: 13px; line-height: 1.5; color: var(--sl-text3); }
+.co-hint--secure { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(74,222,128,0.06); border: 1px solid rgba(74,222,128,0.22); color: var(--sl-text2); margin: 0; }
+.co-hint--secure svg { color: var(--sl-ok); flex: 0 0 auto; margin-top: 2px; }
 
 .co-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .co-field > label, .co-field-label { font-size: 14px; font-weight: 500; color: var(--sl-text2); }
@@ -217,7 +246,7 @@
 }
 .co-sum-toggle { display: none; }
 .co-sum-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
-.co-plan-kicker { font-size: 14px; font-weight: 600; color: var(--sl-gold); }
+.co-plan-kicker { font-family: var(--mk-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: var(--sl-gold); margin-bottom: 6px; }
 .co-plan-big { font-family: var(--mk-font-display); font-size: 44px; letter-spacing: 0.03em; line-height: 1; color: var(--sl-text); }
 .co-plan-then { margin-top: 6px; font-size: 15px; color: var(--sl-text2); }
 .co-plan-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sl-text2); }
@@ -255,6 +284,19 @@
 .co-promo-msg.is-ok { color: var(--sl-ok); }
 .co-promo-msg.is-bad { color: var(--sl-bad); }
 
+/* One real trader's review, closing the summary. */
+.co-quote { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--sl-edge); display: flex; flex-direction: column; gap: 10px; }
+.co-quote-stars { font-size: 14px; letter-spacing: 3px; color: var(--sl-gold); }
+.co-quote blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: var(--sl-text); }
+.co-quote figcaption { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--sl-text3); }
+.co-quote figcaption b { color: var(--sl-text2); font-weight: 600; margin-right: 4px; }
+.co-quote-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.4);
+  font: 600 11px var(--mk-font-sans); color: var(--sl-gold); letter-spacing: 0.04em;
+}
+
 /* The end states: expired, already finished, could not load. */
 .co-state { grid-column: 1 / -1; max-width: 520px; margin: 40px auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .co-state[hidden] { display: none; }
@@ -265,9 +307,9 @@
 .co-input:focus-visible { outline: none; }
 
 @media (max-width: 900px) {
-  .co-shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 8px; }
-  .co-main { max-width: none; order: 2; }
-  .co-summary { position: static; order: 1; }
+  .co-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "main"; gap: 20px; padding-top: 8px; }
+  .co-main { max-width: none; }
+  .co-summary { position: static; }
   .co-sum-toggle {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; min-height: 56px; padding: 14px 18px;

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
-<link rel="stylesheet" href="assets/css/checkout.css?v=1">
+<link rel="stylesheet" href="assets/css/checkout.css?v=2">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/support-chat.js?v=1" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
@@ -102,9 +102,21 @@
   </div>
 
   <p class="auth-legal">
-    By creating an account you agree to our <a href="terms.html">Terms</a>, <a href="privacy.html">Privacy Policy</a>, and <a href="disclaimer.html">Risk Disclaimer</a>.
+    By creating an account you agree to our <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>.
   </p>
 </main>
+
+<!-- The standard footer for the purchase path (checkout.html has the same). Links open a new tab so nothing typed
+     here is lost. -->
+<footer class="mk-foot-mini">
+  <nav class="mk-foot-mini__links" aria-label="Legal and contact">
+    <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>
+    <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+    <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>
+    <a href="/contact" target="_blank" rel="noopener">Contact Us</a>
+  </nav>
+  <p class="mk-foot-mini__copy">&copy; 2026 Abinic, LLC. All rights reserved. MAKETZO&reg; is a product of Abinic, LLC.</p>
+</footer>
 
 <script>
 // API base URL — derived from page host so adding a new tier needs no JS change.

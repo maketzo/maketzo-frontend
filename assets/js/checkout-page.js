@@ -67,7 +67,7 @@
     var days = trial && trial.trialPeriodDays ? trial.trialPeriodDays : (trialEnd ? Math.round((trialEnd - Date.now()) / 864e5) : 0);
     var isTrial = !!(trialEnd && days > 0);
 
-    $('coPlanKicker').textContent = 'MAKETZO ' + name;
+    $('coPlanKicker').textContent = ('MAKETZO ' + name).toUpperCase();
     $('coPlanBig').textContent = isTrial ? days + ' Days Free' : today;
     $('coPlanThen').textContent = isTrial ? 'Then ' + next + ' ' + per(interval) + '.' : (next ? 'Then ' + next + ' ' + per(interval) + '.' : '');
     $('coPlanDesc').textContent = li.description || '';
@@ -170,7 +170,10 @@
     var opts = { clientSecret: page.clientSecret, elementsOptions: { appearance: appearance, fonts: fonts } };
     if (fullName) opts.defaultValues = { billingAddress: { name: fullName } };
     var co = stripe.initCheckoutElementsSdk(opts);
-    return { co: co, address: co.createBillingAddressElement({ display: { name: 'full' } }), payment: co.createPaymentElement({ layout: 'tabs' }) };
+    // Card fields only. Link would add its own email and mobile boxes inside the card panel (both already asked above)
+    // and a Bank tab; Stripe's own "you authorize" line is said once, in our line under the button.
+    var payment = co.createPaymentElement({ layout: 'tabs', wallets: { link: 'never' }, terms: { card: 'never' } });
+    return { co: co, address: co.createBillingAddressElement({ display: { name: 'full' } }), payment: payment };
   }
 
   function startStripe() {
