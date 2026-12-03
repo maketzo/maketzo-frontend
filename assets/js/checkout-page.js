@@ -244,8 +244,8 @@
     if (/^\s*\+/.test(raw) && LPN) {
       // Typed or pasted with +: it stays international (+44 7911 123456) and the button follows its country.
       var t = new LPN.AsYouType();
-      out = t.input('+' + d.slice(0, 15));
-      if (t.getCountry()) setCountry(t.getCountry());
+      out = d ? t.input('+' + d.slice(0, 15)) : '+';   // a lone + stays while they type the country code
+      if (d && t.getCountry()) setCountry(t.getCountry());
     } else {
       if (NANP[cc] && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
       d = d.slice(0, NANP[cc] ? 10 : 15);
