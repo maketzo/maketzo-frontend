@@ -252,8 +252,13 @@
       out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
     }
     phoneEl.value = out;
+    // At the end it stays at the end; otherwise right after the same digit, and never in front of a leading +.
     var pos = 0, seen = 0;
-    while (pos < out.length && seen < before) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
+    if (before >= digitsOf(out).length) pos = out.length;
+    else {
+      while (pos < out.length && seen < before) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
+      if (pos === 0 && out.charAt(0) === '+') pos = 1;
+    }
     try { phoneEl.setSelectionRange(pos, pos); } catch (e) {}
   }
   // Backspace over a bracket, space or dash removes the digit before it instead of doing nothing.
