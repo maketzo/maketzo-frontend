@@ -105,28 +105,29 @@
    piece of the app, big enough to read, and each page has its own. It does its thing once when the card comes on screen,
    and again on hover; then it rests. Only transform and opacity move, every animation runs once and the class comes off at
    the end, so nothing runs at rest (Ed's heat rule). Without script the card shows its finished frame. The whole card is
-   the link, and the video still starts from the beginning. The art is cut by tools/site-preview (out/video-cards). */
-.shiw-way { display: flex; justify-content: center; container-type: inline-size; margin: 4px auto 56px; }
-.section-title + .shiw-way { margin-top: 30px; }
+   the link, and the video still starts from the beginning. 520px wide, not the 716 it first had (Ed, the same day: "It's
+   beautiful but it's huge"); a smaller picture is a CLOSER crop, never the same one shrunk. The art is cut by tools/site-preview (out/video-cards). */
+.shiw-way { display: flex; justify-content: center; container-type: inline-size; margin: 4px auto 52px; }
+.section-title + .shiw-way { margin-top: 26px; }
 .shiw-way--left { justify-content: flex-start; margin: 18px 0 8px; }
-.shiw-film { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 386fr) minmax(0, 326fr); width: 716px; max-width: 100%;
-  border: 2.5px solid transparent; border-radius: 16px; overflow: hidden; text-decoration: none; text-align: left; color: var(--mk-text-primary);
+.shiw-film { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 246fr) minmax(0, 270fr); width: 520px; max-width: 100%;
+  border: 2px solid transparent; border-radius: 14px; overflow: hidden; text-decoration: none; text-align: left; color: var(--mk-text-primary);
   background: linear-gradient(110deg, #24364F 50%, #1A283C 100%) padding-box, var(--mk-gold-gradient) border-box;
-  box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .85), 0 0 46px -12px rgba(229, 197, 114, .34); transition: transform .25s ease; }
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, .85), 0 0 34px -12px rgba(229, 197, 114, .34); transition: transform .25s ease; }
 .shiw-film:hover { transform: translateY(-2px); }
 .shiw-film:focus-visible { outline: 3px solid var(--mk-gold-300); outline-offset: 4px; }
 .shiw-scene { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; background: #1D2C42; border-right: 2px solid var(--mk-gold-500); }
 .shiw-scene img { display: block; position: absolute; max-width: none; }
-.shiw-film-text { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 18px 22px 18px 28px; }
-.shiw-film-title { font-family: var(--mk-font-sans); font-size: 22px; font-weight: 600; line-height: 1.27; text-wrap: balance; }
-.shiw-film-meta { display: flex; align-items: center; gap: 16px; font-family: var(--mk-font-mono); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #DCE3EC; }
+.shiw-film-text { display: flex; flex-direction: column; justify-content: center; gap: 11px; padding: 10px 14px 10px 20px; }
+.shiw-film-title { font-family: var(--mk-font-sans); font-size: 17px; font-weight: 600; line-height: 1.28; text-wrap: balance; }
+.shiw-film-meta { display: flex; align-items: center; gap: 11px; font-family: var(--mk-font-mono); font-size: 12px; font-weight: 500; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: #DCE3EC; }
 /* the play button: solid gold, a dark triangle, a second ring around it */
-.shiw-film-play { position: relative; flex: none; width: 50px; height: 50px; margin: 6px; border-radius: 50%; background: var(--mk-gold-gradient);
-  box-shadow: 0 0 0 3px #1A283C, 0 0 0 6px var(--mk-gold-400), 0 8px 22px rgba(0, 0, 0, .45); }
-.shiw-film-play::before { content: ""; position: absolute; left: 19.5px; top: 15px; border-left: 16px solid #0B0E14; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
-.shiw-film-play::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2.5px solid var(--mk-gold-400); opacity: 0; }
+.shiw-film-play { position: relative; flex: none; width: 34px; height: 34px; margin: 5px; border-radius: 50%; background: var(--mk-gold-gradient);
+  box-shadow: 0 0 0 2.5px #1A283C, 0 0 0 5px var(--mk-gold-400), 0 6px 16px rgba(0, 0, 0, .45); }
+.shiw-film-play::before { content: ""; position: absolute; left: 13px; top: 10px; border-left: 11.5px solid #0B0E14; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.shiw-film-play::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2.5px solid var(--mk-gold-400); opacity: 0; }
 /* the player's line along the bottom edge, drawn while the moment plays */
-.shiw-film-line { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 3; background: linear-gradient(90deg, var(--mk-gold-500), var(--mk-gold-300)); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
+.shiw-film-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3; background: linear-gradient(90deg, var(--mk-gold-500), var(--mk-gold-300)); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
 
 /* the moments. A piece of the app lifted off its stage: */
 .shiw-scene .sf-plate { position: absolute; left: 6%; top: 50%; width: 88%; translate: 0 -50%; overflow: hidden; border-radius: 2.4cqw; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 5cqw 8cqw -2cqw rgba(0, 0, 0, .75); }
@@ -138,27 +139,23 @@
   box-shadow: 0 0 0 .6cqw rgba(255, 96, 84, .9), 0 0 5cqw rgba(255, 72, 60, .75), 0 0 14cqw rgba(255, 72, 60, .5); }
 .sf-empty { opacity: 0; }
 .shiw-scene .sf-x { left: 46.16%; top: 34.48%; width: 10.04%; height: auto; }
-/* Journal: the month lights up, day by day */
-.sf-wall { position: absolute; left: .4%; top: 50%; width: 165.5%; aspect-ratio: 1646 / 594; translate: 0 -50%; }
-.sf-veils { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); }
-.sf-veils b { margin: .2cqw; border-radius: 1.4cqw; background: #1D2C42; opacity: 0; }
-.sf-veils b:nth-child(5n + 4), .sf-veils b:nth-child(5n) { visibility: hidden; }
-/* Focus Room: the Loss Reset takes one breath */
-.shiw-scene .sf-ring { left: 50%; top: 50%; width: 50%; height: auto; translate: -50% -50%; }
+/* Journal: the days light up, one by one */
+.sf-veils { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.sf-veils b { margin: .4cqw; border-radius: 2cqw; background: #1D2C42; opacity: 0; }
 /* Why MAKETZO: the day climbs, the floor holds, the profit stays */
 .sf-cover { position: absolute; inset: 0; background: rgba(27, 39, 54, .8); transform: translateX(101%); border-left: 3px solid var(--mk-gold-400); }
-.shiw-scene .sf-keep { top: auto; bottom: 8%; translate: none; left: 12%; width: 76%; aspect-ratio: 286 / 74; }
+.shiw-scene .sf-keep { top: auto; bottom: 9%; translate: none; left: 8%; width: 84%; aspect-ratio: 1064 / 192; }
 /* Pricing: the day's contract gets signed. The ink sits behind a sliding window: the window moves right while the ink
    moves left by the same amount, so the name stays put and appears as if written. */
-.sf-pen { position: absolute; left: 6.19%; top: 21.57%; width: 88.87%; height: 44.27%; overflow: hidden; }
+.sf-pen { position: absolute; left: 6.19%; top: 26.29%; width: 88.87%; height: 46.74%; overflow: hidden; }
 .sf-pen b { position: absolute; inset: 0; }
 
-/* a narrow column (a phone, a blog post): the picture on top, the words under it */
-@container (max-width: 660px) {
-  .shiw-film { grid-template-columns: minmax(0, 1fr); width: 100%; }
+/* a phone: the picture on top, the words under it */
+@container (max-width: 500px) {
+  .shiw-film { grid-template-columns: minmax(0, 1fr); width: 290px; }
   .shiw-scene { border-right: 0; border-bottom: 2px solid var(--mk-gold-500); }
-  .shiw-film-text { flex-direction: row; align-items: center; justify-content: space-between; padding: 13px 12px 15px 16px; gap: 10px; }
-  .shiw-film-title { font-size: 17px; }
+  .shiw-film-text { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 9px 10px 14px; gap: 8px; }
+  .shiw-film-title { font-size: 16px; }
   .shiw-film-meta { flex-direction: row-reverse; gap: 8px; letter-spacing: .04em; white-space: nowrap; }
   .shiw-film-meta .sf-word { display: none; }
 }
@@ -171,11 +168,10 @@
 .is-on .sf-empty { animation: sfOut .1s linear .95s both; }
 .is-on .sf-x { animation: sfIn .1s linear .9s both; }
 .is-on .sf-glow { animation: sfIn .45s ease-out .97s both; }
-.is-on .sf-veils b { animation: sfVeil .5s ease-out both; animation-delay: calc(.2s + var(--i) * .15s); }
+.is-on .sf-veils b { animation: sfVeil .5s ease-out both; animation-delay: calc(.25s + var(--i) * .38s); }
 .is-on .sf-keep { animation: sfIn .5s ease-out 1.4s both; }
 .is-on .shiw-film-play::after { animation: sfGlow .95s ease-out 2.2s both; }
 @media (prefers-reduced-motion: no-preference) {
-  .is-armed .sf-ring { transform: scale(.72); }
   .is-armed .sf-cover { transform: none; }
   .is-armed .sf-pen { transform: translateX(-100%); } .is-armed .sf-pen b { transform: translateX(100%); }
   .is-on .shiw-film-line { animation: sfLine 2.5s linear both; }
@@ -183,7 +179,6 @@
   .is-on .shiw-film-play::after { animation-name: sfRipple; }
   .is-on .sf-x { animation: sfSlam .32s cubic-bezier(.5, 0, .9, .4) .66s both; }
   .is-on .sf-row { animation: sfHit .38s ease-out .97s both; }
-  .is-on .sf-ring { animation: sfBreath 2.4s ease-in-out both; }
   .is-on .sf-cover { animation: sfWipe 1.35s cubic-bezier(.4, .1, .4, 1) .2s both; }
   .is-on .sf-keep { animation: sfRise .5s cubic-bezier(.2, .9, .3, 1) 1.4s both; }
   .is-on .sf-pen { animation: sfPen 1.7s cubic-bezier(.35, .1, .5, 1) .3s both; }
@@ -198,7 +193,6 @@
 @keyframes sfNod { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.1); } }
 @keyframes sfSlam { 0% { transform: scale(3.4); opacity: 0; } 45% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes sfHit { 0%, 100% { transform: none; } 25% { transform: translateY(1.2cqw) rotate(-.5deg); } 60% { transform: translateY(-.5cqw) rotate(.2deg); } }
-@keyframes sfBreath { 0% { transform: scale(.72); } 62% { transform: scale(1.1); } 100% { transform: scale(1); } }
 @keyframes sfWipe { from { transform: none; } to { transform: translateX(101%); } }
 @keyframes sfRise { from { transform: translateY(5cqw) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sfPen { from { transform: translateX(-100%); } to { transform: none; } }
