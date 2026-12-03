@@ -207,7 +207,9 @@
   var phoneEl = $('coPhone');
   var ccEl = $('coCc');
   var cc = 'US';
-  var NANP = { US: 1, CA: 1 };
+  var NANP = { US: 1, CA: 1 };   // pinned at the top of the list
+  // Every +1 country (US, Canada, the Caribbean) shares one 10-digit format.
+  function isNanp(c) { try { return LPN ? LPN.getCountryCallingCode(c) === '1' : !!NANP[c]; } catch (e) { return false; } }
   var regionName = (function () {
     try { var dn = new Intl.DisplayNames(['en'], { type: 'region' }); return function (c) { return dn.of(c) || c; }; }
     catch (e) { return function (c) { return c; }; }
@@ -241,14 +243,24 @@
     var before = digitsOf(raw.slice(0, caret)).length;
     var d = digitsOf(raw);
     var out;
-    if (/^\s*\+/.test(raw) && LPN) {
-      // Typed or pasted with +: it stays international (+44 7911 123456) and the button follows its country.
+    var plus = /^\s*\+/.test(raw) && LPN;
+    if (plus && d.length > 1 && d.charAt(0) === '1') {
+      // +1 typed, pasted or autofilled: the +1 belongs on the button and the field shows (646) 555-0123.
+      var t1 = new LPN.AsYouType();
+      t1.input('+' + d.slice(0, 11));
+      setCountry(t1.getCountry() || (isNanp(cc) ? cc : 'US'));
+      d = d.slice(1);
+      before = Math.max(0, before - 1);
+      plus = false;
+    }
+    if (plus) {
+      // Any other + number stays international (+44 7911 123456) and the button follows its country.
       var t = new LPN.AsYouType();
       out = d ? t.input('+' + d.slice(0, 15)) : '+';   // a lone + stays while they type the country code
       if (d && t.getCountry()) setCountry(t.getCountry());
     } else {
-      if (NANP[cc] && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
-      d = d.slice(0, NANP[cc] ? 10 : 15);
+      if (isNanp(cc) && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
+      d = d.slice(0, isNanp(cc) ? 10 : 15);
       out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
     }
     phoneEl.value = out;
@@ -283,7 +295,7 @@
     if (!digitsOf(phoneEl.value)) return '';
     if (!LPN) return '';   // the library failed to load: the server checks the shape
     if (phoneE164()) return '';
-    return NANP[cc] ? 'Enter a 10-digit mobile number, area code first.' : 'Enter a mobile number for ' + regionName(cc) + ', or change the country.';
+    return isNanp(cc) ? 'Enter a 10-digit mobile number, area code first.' : 'Enter a mobile number for ' + regionName(cc) + ', or change the country.';
   }
   function setPhoneError(msg) {
     $('coPhoneError').textContent = msg || '';
