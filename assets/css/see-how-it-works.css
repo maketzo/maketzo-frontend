@@ -208,11 +208,7 @@
   .shiw-pair > .btn-primary, .shiw-pair > .btn-secondary { width: 100%; justify-content: center; text-align: center; }
 }
 
-/* ── THE BLOG'S VIDEO CARD: when a post links the walkthrough, the poster follows that paragraph (lib/guide-shots.js
-   placeInPost). It is the post's one product connection, in place of an app screen. */
-.blog-tour { margin: 34px 0 36px; }
-.blog-tour a { display: block; position: relative; overflow: hidden; border-radius: 10px; border: 1px solid rgba(212, 175, 55, .25);
-  text-decoration: none; container-type: inline-size; transition: border-color .2s ease; }
-.blog-tour a:hover, .blog-tour a:focus-visible { border-color: var(--mk-gold-400); outline: none; }
-.blog-tour img { display: block; width: 100%; height: auto; }
-.blog-tour .shiw-start { pointer-events: none; }
+/* ── IN A BLOG POST: when a post links the walkthrough, the card follows that paragraph (lib/guide-shots.js placeInPost), as
+   the post's one product connection. A post sets its links gold and underlined; this one is a card. */
+.blog-tour-film { margin-top: 30px; }
+.blog-article .prose-wrap .shiw-way .shiw-film { color: var(--mk-text-primary); text-decoration: none; }
