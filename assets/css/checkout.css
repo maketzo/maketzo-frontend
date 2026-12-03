@@ -117,6 +117,7 @@
   grid-template-areas: "main summary";
   gap: 56px;
   align-items: start;
+  align-content: start;   /* a short page never stretches the rows apart */
 }
 .co-main { grid-area: main; min-width: 0; max-width: 580px; }
 .co-summary { grid-area: summary; }
@@ -265,7 +266,8 @@
 .co-lines { border-top: 1px solid var(--sl-edge); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
 .co-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--sl-text2); }
 .co-line[hidden] { display: none; }
-.co-line b { font-family: var(--mk-font-mono); font-weight: 500; color: var(--sl-text); white-space: nowrap; }
+/* Money in the sans with even-width digits: the mono set "$0.00" with a gap either side of the point. */
+.co-line b { font-family: var(--mk-font-sans); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sl-text); white-space: nowrap; }
 .co-line--good b { color: var(--sl-ok); }
 .co-line--total { font-size: 16px; font-weight: 700; color: var(--sl-text); }
 .co-line--total b { font-size: 20px; }
@@ -315,7 +317,7 @@
     width: 100%; min-height: 56px; padding: 14px 18px;
     border: 0; background: none; color: var(--sl-text); font: 600 15px var(--mk-font-sans); text-align: left; cursor: pointer;
   }
-  .co-sum-toggle b { font-family: var(--mk-font-mono); font-weight: 500; }
+  .co-sum-toggle b { font-family: var(--mk-font-sans); font-weight: 700; font-variant-numeric: tabular-nums; }
   .co-sum-toggle svg { transition: transform 180ms ease; color: var(--sl-text2); }
   .co-summary.is-open .co-sum-toggle svg { transform: rotate(180deg); }
   .co-summary:not(.is-open) .co-sum-body { display: none; }
@@ -326,6 +328,8 @@
   .co-shell { padding: 8px 16px 48px; }
   .co-secure span { display: none; }
   .mk-form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mk-foot-mini__links { gap: 2px 18px; }
+  .mk-foot-mini__links a + a::before { content: none; }
   .co-pay { padding: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
