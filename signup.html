@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
+<link rel="stylesheet" href="assets/css/checkout.css?v=1">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/support-chat.js?v=1" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
@@ -33,7 +34,7 @@
   <meta property="og:image:alt" content="MAKETZO. You know the rules. You break them anyway. The discipline system for day traders, 7 days free.">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="auth-body">
+<body class="auth-body mk-slate">
 
 <div class="bg-trading" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -70,12 +71,18 @@
     <div class="auth-divider" id="divider"><span>or</span></div>
 
     <form id="signupForm" data-form-id="signup" novalidate>
-      <div class="mk-form-field" id="nameField">
-        <label for="name">Your name</label>
-        <input id="name" name="name" type="text" autocomplete="name" maxlength="100">
+      <div class="mk-form-row" id="nameField">
+        <div class="mk-form-field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" enterkeyhint="next">
+        </div>
+        <div class="mk-form-field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="80" enterkeyhint="next">
+        </div>
       </div>
       <div class="mk-form-field">
-        <label for="email">Email</label>
+        <label for="email">Email address</label>
         <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
       </div>
       <div class="mk-form-field" id="passwordField">
@@ -265,14 +272,35 @@ const googleLabel   = document.getElementById('googleBtnLabel');
 const divider       = document.getElementById('divider');
 const footLink      = document.getElementById('footLink');
 
+// Step 2 is our own checkout page on tiers where the backend says so (GET /billing/checkout-mode, maketzo-backend
+// lib/checkout-page.js); there this page is "Step 1 of 2" and its button says what comes next. Elsewhere, unchanged.
+let ownCheckout = false;
+function setNameRequired(on) {
+  document.getElementById('firstName').required = on;
+  document.getElementById('lastName').required = on;
+}
+function submitLabel() {
+  if (!tier) return 'Create account';
+  if (ownCheckout) return 'Continue to Payment';
+  return tier.isIndicator ? `Subscribe, ${tier.amount}` : `Start ${isReferred ? 14 : 7}-day free trial`;
+}
+if (hasPlan) {
+  fetch(API + '/billing/checkout-mode').then(r => r.json()).then(d => {
+    if (!d || d.page !== 'own') return;
+    ownCheckout = true;
+    document.getElementById('eyebrow').textContent = 'STEP 1 OF 2 · ' + (tier.isIndicator ? 'EDGE + PULSE' : tier.name.toUpperCase() + ' TRIAL');
+    document.getElementById('title').innerHTML = 'Create your <em>account.</em>';
+    applyMode(mode);
+  }).catch(() => {});
+}
+
 function applyMode(next) {
   mode = next;
-  const nameInput = document.getElementById('name');
   const passwordInput = document.getElementById('password');
 
   if (mode === 'signup') {
     nameField.hidden = false;
-    nameInput.required = true;
+    setNameRequired(true);
     passwordField.hidden = false;
     passwordInput.required = true;
     passwordInput.minLength = 12;
@@ -288,12 +316,12 @@ function applyMode(next) {
     if (checks) checks.hidden = false;
     turnstileWrap.style.display = '';
     divider.style.display = '';
-    submitBtn.textContent = tier ? (tier.isIndicator ? `Subscribe, ${tier.amount}` : `Start ${isReferred ? 14 : 7}-day free trial`) : 'Create account';
+    submitBtn.textContent = submitLabel();
     googleLabel.textContent = tier ? (tier.isIndicator ? 'Continue with Google for Edge + Pulse' : `Continue with Google to start ${tier.name} trial`) : 'Continue with Google';
     footLink.innerHTML = 'Already have an account? <a href="login.html' + (planQuery ? '?' + planQuery : '') +'">Sign in</a>';
   } else if (mode === 'login-password') {
     nameField.hidden = true;
-    nameInput.required = false;
+    setNameRequired(false);
     passwordField.hidden = false;
     passwordInput.required = true;
     passwordInput.minLength = 0;
@@ -304,12 +332,12 @@ function applyMode(next) {
     if (checksOff) checksOff.hidden = true;
     turnstileWrap.style.display = 'none';
     divider.style.display = '';
-    submitBtn.textContent = tier ? (tier.isIndicator ? `Sign in & subscribe, ${tier.amount}` : 'Sign in & start trial') : 'Sign in';
+    submitBtn.textContent = tier ? (ownCheckout ? 'Sign in and continue' : tier.isIndicator ? `Sign in & subscribe, ${tier.amount}` : 'Sign in & start trial') : 'Sign in';
     googleLabel.textContent = 'Continue with Google instead';
     footLink.innerHTML = 'Forgot your password? <a href="forgot-password.html">Reset it</a>';
   } else if (mode === 'login-google') {
     nameField.hidden = true;
-    document.getElementById('name').required = false;
+    setNameRequired(false);
     passwordField.hidden = true;
     document.getElementById('password').required = false;
     turnstileWrap.style.display = 'none';
@@ -460,8 +488,10 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
     }
 
     // mode === 'signup'
-    const name = document.getElementById('name').value.trim();
-    if (!name)              { showBanner('Name is required.', 'error'); return; }
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    if (!firstName) { showBanner('Enter your first name.', 'error'); document.getElementById('firstName').focus(); return; }
+    if (!lastName)  { showBanner('Enter your last name.', 'error'); document.getElementById('lastName').focus(); return; }
     const passwordProblem = window.MaketzoPasswordRules ? MaketzoPasswordRules.firstError(password, email) : (password.length < 12 ? 'Password must be at least 12 characters' : null);
     if (passwordProblem){ showBanner(passwordProblem + '.', 'error'); return; }
 
@@ -481,7 +511,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
       // intendsCheckout: a plan is selected, so the user is headed to Stripe and
       // will be verified via payment — backend skips the (moot) verify email.
       // mkt_anon_id ties the new account to the pages this browser read (the analytics portal's attribution).
-      body: JSON.stringify(Object.assign({ name, email, password, turnstileToken, intendsCheckout: hasPlan, ref: refCode },
+      body: JSON.stringify(Object.assign({ firstName, lastName, email, password, turnstileToken, intendsCheckout: hasPlan, ref: refCode },
         (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') ? {} : { mkt_anon_id: visitBody().mkt_anon_id }))
     });
     const data = await res.json().catch(() => ({}));

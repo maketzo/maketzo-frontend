@@ -41,6 +41,10 @@ ErrorDocument 404 /404.html
     Require all denied
 </Files>
 
+# HSTS: a browser that has seen maketzo.co once never tries plain http again (found missing 2026-12-02 when Ed asked
+# whether the new checkout form is secure; http already 301s to https). One year, no subdomain or preload commitment.
+Header always set Strict-Transport-Security "max-age=31536000"
+
 # MIME types for modern image formats
 # Hostinger / LiteSpeed do not register these by default; without this block
 # AVIF is served as text/plain and some browsers refuse it.
