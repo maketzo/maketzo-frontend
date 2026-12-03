@@ -231,8 +231,24 @@
   })();
   function digitsOf(s) { return String(s || '').replace(/\D/g, ''); }
   function dialOf(c) { try { return LPN ? LPN.getCountryCallingCode(c) : '1'; } catch (e) { return ''; } }
+  // The placeholder is a real mobile number shape for the country picked (Ed, 2026-12-02: international numbers are not
+  // all 10 digits; E.164 allows up to 15 with the country code). The US keeps his (555) 000-0000.
+  var EXAMPLES = window.LPN_EXAMPLES || {};
+  function placeholderFor(c) {
+    if (c === 'US') return '(555) 000-0000';
+    if (!LPN || !EXAMPLES[c]) return '';
+    try { return LPN.parsePhoneNumber(EXAMPLES[c], c).formatNational(); } catch (e) { return ''; }
+  }
+  // Longer than any number in this country (or, with +, the one the code names) is refused as it is typed.
+  function fitLength(digits, country) {
+    if (!LPN || !LPN.validatePhoneNumberLength) return digits;
+    var d = digits;
+    try { while (d && LPN.validatePhoneNumberLength(country ? d : '+' + d, country || undefined) === 'TOO_LONG') d = d.slice(0, -1); } catch (e) {}
+    return d;
+  }
   function setCountry(c) {
     cc = c;
+    phoneEl.placeholder = placeholderFor(c);
     $('coCcFace').textContent = c + ' +' + dialOf(c);
     ccBtn.setAttribute('aria-label', 'Country code, ' + regionName(c) + ' +' + dialOf(c));
     [].forEach.call(ccList.querySelectorAll('[role=option]'), function (li) { li.setAttribute('aria-selected', li.getAttribute('data-cc') === c ? 'true' : 'false'); });
@@ -350,11 +366,12 @@
     if (plus) {
       // Any other + number stays international (+44 7911 123456) and the button follows its country.
       var t = new LPN.AsYouType();
-      out = d ? t.input('+' + d.slice(0, 15)) : '+';   // a lone + stays while they type the country code
+      d = fitLength(d.slice(0, 15), null);
+      out = d ? t.input('+' + d) : '+';   // a lone + stays while they type the country code
       if (d && t.getCountry()) setCountry(t.getCountry());
     } else {
       if (isNanp(cc) && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
-      d = d.slice(0, isNanp(cc) ? 10 : 15);
+      d = fitLength(d.slice(0, isNanp(cc) ? 10 : 15), cc);
       out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
     }
     phoneEl.value = out;
