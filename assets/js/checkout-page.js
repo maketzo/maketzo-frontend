@@ -254,8 +254,12 @@
   function drawList(q) {
     var query = String(q || '').trim().toLowerCase().replace(/^\+/, '');
     ccList.textContent = '';
+    // People type the start of a word ("uni" is United States, not Réunion), a two-letter code, or the dialing code.
+    var plain = function (s) { return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() : s.toLowerCase(); };
     var shown = countries.filter(function (x) {
-      return !query || x.name.toLowerCase().indexOf(query) !== -1 || x.cc.toLowerCase() === query || x.dial.indexOf(query) === 0;
+      if (!query) return true;
+      var words = plain(x.name).split(/[\s,.()'-]+/);
+      return words.some(function (w) { return w.indexOf(plain(query)) === 0; }) || x.cc.toLowerCase() === query || x.dial.indexOf(query) === 0;
     });
     shown.forEach(function (x, i) {
       if (!query && i === 2) { var sep = document.createElement('li'); sep.className = 'co-cc-sep'; sep.setAttribute('role', 'presentation'); ccList.appendChild(sep); }
