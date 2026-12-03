@@ -1,6 +1,6 @@
 /* checkout-page.js: draws maketzo.co/checkout, step 2 of the purchase path (Ed's pick A, 2026-12-02).
    The backend made a Stripe Checkout Session for this page (ui_mode 'elements', maketzo-backend lib/checkout-page.js);
-   this script reads it by the ?session= id, mounts Stripe's Billing Address Element (split first and last name, free
+   this script reads it by the ?session= id, mounts Stripe's Billing Address Element (the name filled in from step 1, free
    address suggestions) and Payment Element themed to Raised Slate, keeps the plan summary in step with Stripe's own
    numbers (a promo code changes them), saves the mobile number and the email opt-in, then confirms with Stripe, which
    sends the trader to /billing/checkout-success (logged in, into the app).
@@ -163,21 +163,28 @@
   };
   var fonts = [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap' }];
 
+  // The billing name is one field, filled in from step 1, so nobody types their name twice. Stripe takes no name
+  // prefill on its split first/last layout (it refuses both a full name and separate parts there, tested on dev
+  // 2026-12-02), and first and last are already saved from step 1.
+  function makeCheckout(stripe, fullName) {
+    var opts = { clientSecret: page.clientSecret, elementsOptions: { appearance: appearance, fonts: fonts } };
+    if (fullName) opts.defaultValues = { billingAddress: { name: fullName } };
+    var co = stripe.initCheckoutElementsSdk(opts);
+    return { co: co, address: co.createBillingAddressElement({ display: { name: 'full' } }), payment: co.createPaymentElement({ layout: 'tabs' }) };
+  }
+
   function startStripe() {
     var stripe = window.Stripe(page.publishableKey);
     var fullName = [page.firstName, page.lastName].filter(Boolean).join(' ');
-    var opts = { clientSecret: page.clientSecret, elementsOptions: { appearance: appearance, fonts: fonts } };
-    try {
-      checkout = stripe.initCheckoutElementsSdk(fullName ? Object.assign({}, opts, { defaultValues: { billingAddress: { name: fullName } } }) : opts);
-    } catch (e) {
-      // A prefill Stripe will not take never costs the page: start without it.
-      checkout = stripe.initCheckoutElementsSdk(opts);
-    }
+    var made;
+    try { made = makeCheckout(stripe, fullName); }
+    catch (e) { made = makeCheckout(stripe, ''); }   // a prefill Stripe will not take never costs the page
+    checkout = made.co;
     checkout.on('change', render);
     $('coAddress').textContent = '';
     $('coPayment').textContent = '';
-    checkout.createBillingAddressElement({ display: { name: 'split' } }).mount('#coAddress');
-    checkout.createPaymentElement({ layout: 'tabs' }).mount('#coPayment');
+    made.address.mount('#coAddress');
+    made.payment.mount('#coPayment');
     return checkout.loadActions().then(function (r) {
       if (!r || r.type !== 'success') throw new Error((r && r.error && r.error.message) || 'actions');
       actions = r.actions;
