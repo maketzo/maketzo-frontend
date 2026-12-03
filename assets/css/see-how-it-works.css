@@ -142,13 +142,9 @@
 /* Journal: the days light up, one by one */
 .sf-veils { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
 .sf-veils b { margin: .4cqw; border-radius: 2cqw; background: #1D2C42; opacity: 0; }
-/* Why MAKETZO: the day climbs, the floor holds, the profit stays */
+/* Why MAKETZO and Pricing: the day climbs, the floor holds, the profit stays */
 .sf-cover { position: absolute; inset: 0; background: rgba(27, 39, 54, .8); transform: translateX(101%); border-left: 3px solid var(--mk-gold-400); }
 .shiw-scene .sf-keep { top: auto; bottom: 9%; translate: none; left: 8%; width: 84%; aspect-ratio: 1064 / 192; }
-/* Pricing: the day's contract gets signed. The ink sits behind a sliding window: the window moves right while the ink
-   moves left by the same amount, so the name stays put and appears as if written. */
-.sf-pen { position: absolute; left: 6.19%; top: 26.29%; width: 88.87%; height: 46.74%; overflow: hidden; }
-.sf-pen b { position: absolute; inset: 0; }
 
 /* a phone: the picture on top, the words under it */
 @container (max-width: 500px) {
@@ -173,7 +169,6 @@
 .is-on .shiw-film-play::after { animation: sfGlow .95s ease-out 2.2s both; }
 @media (prefers-reduced-motion: no-preference) {
   .is-armed .sf-cover { transform: none; }
-  .is-armed .sf-pen { transform: translateX(-100%); } .is-armed .sf-pen b { transform: translateX(100%); }
   .is-on .shiw-film-line { animation: sfLine 2.5s linear both; }
   .is-on .shiw-film-play { animation: sfNod .5s ease-in-out 2.15s both; }
   .is-on .shiw-film-play::after { animation-name: sfRipple; }
@@ -181,8 +176,6 @@
   .is-on .sf-row { animation: sfHit .38s ease-out .97s both; }
   .is-on .sf-cover { animation: sfWipe 1.35s cubic-bezier(.4, .1, .4, 1) .2s both; }
   .is-on .sf-keep { animation: sfRise .5s cubic-bezier(.2, .9, .3, 1) 1.4s both; }
-  .is-on .sf-pen { animation: sfPen 1.7s cubic-bezier(.35, .1, .5, 1) .3s both; }
-  .is-on .sf-pen b { animation: sfInk 1.7s cubic-bezier(.35, .1, .5, 1) .3s both; }
 }
 @keyframes sfIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sfOut { from { opacity: 1; } to { opacity: 0; } }
@@ -195,8 +188,6 @@
 @keyframes sfHit { 0%, 100% { transform: none; } 25% { transform: translateY(1.2cqw) rotate(-.5deg); } 60% { transform: translateY(-.5cqw) rotate(.2deg); } }
 @keyframes sfWipe { from { transform: none; } to { transform: translateX(101%); } }
 @keyframes sfRise { from { transform: translateY(5cqw) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sfPen { from { transform: translateX(-100%); } to { transform: none; } }
-@keyframes sfInk { from { transform: translateX(100%); } to { transform: none; } }
 
 /* ── THE CLOSING PAIR: the trial button with See How It Works beside it, the homepage hero's pair, in a page's or a
    post's closing block. */
