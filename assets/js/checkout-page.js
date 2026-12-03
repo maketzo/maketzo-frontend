@@ -197,21 +197,110 @@
   }
 
   // ── Our fields: the mobile number ───────────────────────────
-  var PHONE_MSG = 'Enter your mobile number with the area code, like (555) 555-0123.';
-  function phoneProblem(v) {
-    var t = (v || '').trim();
-    if (!t) return '';
-    var digits = t.replace(/\D/g, '');
-    return digits.length >= 7 && digits.length <= 15 ? '' : PHONE_MSG;
+  // Ed's pick (2026-12-02): a country button set to US +1, the number formatted as it is typed, (555) 000-0000.
+  // Research behind it: Baymard (89% type a number in more than one format even when shown one, so format for them)
+  // and GOV.UK (never fight a paste; check with Google's libphonenumber). Letters never get in; a pasted or autofilled
+  // "+1 646.555.0123" cleans itself up; a number starting with + picks its own country. The "mobile" rules reject
+  // numbers that are not mobiles where a country's mobiles have their own ranges; in the US and Canada nothing tells a
+  // mobile from a landline for free, so there it is a real 10-digit number.
+  var LPN = window.libphonenumber || null;
+  var phoneEl = $('coPhone');
+  var ccEl = $('coCc');
+  var cc = 'US';
+  var NANP = { US: 1, CA: 1 };
+  var regionName = (function () {
+    try { var dn = new Intl.DisplayNames(['en'], { type: 'region' }); return function (c) { return dn.of(c) || c; }; }
+    catch (e) { return function (c) { return c; }; }
+  })();
+  function digitsOf(s) { return String(s || '').replace(/\D/g, ''); }
+  function setCountry(c) {
+    cc = c;
+    ccEl.value = c;
+    $('coCcFace').textContent = c + ' +' + (LPN ? LPN.getCountryCallingCode(c) : '1');
+  }
+  // US and Canada first, then every country by name.
+  if (LPN) {
+    var all = LPN.getCountries().filter(function (c) { return !NANP[c]; })
+      .map(function (c) { return [c, regionName(c)]; })
+      .sort(function (a, b) { return a[1].localeCompare(b[1]); });
+    ccEl.textContent = '';
+    [['US', regionName('US')], ['CA', regionName('CA')]].concat(all).forEach(function (r, i) {
+      var o = document.createElement('option');
+      o.value = r[0];
+      o.textContent = r[1] + ' (+' + LPN.getCountryCallingCode(r[0]) + ')';
+      ccEl.appendChild(o);
+      if (i === 1) { var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; ccEl.appendChild(sep); }
+    });
+    setCountry('US');
+  }
+  ccEl.addEventListener('change', function () { setCountry(this.value); formatPhone(phoneEl.value.length); if ($('coPhoneError').textContent) setPhoneError(phoneProblem()); phoneEl.focus(); });
+
+  // Re-draw the number in its country's format and put the cursor back after the same digit it was after.
+  function formatPhone(caret) {
+    var raw = phoneEl.value;
+    var before = digitsOf(raw.slice(0, caret)).length;
+    var d = digitsOf(raw);
+    if (/^\s*\+/.test(raw) && LPN) {
+      var t = new LPN.AsYouType();
+      t.input('+' + d);
+      var found = t.getCountry();
+      if (!found) { phoneEl.value = '+' + d; return; }   // still typing the country code
+      var nat = t.getNationalNumber() || '';
+      before = Math.max(0, before - (d.length - nat.length));
+      setCountry(found);
+      d = nat;
+    }
+    if (NANP[cc] && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
+    d = d.slice(0, NANP[cc] ? 10 : 15);
+    var out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
+    phoneEl.value = out;
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < before) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
+    try { phoneEl.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  // Backspace over a bracket, space or dash removes the digit before it instead of doing nothing.
+  phoneEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Backspace' || this.selectionStart !== this.selectionEnd) return;
+    var i = this.selectionStart;
+    if (i === 0 || /\d/.test(this.value.charAt(i - 1))) return;
+    var j = i - 1;
+    while (j >= 0 && !/\d/.test(this.value.charAt(j))) j--;
+    if (j < 0) return;
+    e.preventDefault();
+    this.value = this.value.slice(0, j) + this.value.slice(j + 1);
+    formatPhone(j);
+    if ($('coPhoneError').textContent) setPhoneError(phoneProblem());
+  });
+
+  function phoneE164() {
+    if (!LPN || !digitsOf(phoneEl.value)) return '';
+    try { var p = LPN.parsePhoneNumber(phoneEl.value, cc); return p && p.isValid() ? p.number : ''; } catch (e) { return ''; }
+  }
+  function phoneProblem() {
+    if (!digitsOf(phoneEl.value)) return '';
+    if (!LPN) return '';   // the library failed to load: the server checks the shape
+    if (phoneE164()) return '';
+    return NANP[cc] ? 'Enter a 10-digit mobile number, area code first.' : 'Enter a mobile number for ' + regionName(cc) + ', or change the country.';
   }
   function setPhoneError(msg) {
     $('coPhoneError').textContent = msg || '';
-    $('coPhone').setAttribute('aria-invalid', msg ? 'true' : 'false');
+    phoneEl.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
-  // Checked when the trader leaves it; once it shows an error, re-checked on every keystroke so it clears the moment
-  // the number is whole.
-  $('coPhone').addEventListener('blur', function () { setPhoneError(phoneProblem(this.value)); });
-  $('coPhone').addEventListener('input', function () { if ($('coPhoneError').textContent) setPhoneError(phoneProblem(this.value)); });
+  // Formatted on every keystroke; checked when the trader leaves the field, and once it shows an error, re-checked on
+  // every keystroke so the error clears the moment the number is whole.
+  phoneEl.addEventListener('input', function () {
+    formatPhone(this.selectionStart == null ? this.value.length : this.selectionStart);
+    if ($('coPhoneError').textContent) setPhoneError(phoneProblem());
+  });
+  phoneEl.addEventListener('blur', function () { setPhoneError(phoneProblem()); });
+  // A number already on the account comes back in its own country's format.
+  function showSavedPhone(e164) {
+    if (!e164) return;
+    if (LPN) {
+      try { var p = LPN.parsePhoneNumber(e164); if (p && p.country) { setCountry(p.country); phoneEl.value = p.formatNational(); return; } } catch (e) {}
+    }
+    phoneEl.value = e164;
+  }
 
   // ── Promo code ──────────────────────────────────────────────
   $('coPromoOpen').addEventListener('click', function () {
@@ -279,9 +368,10 @@
     e.preventDefault();
     if (busy || !actions) return;
     $('coError').hidden = true;
-    var phone = $('coPhone').value;
-    var pErr = phoneProblem(phone);
-    if (pErr) { setPhoneError(pErr); $('coPhone').focus(); track('mkt_checkout_fail', Object.assign({ reason: 'phone' }, planProps())); return; }
+    var pErr = phoneProblem();
+    if (pErr) { setPhoneError(pErr); phoneEl.focus(); track('mkt_checkout_fail', Object.assign({ reason: 'phone' }, planProps())); return; }
+    // The number as +16465550123; if the library never loaded, what was typed (the server checks it).
+    var phone = phoneE164() || (LPN ? '' : phoneEl.value);
     setBusy(true);
     track('checkout_submit', planProps());
     var s = actions.getSession() || {};
@@ -336,7 +426,7 @@
         }
         page = x.d;
         $('coEmail').textContent = page.email || '';
-        if (page.phone) $('coPhone').value = page.phone;
+        showSavedPhone(page.phone);
         $('coOptIn').checked = !!page.optedIn;
         if (page.note) { $('coGiftText').textContent = page.note; $('coGift').hidden = false; }
         $('coPromo').hidden = !page.promo;

@@ -17,11 +17,12 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
-<link rel="stylesheet" href="assets/css/checkout.css?v=3">
+<link rel="stylesheet" href="assets/css/checkout.css?v=4">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
 <script src="https://js.stripe.com/endive/stripe.js" defer></script>
-<script src="assets/js/checkout-page.js?v=3" defer></script>
+<script src="assets/js/vendor/libphonenumber-mobile.js?v=1.13.17" defer></script>
+<script src="assets/js/checkout-page.js?v=4" defer></script>
 </head>
 <body class="auth-body mk-slate co-body">
 
@@ -107,9 +108,18 @@
           </div>
         </div>
         <div class="co-field">
-          <label for="coPhone">Mobile phone number <span class="co-opt">(optional)</span></label>
-          <input id="coPhone" class="co-input" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="24" aria-describedby="coPhoneHelp coPhoneError">
-          <span class="co-field-help" id="coPhoneHelp">Only used to reach you about your account or a payment. We never sell it.</span>
+          <label for="coPhone">Mobile phone <span class="co-opt">(optional)</span></label>
+          <!-- The country button is a real select under a short face ("US +1"), so a phone shows its own picker.
+               Formatting and checking: libphonenumber (assets/js/vendor), driven by assets/js/checkout-page.js. -->
+          <div class="co-phone">
+            <div class="co-cc">
+              <span class="co-cc-face" id="coCcFace" aria-hidden="true">US +1</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              <select id="coCc" class="co-cc-select" aria-label="Country code"><option value="US">United States (+1)</option></select>
+            </div>
+            <input id="coPhone" class="co-input" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="24" placeholder="(555) 000-0000" aria-describedby="coPhoneHelp coPhoneError">
+          </div>
+          <span class="co-field-help" id="coPhoneHelp">Used only to protect your account and reach you about account matters. Never sold.</span>
           <span class="co-field-error" id="coPhoneError" role="alert"></span>
         </div>
       </fieldset>

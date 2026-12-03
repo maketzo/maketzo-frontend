@@ -184,6 +184,22 @@
 .co-input::placeholder { color: #7E8794; }
 .co-input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.22); }
 .co-input[aria-invalid="true"] { border-color: var(--sl-bad); box-shadow: 0 0 0 3px rgba(248,113,113,0.18); }
+/* Mobile phone: the country button and the number share one row and one edge. */
+.co-phone { display: flex; min-width: 0; }
+.co-phone .co-input { border-top-left-radius: 0; border-bottom-left-radius: 0; min-width: 0; flex: 1 1 auto; }
+.co-cc {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 48px; padding: 0 12px 0 14px;
+  background: var(--sl-raise);
+  border: 1px solid var(--sl-input-edge); border-right: 0;
+  border-radius: 8px 0 0 8px;
+  color: var(--sl-text); font: 500 15px var(--mk-font-sans); white-space: nowrap;
+}
+.co-cc svg { color: var(--sl-text3); }
+.co-cc:focus-within { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.22); position: relative; z-index: 1; }
+/* The real select covers the face, invisible, so a tap opens the phone's own country list. */
+.co-cc-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .co-field-help { font-size: 13px; line-height: 1.45; color: var(--sl-text3); }
 .co-field-error { font-size: 13px; line-height: 1.45; color: var(--sl-bad); }
 .co-field-error:empty { display: none; }
