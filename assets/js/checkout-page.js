@@ -240,19 +240,17 @@
     var raw = phoneEl.value;
     var before = digitsOf(raw.slice(0, caret)).length;
     var d = digitsOf(raw);
+    var out;
     if (/^\s*\+/.test(raw) && LPN) {
+      // Typed or pasted with +: it stays international (+44 7911 123456) and the button follows its country.
       var t = new LPN.AsYouType();
-      t.input('+' + d);
-      var found = t.getCountry();
-      if (!found) { phoneEl.value = '+' + d; return; }   // still typing the country code
-      var nat = t.getNationalNumber() || '';
-      before = Math.max(0, before - (d.length - nat.length));
-      setCountry(found);
-      d = nat;
+      out = t.input('+' + d.slice(0, 15));
+      if (t.getCountry()) setCountry(t.getCountry());
+    } else {
+      if (NANP[cc] && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
+      d = d.slice(0, NANP[cc] ? 10 : 15);
+      out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
     }
-    if (NANP[cc] && d.length === 11 && d.charAt(0) === '1') { d = d.slice(1); before = Math.max(0, before - 1); }
-    d = d.slice(0, NANP[cc] ? 10 : 15);
-    var out = d && LPN ? new LPN.AsYouType(cc).input(d) : d;
     phoneEl.value = out;
     var pos = 0, seen = 0;
     while (pos < out.length && seen < before) { if (/\d/.test(out.charAt(pos))) seen++; pos++; }
