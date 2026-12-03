@@ -280,7 +280,9 @@
    repeats it, and the class comes off when the play button's ring ends, so nothing runs at rest. */
 (function () {
   'use strict';
-  var cards = document.querySelectorAll('.shiw-film');
+  // .is-still shows the finished frame and never plays: The System, where the strike cards under it already move
+  // (Ed, 2026-12-03: "there's too much going on around it and it's distracting").
+  var cards = document.querySelectorAll('.shiw-film:not(.is-still)');
   if (!cards.length || !('IntersectionObserver' in window)) return;   // without it, the finished frame simply shows
   function play(card) {
     card.classList.remove('is-armed', 'is-on'); void card.offsetWidth; card.classList.add('is-on');
