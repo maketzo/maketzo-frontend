@@ -1,72 +1,69 @@
 /* ═════════════════════════════════════════════════════════════
-   Signup and checkout, Raised Slate (Ed, 2026-12-02: "Don't use the black background - use the slate blue variant
-   we've done on the app"). The palette is the app's Raised Slate (maketzo-app style.css .mc-modal-inner, his pick of
-   2026-11-26): a slate page, lighter slate cards, darker wells for inputs, visible edges, gold for what you press.
-   Used by signup.html (body.mk-slate, over auth.css) and checkout.html (the .co-* layout). Stripe's Address and
-   Payment Elements are themed to the same values in assets/js/checkout-page.js (keep the two in step).
-   inverted-by-design: these pages stay slate in every theme, like the app's read window.
-   Mix and match (Ed, 2026-12-02, after seeing the slate page beside Trade Replay's light "working paper"): "input
-   fields should be lighter, the periphery should be the slate blue gray color". So the page, cards and labels stay
-   slate, every place you type is light (--sl-field, Trade Replay's paper), and the plan summary is a light card.
+   The purchase path: signup.html (step 1) and checkout.html (step 2). "Steel Slate".
+   History: Raised Slate (#1B212C, Ed 2026-12-02 "use the slate blue variant we've done on the app"), then light
+   fields on it ("input fields should be lighter, the periphery should be the slate blue gray color"), which read as
+   black and white: "The background is too dark - the contrast it too big!!! and blinding", "Maybe not white too -
+   off white? BE A CREATIVE DIRECTOR". So, decided here, not asked:
+   - The room is a MID-TONE steel slate with depth (light from the top, a faint chart grid), never near-black.
+   - Everything you type in, and the plan summary, is off-white paper with slate ink, never white.
+   - The step between the two is about 7:1, not 14:1: clear, never glaring.
+   - Section heads are MAKETZO's gold kicker with a hairline rule; gold marks what matters, it never fills a field.
+   Stripe's Address and Payment Elements wear the same paper through assets/js/checkout-page.js (keep in step).
+   inverted-by-design: these pages keep their own palette in every theme.
    ═════════════════════════════════════════════════════════════ */
 
 .mk-slate {
-  --sl-page: #1B212C;
-  --sl-card: #242C3A;
-  --sl-well: #1B212C;
-  --sl-raise: #2F3849;
-  --sl-edge: rgba(255,255,255,0.14);
-  --sl-edge-strong: rgba(255,255,255,0.22);
-  --sl-input-edge: #3A4457;
-  --sl-text: #F6F7F9;
-  --sl-text2: #C9D1DD;
-  --sl-text3: #98A2B2;
-  --sl-gold: #D4AF37;
-  --sl-gold-hi: #F3D77A;
-  --sl-ok: #4ADE80;
-  --sl-bad: #F87171;
-  /* The light fields: where you type. Text is the page's own slate. */
-  --sl-field: #EEF0F3;
-  --sl-field-text: #1B212C;
-  --sl-field-edge: #AEB6C1;
-  --sl-field-ph: #6F7787;
-  --sl-field-ro: #D2D6DD;      /* read-only, like the email already on the account */
-  --sl-field-btn: #DDE1E7;     /* the country button beside the phone number */
-  --sl-field-link: #8A6410;    /* gold dark enough to read on a light field */
+  /* the room */
+  --sl-page: #404D63;
+  --sl-page-top: #4D5B73;
+  --sl-page-low: #374356;
+  --sl-card: #4A586F;            /* raised panels: the signup card, the card panel */
+  --sl-raise: #56657E;
+  --sl-edge: rgba(255,255,255,0.16);
+  --sl-edge-strong: rgba(255,255,255,0.26);
+  --sl-text: #F4F6FA;
+  --sl-text2: #D9DFE8;
+  --sl-text3: #AEB8C6;
+  --sl-gold: #E6C25A;            /* gold as text and marks on steel */
+  --sl-gold-hi: #F3D98A;
+  --sl-ok: #86EFAC;
+  --sl-bad: #FFB3AB;
+  /* the paper: fields and the summary */
+  --sl-field: #E7EAEF;
+  --sl-field-text: #1D2431;
+  --sl-field-edge: #9DA7B6;
+  --sl-field-ph: #697385;
+  --sl-field-btn: #D9DEE6;
+  --sl-field-link: #8A6410;
+  --sl-focus: #C9A227;
+  --sl-focus-ring: rgba(230,194,90,0.45);
   background:
-    radial-gradient(1200px 520px at 50% -180px, rgba(212,175,55,0.10), rgba(212,175,55,0) 70%),
-    var(--sl-page);
+    radial-gradient(1100px 560px at 50% -220px, rgba(255,255,255,0.10), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, var(--sl-page-top) 0%, var(--sl-page) 460px, var(--sl-page-low) 100%);
+  background-attachment: fixed;
   color: var(--sl-text);
 }
-.mk-slate .bg-trading { opacity: 0.06; }
+.mk-slate .bg-trading { opacity: 0.10; }
 
-/* ── signup.html on slate ───────────────────────────────────── */
-.mk-slate .auth-card {
-  background: var(--sl-card);
-  border: 1px solid var(--sl-edge);
-  box-shadow: 0 28px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
-}
-.mk-slate .auth-sub { color: var(--sl-text2); }
-.mk-slate .mk-form-field label {
-  font-family: var(--mk-font-sans);
-  font-size: 14px;
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 500;
-  color: var(--sl-text2);
-  margin-bottom: 6px;
-}
-.mk-slate .mk-form-field input {
+/* ── The paper fields, everywhere on both pages ──────────────── */
+.mk-slate .mk-form-field input,
+.co-input {
+  width: 100%; height: 50px;
+  padding: 12px 15px;
   background: var(--sl-field);
-  color: var(--sl-field-text);
   border: 1px solid var(--sl-field-edge);
-  border-radius: 8px;
-  font-size: 16px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--sl-field-text);
+  font: 400 16px/1.2 var(--mk-font-sans);
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(20,28,40,0.10);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
-.mk-slate .mk-form-field input::placeholder { color: var(--sl-field-ph); }
-.mk-slate .mk-form-field input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); }
-/* The browser's own autofill keeps the light field and dark text. */
+.mk-slate .mk-form-field input::placeholder, .co-input::placeholder { color: var(--sl-field-ph); }
+.mk-slate .mk-form-field input:hover, .co-input:hover { border-color: #7F8A9B; }
+.mk-slate .mk-form-field input:focus, .co-input:focus { background: #EEF0F4; border-color: var(--sl-focus); box-shadow: 0 0 0 3px var(--sl-focus-ring); }
+.co-input[aria-invalid="true"] { border-color: #C9443C; box-shadow: 0 0 0 3px rgba(255,140,128,0.40); }
+/* The browser's own autofill keeps the paper and the ink. */
 .mk-slate input:-webkit-autofill,
 .mk-slate input:-webkit-autofill:hover {
   -webkit-text-fill-color: var(--sl-field-text);
@@ -75,7 +72,26 @@
 }
 .mk-slate input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--sl-field-text);
-  box-shadow: 0 0 0 1000px var(--sl-field) inset, 0 0 0 3px rgba(212,175,55,0.35);
+  box-shadow: 0 0 0 1000px #EEF0F4 inset, 0 0 0 3px var(--sl-focus-ring);
+}
+
+/* ── signup.html ─────────────────────────────────────────────── */
+.mk-slate .auth-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0) 120px), var(--sl-card);
+  border: 1px solid var(--sl-edge-strong);
+  box-shadow: 0 24px 60px rgba(14,20,32,0.40), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.mk-slate .auth-eyebrow { color: var(--sl-gold); }
+.mk-slate .auth-title { color: var(--sl-text); }
+.mk-slate .auth-sub { color: var(--sl-text2); }
+.mk-slate .mk-form-field label {
+  font-family: var(--mk-font-sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--sl-text2);
+  margin-bottom: 7px;
 }
 .mk-slate .mk-form-hint { font-family: var(--mk-font-sans); font-size: 13px; color: var(--sl-text3); }
 .mk-slate .auth-divider::before,
@@ -83,16 +99,18 @@
 .mk-slate .auth-divider { color: var(--sl-text3); }
 .mk-slate .auth-foot,
 .mk-slate .auth-legal { color: var(--sl-text3); }
+.mk-slate .auth-foot a { color: var(--sl-gold); }
 .mk-slate .auth-legal { font-family: var(--mk-font-sans); font-size: 13px; letter-spacing: 0; line-height: 1.55; }
-.mk-slate .auth-legal a { color: var(--sl-text2); }
+.mk-slate .auth-legal a { color: var(--sl-text2); border-bottom-color: rgba(255,255,255,0.28); }
 /* The footer sits at the bottom of the window when the page is short. */
 .mk-slate.auth-body { display: flex; flex-direction: column; }
 .mk-slate .auth-shell { flex: 1 0 auto; min-height: 0; }
 
-/* ── The purchase path's footer (signup.html and checkout.html) ── */
+/* ── The footer (both pages) ─────────────────────────────────── */
 .mk-foot-mini {
   position: relative; z-index: 1;
   border-top: 1px solid var(--sl-edge);
+  background: rgba(20,28,40,0.14);
   padding: 22px 24px 28px;
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   text-align: center;
@@ -125,6 +143,8 @@
 }
 .co-secure {
   display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(20,28,40,0.22); border: 1px solid var(--sl-edge);
   font-size: 13px; font-weight: 500; color: var(--sl-text2);
 }
 .co-secure svg { color: var(--sl-ok); flex: 0 0 auto; }
@@ -156,100 +176,132 @@
   border: 1px solid var(--sl-edge-strong); color: var(--sl-text2);
 }
 .co-steps .is-done { color: var(--sl-text2); }
-.co-steps .is-done .co-step-mark { background: rgba(74,222,128,0.14); border-color: rgba(74,222,128,0.5); color: var(--sl-ok); }
+.co-steps .is-done .co-step-mark { background: rgba(134,239,172,0.16); border-color: rgba(134,239,172,0.55); color: var(--sl-ok); }
 .co-steps .is-current { color: var(--sl-text); font-weight: 600; }
-.co-steps .is-current .co-step-mark { background: var(--sl-gold); border-color: var(--sl-gold); color: #06070A; }
+.co-steps .is-current .co-step-mark { background: var(--sl-gold); border-color: var(--sl-gold); color: #1D2431; }
 
 .co-title {
   font-family: var(--mk-font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-size: clamp(2rem, 4vw, 2.7rem);
   letter-spacing: 0.03em;
   line-height: 1.05;
   margin: 0;
+  color: var(--sl-text);
+  text-shadow: 0 1px 0 rgba(20,28,40,0.25);
 }
 .co-lede { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--sl-text2); }
+.co-lede strong { color: var(--sl-gold); font-weight: 600; }
+/* The plan's name in the title, in MAKETZO's gold, as signup's CREATE YOUR ACCOUNT. */
+.co-title em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .co-gift {
   display: flex; align-items: flex-start; gap: 10px;
   margin: 18px 0 0; padding: 12px 14px;
   border-radius: 10px;
-  background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.42);
+  background: rgba(230,194,90,0.12); border: 1px solid rgba(230,194,90,0.45);
   font-size: 14px; line-height: 1.5; color: var(--sl-text);
 }
 .co-gift svg { color: var(--sl-gold); flex: 0 0 auto; margin-top: 2px; }
 .co-gift[hidden] { display: none; }
 
-.co-form { margin-top: 30px; display: flex; flex-direction: column; gap: 30px; }
-.co-section { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.co-section > legend { padding: 0; margin-bottom: 14px; font-size: 19px; font-weight: 700; color: var(--sl-text); }
-/* A hairline between sections: its own element, since a fieldset draws its top edge through the legend. */
-.co-rule { border: 0; height: 1px; margin: 0; background: var(--sl-edge); }
+.co-form { margin-top: 32px; display: flex; flex-direction: column; gap: 34px; }
+.co-section { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+/* The MAKETZO kicker and rule: gold mono caps trailed by a hairline that fades out. */
+.co-section > legend {
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; padding: 0; margin-bottom: 16px;
+  font-family: var(--mk-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em;
+  color: var(--sl-gold);
+}
+.co-section > legend::after { content: ''; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, rgba(230,194,90,0.55), rgba(230,194,90,0)); }
 .co-hint { margin: -6px 0 2px; font-size: 13px; line-height: 1.5; color: var(--sl-text3); }
-.co-hint--secure { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; background: rgba(74,222,128,0.06); border: 1px solid rgba(74,222,128,0.22); color: var(--sl-text2); margin: 0; }
+.co-hint--secure {
+  display: flex; align-items: flex-start; gap: 10px; margin: 0;
+  padding: 12px 14px; border-radius: 10px;
+  background: rgba(134,239,172,0.10); border: 1px solid rgba(134,239,172,0.32);
+  color: var(--sl-text2);
+}
 .co-hint--secure svg { color: var(--sl-ok); flex: 0 0 auto; margin-top: 2px; }
 
-.co-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.co-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .co-field > label, .co-field-label { font-size: 14px; font-weight: 500; color: var(--sl-text2); }
 .mk-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* Class plus attribute outranks every single-class display rule on these pages, so `hidden` always hides. */
 .mk-slate [hidden] { display: none; }
 .co-opt { color: var(--sl-text3); font-weight: 400; }
-.co-input {
-  width: 100%; height: 48px;
-  padding: 12px 14px;
-  background: var(--sl-field);
-  border: 1px solid var(--sl-field-edge);
-  border-radius: 8px;
-  color: var(--sl-field-text);
-  font: 400 16px/1.2 var(--mk-font-sans);
-  outline: none;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
-}
-.co-input::placeholder { color: var(--sl-field-ph); }
-.co-input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); }
-.co-input[aria-invalid="true"] { border-color: #DC4B43; box-shadow: 0 0 0 3px rgba(248,113,113,0.30); }
-/* Mobile phone: the country button and the number share one row and one edge. */
-.co-phone { display: flex; min-width: 0; }
-.co-phone .co-input { border-top-left-radius: 0; border-bottom-left-radius: 0; min-width: 0; flex: 1 1 auto; }
-.co-cc {
-  position: relative; flex: 0 0 auto;
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 48px; padding: 0 12px 0 14px;
-  background: var(--sl-field-btn);
-  border: 1px solid var(--sl-field-edge); border-right: 1px solid #C2C8D1;
-  border-radius: 8px 0 0 8px;
-  color: var(--sl-field-text); font: 500 15px var(--mk-font-sans); white-space: nowrap;
-}
-.co-cc svg { color: #4D5565; }
-.co-phone .co-input { border-left: 0; }
-.co-cc:focus-within { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); position: relative; z-index: 1; }
-/* The real select covers the face, invisible, so a tap opens the phone's own country list. */
-.co-cc-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .co-field-help { font-size: 13px; line-height: 1.45; color: var(--sl-text3); }
 .co-field-error { font-size: 13px; line-height: 1.45; color: var(--sl-bad); }
 .co-field-error:empty { display: none; }
 
+/* The email they signed up with: a confirmed line, not a field, so nobody tries to type in it. */
 .co-account {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 48px; padding: 12px 14px;
-  background: var(--sl-field-ro); border: 1px solid var(--sl-field-edge); border-radius: 8px;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 50px; padding: 12px 15px;
+  background: rgba(20,28,40,0.18); border: 1px solid var(--sl-edge); border-radius: 10px;
 }
-.co-account-mail { min-width: 0; font-size: 16px; color: var(--sl-field-text); overflow-wrap: anywhere; }
-.co-account a { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--sl-field-link); }
-.co-account a:hover { color: #6E500C; text-decoration: underline; }
+.co-account > svg { color: var(--sl-text3); flex: 0 0 auto; }
+.co-account-mail { flex: 1 1 auto; min-width: 0; font-size: 16px; color: var(--sl-text); overflow-wrap: anywhere; }
+.co-account a { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--sl-gold); }
+.co-account a:hover { color: var(--sl-gold-hi); text-decoration: underline; }
+
+/* Mobile phone: the country button and the number share one paper strip. */
+.co-phone { position: relative; display: flex; min-width: 0; }
+.co-phone .co-input { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; min-width: 0; flex: 1 1 auto; }
+.co-cc-btn {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 50px; padding: 0 12px 0 15px;
+  background: var(--sl-field-btn);
+  border: 1px solid var(--sl-field-edge); border-right-color: #BFC6D1;
+  border-radius: 10px 0 0 10px;
+  color: var(--sl-field-text); font: 600 15px var(--mk-font-sans); white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 1px 2px rgba(20,28,40,0.10);
+}
+.co-cc-btn svg { color: #4D5565; transition: transform 160ms ease; }
+.co-cc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.co-cc-btn:hover { background: #E2E6EC; }
+.co-cc-btn:focus-visible { outline: none; border-color: var(--sl-focus); box-shadow: 0 0 0 3px var(--sl-focus-ring); position: relative; z-index: 1; }
+/* The country list: MAKETZO's own panel (native selects are banned in our UI), searchable. */
+.co-cc-panel {
+  position: absolute; left: 0; top: calc(100% + 6px); z-index: 30;
+  width: min(340px, calc(100vw - 32px));
+  background: #EEF0F4; color: var(--sl-field-text);
+  border: 1px solid var(--sl-field-edge); border-radius: 12px;
+  box-shadow: 0 22px 50px rgba(14,20,32,0.45);
+  overflow: hidden;
+}
+.co-cc-search {
+  display: block; width: 100%; height: 46px;
+  padding: 0 14px; border: 0; border-bottom: 1px solid #C8CED8;
+  background: #F6F7F9; color: var(--sl-field-text);
+  font: 400 16px var(--mk-font-sans); outline: none;
+}
+.co-cc-search::placeholder { color: var(--sl-field-ph); }
+.co-cc-list { list-style: none; margin: 0; padding: 6px; max-height: 296px; overflow-y: auto; overscroll-behavior: contain; }
+.co-cc-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px; border-radius: 8px;
+  font-size: 15px; cursor: pointer;
+}
+.co-cc-list li .co-cc-dial { color: #5C6677; font-variant-numeric: tabular-nums; }
+.co-cc-list li.is-active { background: #DCE1E8; }
+.co-cc-list li[aria-selected="true"] { font-weight: 600; }
+.co-cc-list li[aria-selected="true"]::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sl-focus); flex: 0 0 auto; margin-left: -4px; order: 3; }
+.co-cc-list li.co-cc-sep { height: 1px; padding: 0; margin: 6px 4px; background: #C8CED8; cursor: default; }
+.co-cc-empty { padding: 14px; font-size: 14px; color: #5C6677; }
 
 .co-stripe-slot { min-height: 44px; }
 .co-skel { display: flex; flex-direction: column; gap: 12px; }
-.co-skel span { display: block; height: 48px; border-radius: 8px; background: linear-gradient(90deg, #D6DAE0 0%, #E6E9ED 50%, #D6DAE0 100%); background-size: 200% 100%; animation: coShimmer 1.4s ease-in-out infinite; }
+.co-skel span { display: block; height: 50px; border-radius: 10px; background: linear-gradient(90deg, #D3D8E0 0%, #E3E7EC 50%, #D3D8E0 100%); background-size: 200% 100%; animation: coShimmer 1.4s ease-in-out infinite; }
 @keyframes coShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* The card is where trust drops (Baymard), so it sits in its own raised, edged panel with the lock line on top. */
+/* The card sits in its own raised steel panel with the lock line on top (trust drops at the card: Baymard). */
 .co-pay {
   padding: 18px;
-  background: var(--sl-card);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0) 90px), var(--sl-card);
   border: 1px solid var(--sl-edge-strong);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(14,20,32,0.28), inset 0 1px 0 rgba(255,255,255,0.10);
 }
 .co-pay-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 13px; line-height: 1.5; color: var(--sl-text2); }
 .co-pay-head svg { color: var(--sl-ok); flex: 0 0 auto; margin-top: 1px; }
@@ -259,52 +311,52 @@
 
 .co-submit-wrap { display: flex; flex-direction: column; gap: 12px; }
 .co-submit {
-  width: 100%; min-height: 56px;
+  width: 100%; min-height: 58px;
   font-size: 15px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 12px 28px rgba(14,20,32,0.30);
 }
+.co-submit .co-lock { flex: 0 0 auto; margin-top: -1px; }
 .co-submit .co-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(6,7,10,0.25); border-top-color: #06070A; animation: coSpin 0.8s linear infinite; }
-.co-submit .co-spin[hidden] { display: none; }
+.co-submit .co-spin[hidden], .co-submit .co-lock[hidden] { display: none; }
 @keyframes coSpin { to { transform: rotate(360deg); } }
 .co-promise { margin: 0; font-size: 14px; line-height: 1.55; color: var(--sl-text2); text-align: center; }
-.co-promise strong { color: var(--sl-text); font-weight: 600; }
+.co-promise strong { color: var(--sl-gold); font-weight: 700; }
 .co-legal { margin: 0; font-size: 13px; line-height: 1.55; color: var(--sl-text3); text-align: center; }
-.co-legal a { color: var(--sl-text2); border-bottom: 1px solid rgba(255,255,255,0.18); }
+.co-legal a { color: var(--sl-text2); border-bottom: 1px solid rgba(255,255,255,0.28); }
 .co-legal a:hover { color: var(--sl-text); }
 
 .co-banner { padding: 12px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; border: 1px solid; }
 .co-banner[hidden] { display: none; }
-.co-banner--error { background: rgba(248,113,113,0.10); border-color: rgba(248,113,113,0.42); color: var(--sl-text); }
-.co-banner--info { background: rgba(212,175,55,0.08); border-color: rgba(212,175,55,0.36); color: var(--sl-text); }
+.co-banner--error { background: rgba(255,140,128,0.14); border-color: rgba(255,170,160,0.55); color: var(--sl-text); }
+.co-banner--info { background: rgba(230,194,90,0.12); border-color: rgba(230,194,90,0.45); color: var(--sl-text); }
 
-/* ── The order summary ─────────────────────────────────────── */
+/* ── The order summary: a deep-steel premium card with gold type, the one dark surface on the page ──────── */
 .co-summary {
+  --sl-card: #273142; --sl-raise: #34405A;
+  --sl-edge: rgba(255,255,255,0.12); --sl-edge-strong: rgba(255,255,255,0.24);
+  --sl-text: #F4F6FA; --sl-text2: #CBD3DF; --sl-text3: #9EAABA;
   position: sticky; top: 24px;
-  background: var(--sl-card);
-  border: 1px solid var(--sl-edge);
-  border-radius: 16px;
-  box-shadow: 0 28px 70px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  background:
+    radial-gradient(460px 280px at 100% 0%, rgba(230,194,90,0.16), rgba(230,194,90,0) 70%),
+    linear-gradient(165deg, #2F3A4E 0%, #232C3B 100%);
+  color: var(--sl-text);
+  border: 1px solid rgba(230,194,90,0.40);
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(10,15,25,0.50), inset 0 1px 0 rgba(255,255,255,0.10);
   overflow: hidden;
 }
-/* The summary is a light card (Ed: "Right panel should be off white like in Trade Replay"): Trade Replay's working
-   paper (maketzo-app style.css .mk-replay-panel --rep-*), through the same variables every summary rule reads. */
-.co-summary {
-  --sl-card: #E2E5EA; --sl-raise: #C8CDD6;
-  --sl-edge: #C2C8D1; --sl-edge-strong: #AEB6C1;
-  --sl-text: #1B212C; --sl-text2: #3F4757; --sl-text3: #5F6777;
-  --sl-gold: #8A6410; --sl-gold-hi: #6E500C; --sl-ok: #177D3C; --sl-bad: #BD2F27;
-  background: var(--sl-card);
-  color: var(--sl-text);
-  border-color: #AEB6C1;
-  box-shadow: 0 28px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6);
-}
-.co-summary .co-quote-avatar { background: rgba(138,100,16,0.12); border-color: rgba(138,100,16,0.45); }
-.co-summary .co-timeline li:first-child .co-dot { box-shadow: 0 0 0 4px rgba(138,100,16,0.18); }
-.co-summary .co-input { background: #F4F5F7; }
 .co-sum-toggle { display: none; }
-.co-sum-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.co-sum-body { position: relative; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+/* The MAKETZO mark, pressed into the paper like a seal. */
+.co-sum-body::before {
+  content: ''; position: absolute; top: 20px; right: 20px; width: 58px; height: 58px;
+  background: url('../logo-mark.png') center / contain no-repeat;
+  opacity: 0.22;
+  pointer-events: none;
+}
 .co-plan-kicker { font-family: var(--mk-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: var(--sl-gold); margin-bottom: 6px; }
-.co-plan-big { font-family: var(--mk-font-display); font-size: 44px; letter-spacing: 0.03em; line-height: 1; color: var(--sl-text); }
+.co-plan-big { font-family: var(--mk-font-display); font-size: 50px; letter-spacing: 0.03em; line-height: 1; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .co-plan-then { margin-top: 6px; font-size: 15px; color: var(--sl-text2); }
 .co-plan-desc { margin: 0; font-size: 14px; line-height: 1.6; color: var(--sl-text2); }
 .co-plan-desc:empty { display: none; }
@@ -315,7 +367,7 @@
 .co-timeline li::before { content: ''; position: absolute; left: 8px; top: 14px; bottom: 0; width: 1px; background: var(--sl-edge-strong); }
 .co-timeline li:last-child::before { display: none; }
 .co-dot { width: 17px; height: 17px; margin-top: 2px; border-radius: 50%; border: 2px solid var(--sl-edge-strong); background: var(--sl-card); position: relative; z-index: 1; }
-.co-timeline li:first-child .co-dot { border-color: var(--sl-gold); background: var(--sl-gold); box-shadow: 0 0 0 4px rgba(212,175,55,0.18); }
+.co-timeline li:first-child .co-dot { border-color: var(--sl-gold); background: var(--sl-gold); box-shadow: 0 0 0 4px rgba(230,194,90,0.22); }
 .co-tl-when { font-size: 13px; font-weight: 600; color: var(--sl-text); }
 .co-tl-what { font-size: 14px; line-height: 1.45; color: var(--sl-text2); }
 
@@ -326,16 +378,16 @@
 .co-line b { font-family: var(--mk-font-sans); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--sl-text); white-space: nowrap; }
 .co-line--good b { color: var(--sl-ok); }
 .co-line--total { font-size: 16px; font-weight: 700; color: var(--sl-text); }
-.co-line--total b { font-size: 20px; }
+.co-line--total b { font-size: 24px; color: var(--sl-gold); }
 
 .co-promo { display: flex; flex-direction: column; gap: 10px; }
 .co-promo[hidden] { display: none; }
 .co-link { align-self: flex-start; min-height: 32px; padding: 0; border: 0; background: none; font: 600 14px var(--mk-font-sans); color: var(--sl-gold); cursor: pointer; }
-.co-link:hover { color: var(--sl-gold-hi); }
+.co-link:hover { color: var(--sl-gold-hi); text-decoration: underline; }
 .co-promo-form { display: flex; gap: 8px; }
 .co-promo-form[hidden] { display: none; }
 .co-promo-form .co-input { height: 44px; text-transform: uppercase; }
-.co-promo-apply { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--sl-edge-strong); background: var(--sl-raise); color: var(--sl-text); font: 600 14px var(--mk-font-sans); cursor: pointer; }
+.co-promo-apply { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--sl-edge-strong); background: var(--sl-raise); color: var(--sl-text); font: 600 14px var(--mk-font-sans); cursor: pointer; }
 .co-promo-apply:hover { border-color: var(--sl-gold); }
 .co-promo-msg { margin: 0; font-size: 13px; line-height: 1.45; }
 .co-promo-msg:empty { display: none; }
@@ -351,7 +403,7 @@
 .co-quote-avatar {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   width: 30px; height: 30px; border-radius: 50%;
-  background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.4);
+  background: rgba(230,194,90,0.14); border: 1px solid rgba(230,194,90,0.45);
   font: 600 11px var(--mk-font-sans); color: var(--sl-gold); letter-spacing: 0.04em;
 }
 
@@ -362,12 +414,13 @@
 .co-state .btn-primary { min-width: 220px; }
 
 .mk-slate :focus-visible { outline: 2px solid var(--sl-gold-hi); outline-offset: 2px; }
-.co-input:focus-visible { outline: none; }
+.co-input:focus-visible, .mk-slate .mk-form-field input:focus-visible, .co-cc-search:focus-visible { outline: none; }
 
 @media (max-width: 900px) {
   .co-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "main"; gap: 20px; padding-top: 8px; }
   .co-main { max-width: none; }
   .co-summary { position: static; }
+  .co-sum-body::before { display: none; }
   .co-sum-toggle {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     width: 100%; min-height: 56px; padding: 14px 18px;
@@ -383,6 +436,7 @@
   .co-top { padding: 16px 16px 4px; }
   .co-shell { padding: 8px 16px 48px; }
   .co-secure span { display: none; }
+  .co-secure { padding: 8px; }
   .mk-form-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .mk-foot-mini__links { gap: 2px 18px; }
   .mk-foot-mini__links a + a::before { content: none; }

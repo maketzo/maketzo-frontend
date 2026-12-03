@@ -17,12 +17,12 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
-<link rel="stylesheet" href="assets/css/checkout.css?v=5">
+<link rel="stylesheet" href="assets/css/checkout.css?v=6">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
 <script src="https://js.stripe.com/endive/stripe.js" defer></script>
 <script src="assets/js/vendor/libphonenumber-mobile.js?v=1.13.17" defer></script>
-<script src="assets/js/checkout-page.js?v=9" defer></script>
+<script src="assets/js/checkout-page.js?v=10" defer></script>
 </head>
 <body class="auth-body mk-slate co-body">
 
@@ -99,23 +99,27 @@
 
     <form class="co-form" id="coForm" novalidate>
       <fieldset class="co-section">
-        <legend>Personal Information</legend>
+        <legend>PERSONAL INFORMATION</legend>
         <div class="co-field">
           <span class="co-field-label" id="coEmailLabel">Email address</span>
           <div class="co-account" aria-labelledby="coEmailLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
             <span class="co-account-mail" id="coEmail"></span>
             <a href="/signup" id="coStartOver">Not you?</a>
           </div>
         </div>
         <div class="co-field">
           <label for="coPhone">Mobile phone <span class="co-opt">(optional)</span></label>
-          <!-- The country button is a real select under a short face ("US +1"), so a phone shows its own picker.
+          <!-- The country button opens MAKETZO's own searchable list (native selects are banned in our UI).
                Formatting and checking: libphonenumber (assets/js/vendor), driven by assets/js/checkout-page.js. -->
           <div class="co-phone">
-            <div class="co-cc">
-              <span class="co-cc-face" id="coCcFace" aria-hidden="true">US +1</span>
+            <button type="button" class="co-cc-btn" id="coCcBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="coCcPanel" aria-label="Country code, United States +1">
+              <span id="coCcFace">US +1</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-              <select id="coCc" class="co-cc-select" aria-label="Country code"><option value="US">United States (+1)</option></select>
+            </button>
+            <div class="co-cc-panel" id="coCcPanel" hidden>
+              <input type="text" class="co-cc-search" id="coCcSearch" placeholder="Search countries" aria-label="Search countries" autocomplete="off" spellcheck="false" aria-controls="coCcList">
+              <ul class="co-cc-list" id="coCcList" role="listbox" aria-label="Country"></ul>
             </div>
             <input id="coPhone" class="co-input" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" maxlength="24" placeholder="(555) 000-0000" aria-describedby="coPhoneHelp coPhoneError">
           </div>
@@ -124,10 +128,8 @@
         </div>
       </fieldset>
 
-      <hr class="co-rule">
-
       <fieldset class="co-section">
-        <legend>Billing Information</legend>
+        <legend>BILLING INFORMATION</legend>
         <p class="co-hint co-hint--secure">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           <span>Your card's bank checks this address to confirm the card is yours. Start typing your street and pick it from the list. City, state and ZIP fill in for you.</span>
@@ -137,10 +139,8 @@
         </div>
       </fieldset>
 
-      <hr class="co-rule">
-
       <fieldset class="co-section">
-        <legend>Payment</legend>
+        <legend>PAYMENT</legend>
         <div class="co-pay">
           <div class="co-pay-head">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
@@ -162,6 +162,7 @@
       <div class="co-submit-wrap">
         <button type="submit" class="btn-primary co-submit" id="coSubmit" disabled>
           <span class="co-spin" id="coSpin" hidden></span>
+          <svg class="co-lock" id="coLock" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
           <span id="coSubmitLabel">Start Free Trial</span>
         </button>
         <p class="co-promise" id="coPromise"></p>

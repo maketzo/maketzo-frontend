@@ -116,10 +116,20 @@
     });
 
     // The headline, the button and the promise under it say the same thing the summary does.
-    $('coTitle').textContent = isTrial ? 'Start Your ' + name + ' Trial' : 'Start ' + name;
-    $('coLede').textContent = isTrial
-      ? days + ' days free, then ' + next + ' ' + per(interval) + '. Cancel before ' + shortDate(trialEnd) + ' and you pay nothing.'
-      : today + ' today, then ' + (next || today) + ' ' + per(interval) + '. Cancel any time in Account.';
+    // The plan's name in the title and the offer in the line under it are MAKETZO gold.
+    var title = $('coTitle');
+    title.textContent = isTrial ? 'Start Your ' : 'Start ';
+    var em = document.createElement('em');
+    em.textContent = isTrial ? name + ' Trial' : name;
+    title.appendChild(em);
+    var lede = $('coLede');
+    lede.textContent = '';
+    var offer = document.createElement('strong');
+    offer.textContent = isTrial ? days + ' days free' : today + ' today';
+    lede.appendChild(offer);
+    lede.appendChild(document.createTextNode(isTrial
+      ? ', then ' + next + ' ' + per(interval) + '. Cancel before ' + shortDate(trialEnd) + ' and you pay nothing.'
+      : ', then ' + (next || today) + ' ' + per(interval) + '. Cancel any time in Account.'));
     if (!busy) $('coSubmitLabel').textContent = isTrial ? 'Start ' + days + '-Day Free Trial' : 'Subscribe for ' + today;
     var promise = $('coPromise');
     promise.textContent = '';
@@ -135,30 +145,31 @@
 
   // ── Stripe's elements, in Raised Slate ───────────────────────
   // Keep in step with assets/css/checkout.css (.mk-slate). Stripe takes hex only in variables.
-  // Light fields on the slate page (Ed's mix, 2026-12-02): Stripe's light theme gives light inputs and menus; its
-  // labels and errors sit on our slate, so they get the page's light text and red.
+  // Steel Slate (2026-12-02): Stripe's fields are the same off-white paper with slate ink as ours (assets/css/
+  // checkout.css --sl-field*); their labels and errors sit on the steel page, so they get its light text and red.
   var appearance = {
     theme: 'stripe',
     labels: 'above',
     variables: {
-      colorPrimary: '#D4AF37',
-      colorBackground: '#EEF0F3',
-      colorText: '#1B212C',
-      colorTextSecondary: '#4D5565',
-      colorTextPlaceholder: '#6F7787',
-      colorDanger: '#DC4B43',
+      colorPrimary: '#C9A227',
+      colorBackground: '#E7EAEF',
+      colorText: '#1D2431',
+      colorTextSecondary: '#3C4555',
+      colorTextPlaceholder: '#697385',
+      colorDanger: '#C9443C',
       colorSuccess: '#177D3C',
       fontFamily: '"DM Sans", system-ui, sans-serif',
       fontSizeBase: '16px',
       spacingUnit: '4px',
-      borderRadius: '8px'
+      borderRadius: '10px'
     },
     rules: {
-      '.Label': { color: '#C9D1DD', fontWeight: '500', fontSize: '14px', marginBottom: '6px' },
-      '.Input': { border: '1px solid #AEB6C1', boxShadow: 'none', padding: '12px 14px', backgroundColor: '#EEF0F3', color: '#1B212C' },
-      '.Input:focus': { border: '1px solid #D4AF37', boxShadow: '0 0 0 3px rgba(212,175,55,0.35)' },
-      '.Input--invalid': { border: '1px solid #DC4B43', boxShadow: '0 0 0 3px rgba(248,113,113,0.30)' },
-      '.Error': { color: '#F87171', fontSize: '13px' }
+      '.Label': { color: '#D9DFE8', fontWeight: '500', fontSize: '14px', marginBottom: '7px' },
+      '.Input': { border: '1px solid #9DA7B6', boxShadow: 'inset 0 1px 2px rgba(20,28,40,0.10)', padding: '13px 15px', backgroundColor: '#E7EAEF', color: '#1D2431' },
+      '.Input:hover': { border: '1px solid #7F8A9B' },
+      '.Input:focus': { border: '1px solid #C9A227', backgroundColor: '#EEF0F4', boxShadow: '0 0 0 3px rgba(230,194,90,0.45)' },
+      '.Input--invalid': { border: '1px solid #C9443C', boxShadow: '0 0 0 3px rgba(255,140,128,0.40)' },
+      '.Error': { color: '#FFB3AB', fontSize: '13px' }
     }
   };
   var fonts = [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap' }];
@@ -205,7 +216,10 @@
   // mobile from a landline for free, so there it is a real 10-digit number.
   var LPN = window.libphonenumber || null;
   var phoneEl = $('coPhone');
-  var ccEl = $('coCc');
+  var ccBtn = $('coCcBtn');
+  var ccPanel = $('coCcPanel');
+  var ccSearch = $('coCcSearch');
+  var ccList = $('coCcList');
   var cc = 'US';
   var NANP = { US: 1, CA: 1 };   // pinned at the top of the list
   // Every +1 country (US, Canada, the Caribbean) shares one 10-digit format.
@@ -215,27 +229,102 @@
     catch (e) { return function (c) { return c; }; }
   })();
   function digitsOf(s) { return String(s || '').replace(/\D/g, ''); }
+  function dialOf(c) { try { return LPN ? LPN.getCountryCallingCode(c) : '1'; } catch (e) { return ''; } }
   function setCountry(c) {
     cc = c;
-    ccEl.value = c;
-    $('coCcFace').textContent = c + ' +' + (LPN ? LPN.getCountryCallingCode(c) : '1');
+    $('coCcFace').textContent = c + ' +' + dialOf(c);
+    ccBtn.setAttribute('aria-label', 'Country code, ' + regionName(c) + ' +' + dialOf(c));
+    [].forEach.call(ccList.querySelectorAll('[role=option]'), function (li) { li.setAttribute('aria-selected', li.getAttribute('data-cc') === c ? 'true' : 'false'); });
   }
-  // US and Canada first, then every country by name.
+
+  // ── The country list: MAKETZO's own searchable panel (native selects are banned in our UI) ──
+  // US and Canada first, then every country by name. Type to filter by name, code or dialing code; arrows move,
+  // Enter picks, Escape closes.
+  var countries = [];
   if (LPN) {
-    var all = LPN.getCountries().filter(function (c) { return !NANP[c]; })
-      .map(function (c) { return [c, regionName(c)]; })
-      .sort(function (a, b) { return a[1].localeCompare(b[1]); });
-    ccEl.textContent = '';
-    [['US', regionName('US')], ['CA', regionName('CA')]].concat(all).forEach(function (r, i) {
-      var o = document.createElement('option');
-      o.value = r[0];
-      o.textContent = r[1] + ' (+' + LPN.getCountryCallingCode(r[0]) + ')';
-      ccEl.appendChild(o);
-      if (i === 1) { var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; ccEl.appendChild(sep); }
-    });
-    setCountry('US');
+    var rest = LPN.getCountries().filter(function (c) { return !NANP[c]; })
+      .map(function (c) { return { cc: c, name: regionName(c), dial: dialOf(c) }; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+    countries = [{ cc: 'US', name: regionName('US'), dial: '1' }, { cc: 'CA', name: regionName('CA'), dial: '1' }].concat(rest);
+  } else {
+    countries = [{ cc: 'US', name: 'United States', dial: '1' }];
   }
-  ccEl.addEventListener('change', function () { setCountry(this.value); formatPhone(phoneEl.value.length); if ($('coPhoneError').textContent) setPhoneError(phoneProblem()); phoneEl.focus(); });
+  var activeIdx = -1;
+  function drawList(q) {
+    var query = String(q || '').trim().toLowerCase().replace(/^\+/, '');
+    ccList.textContent = '';
+    var shown = countries.filter(function (x) {
+      return !query || x.name.toLowerCase().indexOf(query) !== -1 || x.cc.toLowerCase() === query || x.dial.indexOf(query) === 0;
+    });
+    shown.forEach(function (x, i) {
+      if (!query && i === 2) { var sep = document.createElement('li'); sep.className = 'co-cc-sep'; sep.setAttribute('role', 'presentation'); ccList.appendChild(sep); }
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.setAttribute('data-cc', x.cc);
+      li.id = 'coCcOpt-' + x.cc;
+      li.setAttribute('aria-selected', x.cc === cc ? 'true' : 'false');
+      var nm = document.createElement('span'); nm.textContent = x.name;
+      var dl = document.createElement('span'); dl.className = 'co-cc-dial'; dl.textContent = '+' + x.dial;
+      li.appendChild(nm); li.appendChild(dl);
+      ccList.appendChild(li);
+    });
+    if (!shown.length) { var none = document.createElement('li'); none.className = 'co-cc-empty'; none.setAttribute('role', 'presentation'); none.textContent = 'No country by that name.'; ccList.appendChild(none); }
+    var opts = ccList.querySelectorAll('[role=option]');
+    var sel = -1;
+    for (var i = 0; i < opts.length; i++) if (opts[i].getAttribute('data-cc') === cc) sel = i;
+    setActive(query ? 0 : Math.max(0, sel));
+  }
+  function setActive(i, byPointer) {
+    var opts = ccList.querySelectorAll('[role=option]');
+    if (!opts.length) { activeIdx = -1; ccSearch.removeAttribute('aria-activedescendant'); return; }
+    activeIdx = Math.max(0, Math.min(i, opts.length - 1));
+    [].forEach.call(opts, function (li, j) { li.classList.toggle('is-active', j === activeIdx); });
+    ccSearch.setAttribute('aria-activedescendant', opts[activeIdx].id);
+    if (!byPointer) {   // keep the active row in view inside the list, without moving the page
+      var li = opts[activeIdx];
+      if (li.offsetTop < ccList.scrollTop) ccList.scrollTop = li.offsetTop - 6;
+      else if (li.offsetTop + li.offsetHeight > ccList.scrollTop + ccList.clientHeight) ccList.scrollTop = li.offsetTop + li.offsetHeight - ccList.clientHeight + 6;
+    }
+  }
+  function openList() {
+    ccPanel.hidden = false;
+    ccBtn.setAttribute('aria-expanded', 'true');
+    ccSearch.value = '';
+    drawList('');
+    ccSearch.focus();
+  }
+  function closeList(refocus) {
+    if (ccPanel.hidden) return;
+    ccPanel.hidden = true;
+    ccBtn.setAttribute('aria-expanded', 'false');
+    if (refocus) ccBtn.focus();
+  }
+  function pick(c) {
+    setCountry(c);
+    closeList(false);
+    formatPhone(phoneEl.value.length);
+    if ($('coPhoneError').textContent) setPhoneError(phoneProblem());
+    phoneEl.focus();
+  }
+  ccBtn.addEventListener('click', function () { if (ccPanel.hidden) openList(); else closeList(true); });
+  ccBtn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(); } });
+  ccSearch.addEventListener('input', function () { drawList(this.value); });
+  ccSearch.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); var o = ccList.querySelectorAll('[role=option]')[activeIdx]; if (o) pick(o.getAttribute('data-cc')); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeList(true); }
+    else if (e.key === 'Tab') { closeList(false); }
+  });
+  ccList.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep focus in the search box
+  ccList.addEventListener('click', function (e) { var li = e.target.closest('[role=option]'); if (li) pick(li.getAttribute('data-cc')); });
+  ccList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('[role=option]'); if (!li) return;
+    var opts = ccList.querySelectorAll('[role=option]');
+    for (var i = 0; i < opts.length; i++) if (opts[i] === li && i !== activeIdx) setActive(i, true);
+  });
+  document.addEventListener('mousedown', function (e) { if (!ccPanel.hidden && !ccPanel.contains(e.target) && !ccBtn.contains(e.target)) closeList(false); });
+  setCountry('US');
 
   // Re-draw the number in its country's format and put the cursor back after the same digit it was after.
   function formatPhone(caret) {
@@ -363,6 +452,7 @@
     var btn = $('coSubmit');
     btn.disabled = on;
     $('coSpin').hidden = !on;
+    $('coLock').hidden = on;
     clearTimeout(slowTimer);
     if (on) {
       $('coSubmitLabel').textContent = 'Starting your plan';
