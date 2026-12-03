@@ -57,6 +57,19 @@ AddType image/webp .webp
 # and analytics don't fork into /pricing and /pricing/.
 RewriteEngine On
 
+# The preview sites live in folders inside the live site's folder, and their password above is tied to the dev. and
+# staging. addresses, so maketzo.co/dev/ and maketzo.co/staging/ opened them to anyone (found 2026-12-03). On the live
+# address they do not exist. This file is the same one in all three folders, so each folder closes itself.
+RewriteCond %{HTTP_HOST} ^(www\.)?maketzo\.co$ [NC]
+RewriteCond %{REQUEST_URI} ^/(dev|staging)(/|$)
+RewriteRule ^ - [R=404,L]
+
+# One address for the site. www served a second copy of every page, and Google listed some posts under www and left out
+# the real one (Search Console, 2026-12-03). The certificate check under /.well-known/ is left alone.
+RewriteCond %{HTTP_HOST} ^www\.maketzo\.co$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://maketzo.co%{REQUEST_URI} [R=301,L]
+
 # Unsubscribe + Resubscribe — forward user-facing URLs to the backend.
 # Email links and one-click reversal use https://maketzo.co/(un|re)subscribe
 # so visible URLs match the brand and stay stable if the backend ever moves.
@@ -70,7 +83,7 @@ RewriteRule ^resubscribe$ https://api.maketzo.co/resubscribe [R=302,L,QSA]
 # on a single canonical page. Keeps every previously-shared /edge link
 # alive — newsletter footers, blog post bylines, social shares, etc.
 # 301 (permanent) so search engines update their index promptly.
-RewriteRule ^edge/?$ /indicators [R=301,L]
+RewriteRule ^edge(\.html)?/?$ /indicators [R=301,L]
 
 # Legacy /kung-fu-trader -> /kungfu (2026-10-14). Ed wanted a vanity URL that is easy
 # to remember and type, with no hyphens. The page shipped as kung-fu-trader.html the
