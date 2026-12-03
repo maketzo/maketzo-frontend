@@ -274,3 +274,31 @@
     if (t) open(e, t);
   });
 })();
+
+/* THE VIDEO CARDS (Ed, 2026-12-03; the CSS beside .shiw-film says what each one draws). A card holds its first frame until
+   most of it is on screen, plays its moment once, about 3 seconds, and rests; pointing at it plays it once more. No timer
+   repeats it, and the class comes off when the play button's ring ends, so nothing runs at rest. */
+(function () {
+  'use strict';
+  var cards = document.querySelectorAll('.shiw-film');
+  if (!cards.length || !('IntersectionObserver' in window)) return;   // without it, the finished frame simply shows
+  function play(card) {
+    card.classList.remove('is-armed', 'is-on'); void card.offsetWidth; card.classList.add('is-on');
+  }
+  var io = new IntersectionObserver(function (seen) {
+    seen.forEach(function (s) {
+      if (!s.isIntersecting) return;
+      io.unobserve(s.target);
+      setTimeout(function () { play(s.target); }, 600);   // after the section's own fade-in
+    });
+  }, { threshold: 0.7 });
+  cards.forEach(function (card) {
+    card.classList.add('is-armed'); io.observe(card);
+    card.addEventListener('animationend', function (e) {
+      if (e.animationName === 'sfRipple' || e.animationName === 'sfGlow') card.classList.remove('is-on');
+    });
+    card.addEventListener('mouseenter', function () {
+      if (!card.classList.contains('is-armed') && !card.classList.contains('is-on')) play(card);
+    });
+  });
+})();
