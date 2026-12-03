@@ -135,17 +135,19 @@
 
   // ── Stripe's elements, in Raised Slate ───────────────────────
   // Keep in step with assets/css/checkout.css (.mk-slate). Stripe takes hex only in variables.
+  // Light fields on the slate page (Ed's mix, 2026-12-02): Stripe's light theme gives light inputs and menus; its
+  // labels and errors sit on our slate, so they get the page's light text and red.
   var appearance = {
-    theme: 'night',
+    theme: 'stripe',
     labels: 'above',
     variables: {
       colorPrimary: '#D4AF37',
-      colorBackground: '#1B212C',
-      colorText: '#F6F7F9',
-      colorTextSecondary: '#C9D1DD',
-      colorTextPlaceholder: '#7E8794',
-      colorDanger: '#F87171',
-      colorSuccess: '#4ADE80',
+      colorBackground: '#EEF0F3',
+      colorText: '#1B212C',
+      colorTextSecondary: '#4D5565',
+      colorTextPlaceholder: '#6F7787',
+      colorDanger: '#DC4B43',
+      colorSuccess: '#177D3C',
       fontFamily: '"DM Sans", system-ui, sans-serif',
       fontSizeBase: '16px',
       spacingUnit: '4px',
@@ -153,12 +155,10 @@
     },
     rules: {
       '.Label': { color: '#C9D1DD', fontWeight: '500', fontSize: '14px', marginBottom: '6px' },
-      '.Input': { border: '1px solid #3A4457', boxShadow: 'none', padding: '12px 14px' },
-      '.Input:focus': { border: '1px solid #D4AF37', boxShadow: '0 0 0 3px rgba(212,175,55,0.22)' },
-      '.Input--invalid': { border: '1px solid #F87171', boxShadow: '0 0 0 3px rgba(248,113,113,0.18)' },
-      '.Error': { color: '#F87171', fontSize: '13px' },
-      '.Tab': { border: '1px solid #3A4457', backgroundColor: '#1B212C', boxShadow: 'none' },
-      '.Tab--selected': { border: '1px solid #D4AF37', backgroundColor: '#2F3849' }
+      '.Input': { border: '1px solid #AEB6C1', boxShadow: 'none', padding: '12px 14px', backgroundColor: '#EEF0F3', color: '#1B212C' },
+      '.Input:focus': { border: '1px solid #D4AF37', boxShadow: '0 0 0 3px rgba(212,175,55,0.35)' },
+      '.Input--invalid': { border: '1px solid #DC4B43', boxShadow: '0 0 0 3px rgba(248,113,113,0.30)' },
+      '.Error': { color: '#F87171', fontSize: '13px' }
     }
   };
   var fonts = [{ cssSrc: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap' }];

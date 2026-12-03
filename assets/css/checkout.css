@@ -5,6 +5,9 @@
    Used by signup.html (body.mk-slate, over auth.css) and checkout.html (the .co-* layout). Stripe's Address and
    Payment Elements are themed to the same values in assets/js/checkout-page.js (keep the two in step).
    inverted-by-design: these pages stay slate in every theme, like the app's read window.
+   Mix and match (Ed, 2026-12-02, after seeing the slate page beside Trade Replay's light "working paper"): "input
+   fields should be lighter, the periphery should be the slate blue gray color". So the page, cards and labels stay
+   slate, every place you type is light (--sl-field, Trade Replay's paper), and the plan summary is a light card.
    ═════════════════════════════════════════════════════════════ */
 
 .mk-slate {
@@ -22,6 +25,14 @@
   --sl-gold-hi: #F3D77A;
   --sl-ok: #4ADE80;
   --sl-bad: #F87171;
+  /* The light fields: where you type. Text is the page's own slate. */
+  --sl-field: #EEF0F3;
+  --sl-field-text: #1B212C;
+  --sl-field-edge: #AEB6C1;
+  --sl-field-ph: #6F7787;
+  --sl-field-ro: #D2D6DD;      /* read-only, like the email already on the account */
+  --sl-field-btn: #DDE1E7;     /* the country button beside the phone number */
+  --sl-field-link: #8A6410;    /* gold dark enough to read on a light field */
   background:
     radial-gradient(1200px 520px at 50% -180px, rgba(212,175,55,0.10), rgba(212,175,55,0) 70%),
     var(--sl-page);
@@ -46,13 +57,26 @@
   margin-bottom: 6px;
 }
 .mk-slate .mk-form-field input {
-  background: var(--sl-well);
-  border: 1px solid var(--sl-input-edge);
+  background: var(--sl-field);
+  color: var(--sl-field-text);
+  border: 1px solid var(--sl-field-edge);
   border-radius: 8px;
   font-size: 16px;
   padding: 12px 14px;
 }
-.mk-slate .mk-form-field input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.22); }
+.mk-slate .mk-form-field input::placeholder { color: var(--sl-field-ph); }
+.mk-slate .mk-form-field input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); }
+/* The browser's own autofill keeps the light field and dark text. */
+.mk-slate input:-webkit-autofill,
+.mk-slate input:-webkit-autofill:hover {
+  -webkit-text-fill-color: var(--sl-field-text);
+  box-shadow: 0 0 0 1000px var(--sl-field) inset;
+  caret-color: var(--sl-field-text);
+}
+.mk-slate input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--sl-field-text);
+  box-shadow: 0 0 0 1000px var(--sl-field) inset, 0 0 0 3px rgba(212,175,55,0.35);
+}
 .mk-slate .mk-form-hint { font-family: var(--mk-font-sans); font-size: 13px; color: var(--sl-text3); }
 .mk-slate .auth-divider::before,
 .mk-slate .auth-divider::after { background: var(--sl-edge); }
@@ -173,17 +197,17 @@
 .co-input {
   width: 100%; height: 48px;
   padding: 12px 14px;
-  background: var(--sl-well);
-  border: 1px solid var(--sl-input-edge);
+  background: var(--sl-field);
+  border: 1px solid var(--sl-field-edge);
   border-radius: 8px;
-  color: var(--sl-text);
+  color: var(--sl-field-text);
   font: 400 16px/1.2 var(--mk-font-sans);
   outline: none;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
-.co-input::placeholder { color: #7E8794; }
-.co-input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.22); }
-.co-input[aria-invalid="true"] { border-color: var(--sl-bad); box-shadow: 0 0 0 3px rgba(248,113,113,0.18); }
+.co-input::placeholder { color: var(--sl-field-ph); }
+.co-input:focus { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); }
+.co-input[aria-invalid="true"] { border-color: #DC4B43; box-shadow: 0 0 0 3px rgba(248,113,113,0.30); }
 /* Mobile phone: the country button and the number share one row and one edge. */
 .co-phone { display: flex; min-width: 0; }
 .co-phone .co-input { border-top-left-radius: 0; border-bottom-left-radius: 0; min-width: 0; flex: 1 1 auto; }
@@ -191,13 +215,14 @@
   position: relative; flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: 6px;
   height: 48px; padding: 0 12px 0 14px;
-  background: var(--sl-raise);
-  border: 1px solid var(--sl-input-edge); border-right: 0;
+  background: var(--sl-field-btn);
+  border: 1px solid var(--sl-field-edge); border-right: 1px solid #C2C8D1;
   border-radius: 8px 0 0 8px;
-  color: var(--sl-text); font: 500 15px var(--mk-font-sans); white-space: nowrap;
+  color: var(--sl-field-text); font: 500 15px var(--mk-font-sans); white-space: nowrap;
 }
-.co-cc svg { color: var(--sl-text3); }
-.co-cc:focus-within { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.22); position: relative; z-index: 1; }
+.co-cc svg { color: #4D5565; }
+.co-phone .co-input { border-left: 0; }
+.co-cc:focus-within { border-color: var(--sl-gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.35); position: relative; z-index: 1; }
 /* The real select covers the face, invisible, so a tap opens the phone's own country list. */
 .co-cc-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .co-field-help { font-size: 13px; line-height: 1.45; color: var(--sl-text3); }
@@ -206,16 +231,16 @@
 
 .co-account {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 12px 14px;
-  background: var(--sl-card); border: 1px solid var(--sl-edge); border-radius: 10px;
+  min-height: 48px; padding: 12px 14px;
+  background: var(--sl-field-ro); border: 1px solid var(--sl-field-edge); border-radius: 8px;
 }
-.co-account-mail { min-width: 0; font-size: 16px; color: var(--sl-text); overflow-wrap: anywhere; }
-.co-account a { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--sl-gold); }
-.co-account a:hover { color: var(--sl-gold-hi); }
+.co-account-mail { min-width: 0; font-size: 16px; color: var(--sl-field-text); overflow-wrap: anywhere; }
+.co-account a { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--sl-field-link); }
+.co-account a:hover { color: #6E500C; text-decoration: underline; }
 
 .co-stripe-slot { min-height: 44px; }
 .co-skel { display: flex; flex-direction: column; gap: 12px; }
-.co-skel span { display: block; height: 48px; border-radius: 8px; background: linear-gradient(90deg, #212835 0%, #2A3242 50%, #212835 100%); background-size: 200% 100%; animation: coShimmer 1.4s ease-in-out infinite; }
+.co-skel span { display: block; height: 48px; border-radius: 8px; background: linear-gradient(90deg, #D6DAE0 0%, #E6E9ED 50%, #D6DAE0 100%); background-size: 200% 100%; animation: coShimmer 1.4s ease-in-out infinite; }
 @keyframes coShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
 /* The card is where trust drops (Baymard), so it sits in its own raised, edged panel with the lock line on top. */
@@ -261,6 +286,21 @@
   box-shadow: 0 28px 70px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
   overflow: hidden;
 }
+/* The summary is a light card (Ed: "Right panel should be off white like in Trade Replay"): Trade Replay's working
+   paper (maketzo-app style.css .mk-replay-panel --rep-*), through the same variables every summary rule reads. */
+.co-summary {
+  --sl-card: #E2E5EA; --sl-raise: #C8CDD6;
+  --sl-edge: #C2C8D1; --sl-edge-strong: #AEB6C1;
+  --sl-text: #1B212C; --sl-text2: #3F4757; --sl-text3: #5F6777;
+  --sl-gold: #8A6410; --sl-gold-hi: #6E500C; --sl-ok: #177D3C; --sl-bad: #BD2F27;
+  background: var(--sl-card);
+  color: var(--sl-text);
+  border-color: #AEB6C1;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.6);
+}
+.co-summary .co-quote-avatar { background: rgba(138,100,16,0.12); border-color: rgba(138,100,16,0.45); }
+.co-summary .co-timeline li:first-child .co-dot { box-shadow: 0 0 0 4px rgba(138,100,16,0.18); }
+.co-summary .co-input { background: #F4F5F7; }
 .co-sum-toggle { display: none; }
 .co-sum-body { padding: 24px; display: flex; flex-direction: column; gap: 18px; }
 .co-plan-kicker { font-family: var(--mk-font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: var(--sl-gold); margin-bottom: 6px; }
