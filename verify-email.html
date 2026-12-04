@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
+<script src="assets/js/sign-in.js?v=1"></script>
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
 <script src="assets/js/mkt-consent.js?v=2" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
@@ -56,8 +57,17 @@
       <p class="auth-sub" id="sentSub">We sent an email with next steps. Open it and follow the instructions to sign in. Links are good for 24 hours.</p>
     </div>
     <div class="auth-foot">
-      Didn't get it? Check spam, or <a href="signup.html">try again</a>.
+      Didn't get it? Check spam, or <a href="login.html">sign in</a> with the password you just chose.
     </div>
+  </div>
+
+  <div class="auth-card" id="alreadyView" hidden>
+    <div class="auth-status">
+      <div class="auth-status-icon auth-status-icon--ok" aria-hidden="true">✓</div>
+      <h1 class="auth-title">Email already verified.</h1>
+      <p class="auth-sub">That link did its job. Sign in to open your dashboard.</p>
+    </div>
+    <a class="btn-primary auth-submit" href="login.html">Sign in</a>
   </div>
 
   <div class="auth-card" id="emailChangedView" hidden>
@@ -91,7 +101,7 @@
 <script>
 const params = new URLSearchParams(window.location.search);
 const status = params.get('status') || '';
-const email  = params.get('email') || '';
+const email  = window.MaketzoSignIn.take('email');
 
 if (status === 'ok') {
   document.getElementById('okView').hidden = false;
@@ -101,6 +111,8 @@ if (status === 'ok') {
       'We sent an email to ' + email + ' with next steps. Open it and follow the instructions to sign in. Links are good for 24 hours.';
   }
   document.getElementById('sentView').hidden = false;
+} else if (status === 'already') {
+  document.getElementById('alreadyView').hidden = false;
 } else if (status === 'email-changed') {
   document.getElementById('emailChangedView').hidden = false;
 } else if (status === 'email-taken') {

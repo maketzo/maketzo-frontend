@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- login — email+password · magic-link · Google · cookie session (Auth v2 PR4)
-     Plan-aware mode: when ?plan=<priceId> is present, the page is the
-     return-customer path of a "Start Free Trial" click. After a successful
-     login we POST /billing/create-checkout (cookie session) and redirect
-     to Stripe instead of /app. -->
+     With a picked plan (?tier=pro&interval=month) this is the returning
+     customer's side of a "Start Free Trial" click: after signing in they go to
+     payment instead of the app. What every sign-in page shares is in
+     assets/js/sign-in.js. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/auth.css?v=3">
 <script src="assets/js/mkt-analytics.js?v=21" defer></script>
+<script src="assets/js/sign-in.js?v=1"></script>
 <script src="assets/js/passkey-client.js?v=2"></script>
 <script src="assets/js/mkt-consent.js?v=2" defer></script>
 <script src="assets/js/motion-rest.js?v=1" defer></script>
@@ -77,7 +78,7 @@
     </form>
 
     <div class="auth-links">
-      <a href="forgot-password.html">Forgot password?</a>
+      <a href="forgot-password.html" id="forgotLink">Forgot password?</a>
       <span class="auth-links-sep">·</span>
       <a href="#" id="magicLinkToggle">Email me a magic link</a>
     </div>
@@ -93,84 +94,26 @@
 </main>
 
 <script>
-// API base URL — derived from page host so adding a new tier needs no JS change.
-//   localhost / 127.* → http://localhost:3000
-//   maketzo.co (apex) → https://api.maketzo.co
-//   <sub>.maketzo.co  → https://<sub>-api.maketzo.co   (dev → dev-api, etc.)
-const API = (() => {
-  const h = window.location.hostname;
-  if (h === 'localhost' || h.startsWith('127.')) return 'http://localhost:3000';
-  if (h === 'maketzo.co') return 'https://api.maketzo.co';
-  const parts = h.split('.');
-  if (parts.length >= 3) return `https://${parts[0]}-api.${parts.slice(1).join('.')}`;
-  return `https://api.${h}`;
-})();
-
-// ── Plan-aware mode ──────────────────────────────────────────
-// Mirror of signup.html — keep TIER_BY_PRICE / TIER_INFO in sync there. The backend
-// resolves the real Stripe price from tier+interval; ?plan=<priceId> stays supported.
-const TIER_BY_PRICE = {
-  'price_1Te3geJIDbUntZeXZjubg0EW': { tier: 'journal',    interval: 'month' },
-  'price_1Te3h3JIDbUntZeXLemKAiqu': { tier: 'journal',    interval: 'year'  },
-  'price_1TUWVpJIDbUntZeXyQD23z8W': { tier: 'pro',        interval: 'month' },
-  'price_1TUWZIJIDbUntZeXl4Xtfudj': { tier: 'pro',        interval: 'year'  },
-  'price_1TUWabJIDbUntZeXYh8IrvEa': { tier: 'elite',      interval: 'month' },
-  'price_1TUWc2JIDbUntZeXOIkeHml4': { tier: 'elite',      interval: 'year'  },
-  'price_1Tc8GNJIDbUntZeXS8JnCa3C': { tier: 'indicators', interval: 'month' },
-  'price_1Tc8J0JIDbUntZeX1fYQ1ET6': { tier: 'indicators', interval: 'year'  }
-};
-const TIER_INFO = {
-  journal:    { name: 'Journal',      month: '$19.95/mo', year: '$199/yr' },
-  pro:        { name: 'Pro',          month: '$49/mo', year: '$399/yr' },
-  elite:      { name: 'Elite',        month: '$79/mo', year: '$649/yr' },
-  indicators: { name: 'Edge + Pulse', month: '$29/mo', year: '$290/yr', isIndicator: true }
-};
-
-const params = new URLSearchParams(window.location.search);
-let activeTier = (params.get('tier') || '').toLowerCase();
-let activeInterval = (params.get('interval') || 'month').toLowerCase() === 'year' ? 'year' : 'month';
-const legacyPlanId = params.get('plan') || '';
-if (!activeTier && legacyPlanId && TIER_BY_PRICE[legacyPlanId]) {
-  activeTier = TIER_BY_PRICE[legacyPlanId].tier;
-  activeInterval = TIER_BY_PRICE[legacyPlanId].interval;
-}
-const hasPlan = !!(activeTier && TIER_INFO[activeTier]);
-const tier = hasPlan
-  ? { name: TIER_INFO[activeTier].name, amount: TIER_INFO[activeTier][activeInterval], isIndicator: !!TIER_INFO[activeTier].isIndicator }
-  : null;
-function planBody() { return hasPlan ? { tier: activeTier, interval: activeInterval } : (legacyPlanId ? { priceId: legacyPlanId } : {}); }
-// The visit that led here, for the Stripe webhook (same three fields as assets/js/checkout.js; 2026-11-06).
-function visitBody() {
-  const M = window.MKT || {};
-  // A deal code from maketzo.co/deals, kept for this tab by mkt-analytics.js; the server applies it only where it fits.
-  // And where this tab met the deal, for the console's Deals report.
-  let code = null, src = null;
-  try { const c = sessionStorage.getItem('mkt_deal_code'); if (c && /^[A-Z0-9]{4,20}$/.test(c)) { code = c; src = sessionStorage.getItem('mkt_deal_src'); } } catch (e) {}
-  return Object.assign({ mkt_anon_id: M.getAnonId ? M.getAnonId() : null, mkt_session_id: M.getSessionId ? M.getSessionId() : null, mkt_source_path: window.location.pathname }, code ? { code: code, code_source: src } : {});
-}
-const checkoutToken = hasPlan ? (activeTier + ':' + activeInterval) : legacyPlanId;
-const planQuery = hasPlan ? ('tier=' + activeTier + '&interval=' + activeInterval) : (legacyPlanId ? ('plan=' + encodeURIComponent(legacyPlanId)) : '');
+const SI = window.MaketzoSignIn;
+const API = SI.api;
+const tier = SI.plan;
 
 // Same three cases as signup.html: standalone Edge + Pulse has no trial and is
 // charged today; a referred friend gets 14 days; everyone else 7.
-function readRefCode() {
-  try { var m = document.cookie.match(/(?:^|;\s*)mkt_ref=([^;]+)/); return m ? decodeURIComponent(m[1]) : ''; }
-  catch (e) { return ''; }
-}
 if (tier) {
-  if (tier.isIndicator) {
+  if (tier.indicator) {
     document.getElementById('eyebrow').textContent = 'EDGE + PULSE STANDALONE';
     document.getElementById('title').innerHTML = `Sign in to get <em>Edge + Pulse.</em>`;
     document.getElementById('sub').textContent = `${tier.amount} · Charged today · TradingView invite within 24 hours · Cancel anytime.`;
     document.getElementById('loginSubmit').textContent = `Sign in & subscribe, ${tier.amount}`;
   } else {
-    const days = readRefCode() ? 14 : 7;
+    const days = SI.referred ? 14 : 7;
     document.getElementById('eyebrow').textContent = `START ${tier.name.toUpperCase()} TRIAL`;
     document.getElementById('title').innerHTML = `Sign in to start <em>${tier.name}.</em>`;
     document.getElementById('sub').textContent = `${tier.amount} · ${days}-day free trial · no charge until day ${days + 1}.`;
     document.getElementById('loginSubmit').textContent = 'Sign in & start trial';
   }
-  document.getElementById('signupLink').setAttribute('href', 'signup.html?' + planQuery);
+  document.querySelectorAll('#signupLink, #forgotLink').forEach((a) => { a.href = SI.withPlan(a.getAttribute('href')); });
 }
 
 const banner = document.getElementById('banner');
@@ -179,41 +122,25 @@ function showBanner(text, type) {
   banner.className = 'auth-banner auth-banner--' + (type || 'info');
   banner.hidden = false;
 }
-if (params.get('magic') === 'invalid') showBanner('That magic link is invalid or expired. Sign in with your password or request a new one.', 'error');
-if (params.get('reset') === 'ok')     showBanner('Password reset. You can sign in with your new password.', 'ok');
-if (params.get('verified') === '1')   showBanner('Email verified. Sign in to continue.', 'ok');
-
-function getCsrfCookie() {
-  const m = document.cookie.match(/(?:^|;\s*)mkt_csrf=([^;]+)/);
-  return m ? decodeURIComponent(m[1]) : '';
-}
-
-async function startStripeCheckoutWithSession() {
-  const csrf = getCsrfCookie();
-  const res = await fetch(API + '/billing/create-checkout', {
-    method: 'POST',
-    credentials: 'include',
-    headers: Object.assign(
-      { 'Content-Type': 'application/json' },
-      csrf ? { 'X-CSRF-Token': csrf } : {}
-    ),
-    body: JSON.stringify(Object.assign(planBody(), visitBody()))
-  });
-  const data = await res.json().catch(() => ({}));
-  if (data.url) { window.location.href = data.url; return true; }
-  showBanner(data.error || 'Could not start checkout. Please try again.', 'error');
-  return false;
-}
+// Why the visitor is here, when the app or the server sent them.
+const WHY = {
+  'magic=invalid':   ['That magic link is invalid or expired. Sign in with your password or request a new one.', 'error'],
+  'reset=ok':        ['Password reset. You can sign in with your new password.', 'ok'],
+  'verified=1':      ['Email verified. Sign in to continue.', 'ok'],
+  'status=ended':    ['You were signed out. Sign in to go back to your dashboard.', 'info'],
+  'status=blocked':  [SI.BLOCKED, 'error'],
+  'status=deleting': [SI.DELETING, 'error'],
+  'google=canceled': ['You left Google before signing in. Try again, or use your email.', 'info'],
+  'google=failed':   ['Google sign-in did not go through. Try again, or use your email.', 'error']
+};
+const params = new URLSearchParams(window.location.search);
+params.forEach((v, k) => { const why = WHY[k + '=' + v]; if (why) showBanner(why[0], why[1]); });
+// Without cookies every sign-in works and then ends at once, back on this page.
+if (!navigator.cookieEnabled) showBanner('Your browser is blocking cookies, and signing in needs them. Allow cookies for maketzo.co, then reload this page.', 'error');
 
 document.getElementById('googleBtn').addEventListener('click', () => {
-  // aid: this browser's visitor id, so a Google signup is tied to the pages it read (2026-11-06). Never sent under
-  // a Global Privacy Control or Do Not Track.
-  const q = [];
-  if (checkoutToken) q.push('checkout=' + encodeURIComponent(checkoutToken));
-  const quiet = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  const aid = !quiet && window.MKT && window.MKT.getAnonId ? window.MKT.getAnonId() : '';
-  if (aid) q.push('aid=' + encodeURIComponent(aid));
-  window.location.href = API + '/auth/google' + (q.length ? '?' + q.join('&') : '');
+  const stopped = SI.google();
+  if (stopped) showBanner(stopped, 'info');
 });
 
 // After any successful sign-in on this page (password or passkey): identify,
@@ -228,9 +155,13 @@ async function onSignedIn(data, email, method) {
   if (window.MKT) {
     if (email) { try { window.MKT.linkSession(email); } catch (_) {} }
     try { window.MKT.identifyUser(data.userId); } catch (_) {}
-    window.MKT.trackEvent('mkt_login_ok', { to_checkout: !!hasPlan, method });
+    window.MKT.trackEvent('mkt_login_ok', { to_checkout: !!tier, method });
   }
-  if (hasPlan) return startStripeCheckoutWithSession();
+  if (tier) {
+    const stopped = await SI.startCheckout();
+    if (stopped) showBanner(stopped, 'error');
+    return !stopped;
+  }
   window.location.href = '/app';
   return true;
 }
@@ -238,7 +169,7 @@ async function onSignedIn(data, email, method) {
 // A refused sign-in, in the trader's words. Bucketed reasons only in the
 // event. Never the message, never the address -- a failed login attempt is
 // exactly where a raw email would be most tempting.
-function onSignInRefused(res, data, method) {
+async function onSignInRefused(res, data, method) {
   if (window.MKT && window.MKT.trackEvent) {
     window.MKT.trackEvent('mkt_login_fail', {
       reason: res.status === 429 ? 'rate_limited'
@@ -249,16 +180,12 @@ function onSignInRefused(res, data, method) {
       method
     });
   }
-  if (res.status === 403 && data.code === 'PENDING_DELETION') {
-    showBanner('This account is scheduled for deletion. Email info@maketzo.co to restore it.', 'error');
-  } else if (res.status === 429) {
-    showBanner(data.error || 'Too many attempts. Please wait a minute and try again.', 'error');
-  } else if (method === 'passkey') {
+  if (method === 'passkey' && !data.code && res.status !== 429) {
     showBanner(data.error === 'unknown_passkey'
       ? 'MAKETZO does not know that passkey. Sign in another way, then add a passkey in Account › Security.'
       : 'That passkey did not work. Try again, or sign in another way.', 'error');
   } else {
-    showBanner(data.error || 'Invalid email or password.', 'error');
+    showBanner(await SI.refused(res, data, document.getElementById('email').value.trim()), 'error');
   }
 }
 
@@ -269,7 +196,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
   const password = document.getElementById('password').value;
   if (!email || !password) { showBanner('Email and password are required.', 'error'); return; }
   const orig = btn.innerHTML;
-  btn.innerHTML = hasPlan ? 'Starting trial…' : 'Signing in…';
+  btn.innerHTML = tier ? 'Opening payment…' : 'Signing in…';
   btn.disabled = true;
   try {
     const res = await fetch(API + '/auth/login', {
@@ -281,7 +208,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     if (res.ok && data.ok) {
       if (await onSignedIn(data, email, 'password')) return;
     } else {
-      onSignInRefused(res, data, 'password');
+      await onSignInRefused(res, data, 'password');
     }
   } catch (err) {
     showBanner('Network error. Please try again.', 'error');
@@ -302,7 +229,11 @@ let passkeyAutofill = null;
 async function passkeySignIn(extra) {
   const optRes = await fetch(API + '/auth/passkeys/sign-in/options', { method: 'POST', credentials: 'include' });
   if (!optRes.ok) throw { name: 'ServerError', status: optRes.status };
-  const response = await PK.get(await optRes.json(), extra);
+  // extra is the browser's own offer in the email box. One nobody took says nothing: its error used to cover the line
+  // that told the trader why they are on this page.
+  let response;
+  try { response = await PK.get(await optRes.json(), extra); }
+  catch (err) { throw extra ? { name: 'AbortError' } : err; }
   const res = await fetch(API + '/auth/passkeys/sign-in/verify', {
     method: 'POST', credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
@@ -360,8 +291,7 @@ if (PK && PK.supported()) {
 document.getElementById('magicLinkToggle').addEventListener('click', (e) => {
   e.preventDefault();
   const email = document.getElementById('email').value.trim();
-  const url = 'forgot-password.html' + (email ? '?email=' + encodeURIComponent(email) + '&magic=1' : '?magic=1');
-  window.location.href = url;
+  window.location.href = SI.withPlan('forgot-password.html?magic=1' + (email ? '&email=' + encodeURIComponent(email) : ''));
 });
 </script>
 </body>
