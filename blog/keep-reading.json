@@ -47,7 +47,7 @@
    "tap-skill-market-wont-teach"
   ],
   "boring-trading-feels-like-underperforming": [
-   "grief-of-becoming-boring",
+   "unfollow-the-trader-youre-becoming",
    "is-tradervue-worth-it-for-a-small-cap",
    "what-does-the-zella-score-actually-measure"
   ],
@@ -157,7 +157,7 @@
    "low-float-arguments-not-levels"
   ],
   "grief-of-becoming-boring": [
-   "boring-trading-feels-like-underperforming",
+   "unfollow-the-trader-youre-becoming",
    "prefrontal-cortex-threshold-line",
    "photograph-saves-when-rules-dont"
   ],
@@ -560,6 +560,11 @@
    "low-float-room-no-exits",
    "limitp-premarket-after-hours-stops",
    "hands-take-trades-brain-vetoed"
+  ],
+  "unfollow-the-trader-youre-becoming": [
+   "boring-trading-feels-like-underperforming",
+   "grief-of-becoming-boring",
+   "yesterdays-miss-tomorrows-watchlist"
   ],
   "what-does-the-zella-score-actually-measure": [
    "why-do-you-keep-making-the-same-trading",
