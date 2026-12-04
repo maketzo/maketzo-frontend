@@ -23,7 +23,7 @@
 <script src="https://js.stripe.com/endive/stripe.js" defer></script>
 <script src="assets/js/vendor/libphonenumber-mobile.js?v=1.13.17" defer></script>
 <script src="assets/js/vendor/libphonenumber-examples-mobile.js?v=1.13.17" defer></script>
-<script src="assets/js/checkout-page.js?v=14" defer></script>
+<script src="assets/js/checkout-page.js?v=15" defer></script>
 </head>
 <body class="auth-body mk-slate co-body">
 
@@ -66,6 +66,7 @@
       <ol class="co-timeline" id="coTimeline" aria-label="What happens and when"></ol>
       <div class="co-lines">
         <div class="co-line co-line--good" id="coDiscountLine" hidden><span id="coDiscountName">Promo code</span><b id="coDiscountAmt"></b></div>
+        <div class="co-line co-line--good" id="coCreditLine" hidden><span>Account credit</span><b id="coCreditAmt"></b></div>
         <div class="co-line co-line--total"><span>Due today</span><b id="coDueToday"></b></div>
       </div>
       <div class="co-promo" id="coPromo" hidden>

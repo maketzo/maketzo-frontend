@@ -91,6 +91,11 @@
       $('coDiscountLine').hidden = true;
     }
 
+    // Credit on the account is spent first. Without its line, "$0.00 today" gave no reason (Ed's dev checkout, 2026-12-04).
+    var credit = s.total && s.total.appliedBalance;
+    $('coCreditLine').hidden = !(minor(credit) < 0);
+    $('coCreditAmt').textContent = amt(credit);
+
     // What happens and when: today, the reminder, the first charge. The reminder is the trial-ending email the
     // backend sends three days before the end (Stripe's trial_will_end), so it is only named when the trial is longer.
     var tl = [];
