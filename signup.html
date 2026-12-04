@@ -102,7 +102,7 @@
   </div>
 
   <p class="auth-legal">
-    By creating an account you agree to our <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>.
+    By <span id="legalDoing">creating an account</span> you agree to our <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/disclaimer" target="_blank" rel="noopener">Risk Disclaimer</a>.
   </p>
 </main>
 
@@ -283,6 +283,10 @@ const submitBtn     = document.getElementById('signupSubmit');
 const googleLabel   = document.getElementById('googleBtnLabel');
 const divider       = document.getElementById('divider');
 const footLink      = document.getElementById('footLink');
+const eyebrow       = document.getElementById('eyebrow');
+const title         = document.getElementById('title');
+// The heading for someone new, as the plan above wrote it.
+const newHead = { eyebrow: eyebrow.textContent, title: title.innerHTML };
 
 // Step 2 is our own checkout page on tiers where the backend says so (GET /billing/checkout-mode, maketzo-backend
 // lib/checkout-page.js); there this page is "Step 1 of 2" and its button says what comes next. Elsewhere, unchanged.
@@ -300,8 +304,8 @@ if (hasPlan) {
   fetch(API + '/billing/checkout-mode').then(r => r.json()).then(d => {
     if (!d || d.page !== 'own') return;
     ownCheckout = true;
-    document.getElementById('eyebrow').textContent = 'STEP 1 OF 2 · ' + (tier.isIndicator ? 'EDGE + PULSE' : tier.name.toUpperCase() + ' TRIAL');
-    document.getElementById('title').innerHTML = 'Create your <em>account.</em>';
+    newHead.eyebrow = 'STEP 1 OF 2 · ' + (tier.isIndicator ? 'EDGE + PULSE' : tier.name.toUpperCase() + ' TRIAL');
+    newHead.title = 'Create your <em>account.</em>';
     applyMode(mode);
   }).catch(() => {});
 }
@@ -309,6 +313,16 @@ if (hasPlan) {
 function applyMode(next) {
   mode = next;
   const passwordInput = document.getElementById('password');
+
+  // The words around the form match the form. A plan's price and the day its trial ends stay while signing in, because
+  // signing in starts that trial.
+  const returning = mode !== 'signup';
+  eyebrow.textContent = returning && !tier ? 'SIGN IN' : newHead.eyebrow;
+  title.innerHTML = returning ? 'Welcome back.' : newHead.title;
+  document.getElementById('sub').hidden = returning && !tier;
+  document.getElementById('legalDoing').textContent = returning ? 'signing in' : 'creating an account';
+  // Every mode says whether the button shows. Only the Google one used to, so the button never came back.
+  submitBtn.style.display = mode === 'login-google' ? 'none' : '';
 
   if (mode === 'signup') {
     nameField.hidden = false;
@@ -354,7 +368,6 @@ function applyMode(next) {
     document.getElementById('password').required = false;
     turnstileWrap.style.display = 'none';
     divider.style.display = 'none';
-    submitBtn.style.display = 'none';
     googleLabel.textContent = tier ? (tier.isIndicator ? 'Continue with Google for Edge + Pulse' : `Continue with Google to start ${tier.name} trial`) : 'Continue with Google';
     footLink.innerHTML = 'Wrong account? <a href="login.html' + (planQuery ? '?' + planQuery : '') +'">Sign in another way</a>';
   }
@@ -364,6 +377,7 @@ function applyMode(next) {
 // Fires on email blur (and after explicit submit attempts) — the check
 // endpoint is rate-limited (30/min/IP) so debouncing isn't critical.
 let lastCheckedEmail = '';
+const startsWhat = tier && tier.isIndicator ? 'subscribe.' : 'start your trial.';
 async function checkEmailExists() {
   const email = document.getElementById('email').value.trim().toLowerCase();
   if (!email || !email.includes('@') || email === lastCheckedEmail) return;
@@ -374,10 +388,10 @@ async function checkEmailExists() {
     if (data.exists) {
       if (data.provider === 'google') {
         applyMode('login-google');
-        showBanner('Looks like you signed up with Google. Continue with Google to ' + (tier ? 'start your trial.' : 'sign in.'), 'info');
+        showBanner('You signed up with Google. Continue with Google to ' + (tier ? startsWhat : 'sign in.'), 'info');
       } else {
         applyMode('login-password');
-        showBanner(tier ? 'Looks like you already have an account — sign in to start your trial.' : 'Looks like you already have an account — sign in to continue.', 'info');
+        showBanner('You already have an account. Sign in to ' + (tier ? startsWhat : 'continue.'), 'info');
       }
     } else if (mode !== 'signup') {
       applyMode('signup');
@@ -468,7 +482,6 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
   const password = document.getElementById('password').value;
   if (!email)    { showBanner('Email is required.', 'error'); return; }
 
-  const orig = btn.innerHTML;
   btn.innerHTML = mode === 'signup' ? 'Creating account…' : 'Signing in…';
   btn.disabled = true;
 
@@ -578,7 +591,7 @@ document.getElementById('signupForm').addEventListener('submit', async (e) => {
   } catch (err) {
     showBanner('Network error. Please try again.', 'error');
   } finally {
-    btn.innerHTML = orig; btn.disabled = false;
+    applyMode(mode); btn.disabled = false;   // the label this mode uses, which may have changed while it was sending
   }
 });
 
