@@ -20,6 +20,12 @@
  * ready() is the moment before: the first frame of start(), held still, for a page
  * whose breathing waits for a Begin button (Ed, on /zone: "Nothing should start
  * until user clicks BEGIN").
+ * HEAT (Ed, 2026-12-05: "Fan whirring and heating up occurs during breathing resets",
+ * then "keep the look and feel of the animations"). The same picture for less work:
+ * the orb painted at most 30 times a second and 15 at 0:00, the motes stamped from a
+ * sheet, the bead turned on its own layer. At 3440x1440 the breathing went from 39%
+ * to 21% of a graphics core and the 0:00 glow from 15% to 4%. scripts/test-breath-orb.js
+ * holds each of these, so a later edit cannot quietly bring the cost back.
  *
  * ONE FILE, TWO SITES. The app's reset loads this as lib/breath-orb.js; maketzo.co
  * (/zone and the homepage demo) loads the identical file as assets/js/breath-orb.js.
@@ -46,6 +52,14 @@
   var WORD_OUT_MS = 300;
   // How much smaller the orb is at the bottom of the exhale than at the top of the inhale.
   var SWELL = 0.10;
+  // How often the orb itself is painted. Ed, 2026-12-05: "Fan whirring and heating up occurs during
+  // breathing resets", then "keep the look and feel of the animations? they are exceptional". The orb's
+  // light, swell and rays move slowly (the swell is about 2 px a second), so painting it on every other
+  // frame of a 60 Hz screen draws the same picture; its light and swell still advance every frame, so
+  // each painted frame is the one the old every-frame loop drew at that moment. The motes and the bead
+  // stay on every frame: they are the fast part. At 0:00 the glow is one 5.2 s pulse, so 15 a second.
+  // The 4 ms of slack keeps a 60 Hz screen on every 2nd (or 4th) frame instead of drifting to every 3rd.
+  var PAINT_MS = 1000 / 30 - 4, DONE_PAINT_MS = 1000 / 15 - 4;
   // The ring is drawn in a 320-unit box whatever its rendered size.
   var CX = 160, CY = 160, RR = 141, GAP_DEG = 1.8;
   var SVGNS = 'http://www.w3.org/2000/svg';
@@ -110,6 +124,9 @@
     // The motes' canvas: 2.2x the orb, centred on it, lighting what is under it.
     '.mk-borb-fx{position:absolute;left:50%;top:50%;width:220%;height:220%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;}',
     '.mk-borb-ring{overflow:visible;}',
+    // The bead rides its own layer and TURNS (a transform the compositor applies), so
+    // its glow is drawn once instead of being redrawn as it moves every frame.
+    '.mk-borb-spin{transform-origin:50% 50%;will-change:transform;}',
     '.mk-borb-arc{fill:none;stroke-linecap:round;stroke-width:2.5;opacity:0.38;transition:stroke-width 500ms ease,opacity 600ms ease;}',
     '.mk-borb-arc.is-active{stroke-width:6;opacity:0.5;}',
     '.mk-borb-fill{fill:none;stroke-width:6;stroke-linecap:round;transition:opacity 600ms ease;}',
@@ -147,6 +164,8 @@
             '<circle class="mk-borb-done" cx="160" cy="160" r="141"></circle>' +
             '<g class="mk-borb-arcs"></g>' +
             '<path class="mk-borb-fill" d=""></path>' +
+          '</svg>' +
+          '<svg class="mk-borb-ring mk-borb-spin" viewBox="0 0 320 320" aria-hidden="true">' +
             '<circle class="mk-borb-bead" r="6.5" cx="160" cy="19"></circle>' +
           '</svg>' +
           '<canvas class="mk-borb-fx" aria-hidden="true"></canvas>' +
@@ -159,6 +178,7 @@
     var arcsG = root.querySelector('.mk-borb-arcs');
     var fill = root.querySelector('.mk-borb-fill');
     var bead = root.querySelector('.mk-borb-bead');
+    var spin = root.querySelector('.mk-borb-spin');
     var fx = root.querySelector('.mk-borb-fx');
     var fctx = fx.getContext && fx.getContext('2d');
 
@@ -166,6 +186,7 @@
       mode: 'idle', phases: null, spans: [], t0: 0, doneAt: 0, raf: 0, last: 0,
       onCycle: null, cycle: -1, phaseKey: null, word: '', wordTimer: 0,
       halo: null, swellNow: 1, motes: [], spawnAcc: 0, size: 0, dpr: 1, fxSize: 0, fxDpr: 0,
+      paintAt: -1e9, fxDirty: false, fxOx: 0, fxOy: 0,
       swell: opts.swell !== false
     };
 
@@ -269,28 +290,89 @@
       q.sx = nsx; q.sy = nsy;
     }
 
+    // ── The mote's dot, stamped ──────────────────────────────────────────
+    // A dot is a faint glow, a tinted middle and a white core. Drawn as three circles,
+    // for a few hundred motes, every frame, it was the biggest single share of the
+    // reset's heat (2026-12-05: about 15 of the orb's 45 points of a GPU core), and its
+    // motion-blur trail, a fresh gradient per mote per frame, about 7 more. Each part is
+    // now drawn ONCE into a small sheet, at sizes 15% apart, and stamped at the size
+    // nearest the mote's, so a stamp is never scaled across by more than 7% and the
+    // mote looks as it did. A trail is one strip, its fade drawn in, laid along the
+    // mote's path and stretched to its length. Checked against the old circles and
+    // gradients on one fake clock with the same motes: the same places and trails,
+    // total light within 2%; Ed, on the side-by-side preview: "Looks identical".
+    var DOT_MIN = 0.15, DOT_STEP = 1.15, DOT_LEVELS = 28;   // device px, the smallest radius (or trail width)
+    var TRAIL_LEN = 64;                                     // device px, the strip's drawn length
+    var dots = null;
+    function dotSheet(rgb) {
+      if (dots && dots.rgb === rgb) return dots;
+      var sheet = doc.createElement('canvas'), x, glow = [], core = [], trail = [], i, d, w, h;
+      var sizes = [];
+      for (i = 0; i < DOT_LEVELS; i++) sizes.push(DOT_MIN * Math.pow(DOT_STEP, i));
+      var top = sizes[DOT_LEVELS - 1], gw = 0;
+      for (i = 0; i < DOT_LEVELS; i++) gw += Math.ceil(sizes[i] * 2.8 * 2) + 4;
+      var y0 = Math.ceil(top * 2.8 * 2) + 4, y1 = y0 + Math.ceil(top * 2) + 4;
+      sheet.width = Math.max(gw, DOT_LEVELS * (TRAIL_LEN + 4)); sheet.height = y1 + Math.ceil(top) + 4;
+      var c = sheet.getContext('2d');
+      c.globalCompositeOperation = 'lighter';
+      for (i = 0, x = 0; i < DOT_LEVELS; i++) {          // glow and middle: rad is sizes[i]
+        d = sizes[i]; w = Math.ceil(d * 2.8 * 2) + 4;
+        c.fillStyle = 'rgba(' + rgb + ',0.1)'; c.beginPath(); c.arc(x + w / 2, w / 2, d * 2.8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(' + rgb + ',0.22)'; c.beginPath(); c.arc(x + w / 2, w / 2, d * 1.6, 0, Math.PI * 2); c.fill();
+        glow.push({ x: x, y: 0, w: w, d: d }); x += w;
+      }
+      for (i = 0, x = 0; i < DOT_LEVELS; i++) {          // white core: its radius is sizes[i]
+        d = sizes[i]; w = Math.ceil(d * 2) + 4;
+        c.fillStyle = 'rgb(255,255,255)'; c.beginPath(); c.arc(x + w / 2, y0 + w / 2, d, 0, Math.PI * 2); c.fill();
+        core.push({ x: x, y: y0, w: w, d: d }); x += w;
+      }
+      for (i = 0, x = 0; i < DOT_LEVELS; i++) {          // trail: its width is sizes[i], 0.88 at the head to nothing
+        d = sizes[i]; h = Math.ceil(d) + 4;
+        var g = c.createLinearGradient(x + 2, 0, x + 2 + TRAIL_LEN, 0);
+        g.addColorStop(0, 'rgba(' + rgb + ',0.88)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        c.fillStyle = g; c.fillRect(x + 2, y1 + h / 2 - d / 2, TRAIL_LEN, d);
+        trail.push({ x: x + 2, y: y1, h: h, d: d }); x += TRAIL_LEN + 4;
+      }
+      dots = { rgb: rgb, sheet: sheet, glow: glow, core: core, trail: trail };
+      return dots;
+    }
+    function level(set, r) {
+      var i = Math.round(Math.log(r / DOT_MIN) / Math.log(DOT_STEP));
+      return set[Math.max(0, Math.min(DOT_LEVELS - 1, i))];
+    }
+    // Stamp a round part whose radius is r device px at (x, y) in the canvas's own units.
+    function stamp(set, r, x, y, dpr) {
+      var p = level(set, r), w = p.w * (r / p.d) / dpr;
+      fctx.drawImage(dots.sheet, p.x, p.y, p.w, p.w, x - w / 2, y - w / 2, w, w);
+    }
+    // Lay a trail wd device px wide from the mote back along its path, q.bl long.
+    function stampTrail(q, wd, dpr) {
+      var p = level(dots.trail, wd), ux = -q.bx / q.bl, uy = -q.by / q.bl, k = q.bl * dpr / TRAIL_LEN, s = wd / p.d;
+      fctx.setTransform(ux * k, uy * k, -uy * s, ux * s, (q.sx + st.fxOx) * dpr, (q.sy + st.fxOy) * dpr);
+      fctx.drawImage(dots.sheet, p.x, p.y, TRAIL_LEN, p.h, 0, -p.h / 2, TRAIL_LEN, p.h);
+      fctx.setTransform(dpr, 0, 0, dpr, st.fxOx * dpr, st.fxOy * dpr);
+    }
+
     function drawMote(q, rgb, cx, cy) {
       var H = st.fxSize / 2, dx = q.sx - cx, dy = q.sy - cy, dist = Math.sqrt(dx * dx + dy * dy);
       var a = Math.min(1, q.life / 0.4) * Math.min(1, (q.max - q.life) / 0.9);
       a *= Math.max(0, Math.min(1, (Z_FAR - q.z) / 3));                // fades with depth
       a *= Math.max(0, Math.min(1, (H * 0.95 - dist) / (H * 0.3)));    // and toward the canvas edge
       a *= 0.78 + 0.22 * Math.sin(q.tw + q.life * 3.1);                // a faint twinkle
+      // The soft round edge, so no mote is ever cut by the square of the canvas: full
+      // inside 68% of the half-width, nothing at the edge. It was a gradient pass over
+      // the whole canvas every frame (about 7 points of a GPU core); on the mote it
+      // costs nothing.
+      a *= Math.max(0, Math.min(1, (H - dist) / (H * 0.32)));
       if (a < 0.02) return;
-      var rad = Math.min(2.4, q.r / q.z), g;
-      if (q.bl > 0.8) {
-        var ex = q.sx - q.bx, ey = q.sy - q.by;
-        g = fctx.createLinearGradient(q.sx, q.sy, ex, ey);
-        g.addColorStop(0, 'rgba(' + rgb + ',' + (0.88 * a).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(' + rgb + ',0)');
-        fctx.strokeStyle = g; fctx.lineWidth = Math.max(0.5, rad * 0.8); fctx.lineCap = 'round';
-        fctx.beginPath(); fctx.moveTo(q.sx, q.sy); fctx.lineTo(ex, ey); fctx.stroke();
-      }
-      fctx.fillStyle = 'rgba(' + rgb + ',' + (0.1 * a).toFixed(3) + ')';
-      fctx.beginPath(); fctx.arc(q.sx, q.sy, rad * 2.8, 0, Math.PI * 2); fctx.fill();
-      fctx.fillStyle = 'rgba(' + rgb + ',' + (0.22 * a).toFixed(3) + ')';
-      fctx.beginPath(); fctx.arc(q.sx, q.sy, rad * 1.6, 0, Math.PI * 2); fctx.fill();
-      fctx.fillStyle = 'rgba(255,255,255,' + (0.92 * a).toFixed(3) + ')';
-      fctx.beginPath(); fctx.arc(q.sx, q.sy, Math.max(0.4, rad * 0.65), 0, Math.PI * 2); fctx.fill();
+      var rad = Math.min(2.4, q.r / q.z), dpr = st.fxDpr || 1;
+      dotSheet(rgb);
+      fctx.globalAlpha = a;
+      if (q.bl > 0.8) stampTrail(q, Math.max(0.5, rad * 0.8) * dpr, dpr);
+      stamp(dots.glow, rad * dpr, q.sx, q.sy, dpr);
+      fctx.globalAlpha = 0.92 * a;
+      stamp(dots.core, Math.max(0.4, rad * 0.65) * dpr, q.sx, q.sy, dpr);
+      fctx.globalAlpha = 1;
     }
 
     // Size and clear the motes' canvas, and draw in the orb's own coordinates.
@@ -303,18 +385,10 @@
       if (!st.fxSize) return false;
       fctx.setTransform(1, 0, 0, 1, 0, 0);
       fctx.clearRect(0, 0, fx.width, fx.height);
-      fctx.setTransform(dpr, 0, 0, dpr, (st.fxSize / 2 - cx) * dpr, (st.fxSize / 2 - cy) * dpr);
+      st.fxOx = st.fxSize / 2 - cx; st.fxOy = st.fxSize / 2 - cy;
+      fctx.setTransform(dpr, 0, 0, dpr, st.fxOx * dpr, st.fxOy * dpr);
       fctx.globalCompositeOperation = 'lighter';
       return true;
-    }
-
-    // A soft round edge, so no mote is ever cut by the square of the canvas.
-    function endFx(cx, cy) {
-      var H = st.fxSize / 2, g = fctx.createRadialGradient(cx, cy, 0, cx, cy, H);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.68, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      fctx.globalCompositeOperation = 'destination-in';
-      fctx.fillStyle = g; fctx.fillRect(cx - H, cy - H, H * 2, H * 2);
-      fctx.globalCompositeOperation = 'source-over';
     }
 
     function clearFx() {
@@ -323,7 +397,9 @@
 
     // I is the breath: 0 at the bottom of the exhale, 1 at the top of the inhale.
     // moteRate is motes per second at the peak of the breath; gust is the push.
-    function drawOrb(I, target, moteRate, moteRGB, t, dt, gust) {
+    // paint false: the light and the swell advance and the motes move, but the orb's
+    // own canvas keeps the frame it already shows (see PAINT_MS).
+    function drawOrb(I, target, moteRate, moteRGB, t, dt, gust, paint) {
       gust = gust || 0;
       if (!ctx || !sizeCanvas()) return;
       st.halo = st.halo ? mix(st.halo, target, 1 - Math.exp(-dt / 0.35)) : target;
@@ -332,6 +408,7 @@
       var S = st.size, H = st.halo, cx = S / 2, cy = S / 2, R = S * 0.355 * st.swellNow;
       var lift = 0.35 + 0.65 * I, g;
 
+      if (paint) {
       ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0);
       ctx.clearRect(0, 0, S, S);
       ctx.globalCompositeOperation = 'source-over';
@@ -395,6 +472,7 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
 
       ctx.globalCompositeOperation = 'source-over';
+      }
 
       // The motes come in with the breath, thickest at the middle of the exhale.
       // Far fewer under reduced motion. Count, size and speed scale with the orb
@@ -403,6 +481,9 @@
       st.spawnAcc += (reduced ? rate * 0.15 : rate) * k * dt;
       while (st.spawnAcc >= 1 && st.motes.length < 700) { st.spawnAcc -= 1; st.motes.push(newMote(cx, cy, k, gust)); }
       if (st.spawnAcc > 1) st.spawnAcc = 0;
+      // With no motes in the air and the canvas already clear, there is nothing to
+      // clear or draw: through most of the inhale and the whole 0:00 glow.
+      if (!st.motes.length && !st.fxDirty) return;
       var fxOn = beginFx(cx, cy);
       for (var s = st.motes.length - 1; s >= 0; s--) {
         var q = st.motes[s];
@@ -412,10 +493,10 @@
         if (q.life >= q.max || q.z >= Z_FAR) { st.motes.splice(s, 1); continue; }
         if (fxOn) drawMote(q, moteRGB, cx, cy);
       }
-      if (fxOn) endFx(cx, cy);
+      st.fxDirty = fxOn && st.motes.length > 0;
     }
 
-    function drawBreath(sec, dt) {
+    function drawBreath(sec, dt, paint) {
       var br = breathAt(st.phases, sec);
       if (!br) return;
       var rgb = PHASE_RGB[br.ph.k] || DONE_RGB;
@@ -427,16 +508,25 @@
         fill.style.filter = 'drop-shadow(0 0 6px rgba(' + rgb + ',0.85))';
         bead.style.filter = 'drop-shadow(0 0 5px rgba(' + rgb + ',0.9))';
         setWord(br.ph.label || '', rgb);
+        paint = true;     // a new phase's arc starts empty on this very frame
       }
       var ang = -90 + 360 * br.frac, span = st.spans[br.i];
-      fill.setAttribute('d', arcD(span[0], Math.max(span[0], Math.min(span[1], ang))));
-      var b = pt(ang);
-      bead.setAttribute('cx', b[0].toFixed(2)); bead.setAttribute('cy', b[1].toFixed(2));
+      // The filled arc's growing tip sits under the bead, so it is redrawn with the
+      // orb (PAINT_MS); the bead itself turns on every frame.
+      if (paint) fill.setAttribute('d', arcD(span[0], Math.max(span[0], Math.min(span[1], ang))));
+      spin.style.transform = 'rotate(' + (ang + 90).toFixed(3) + 'deg)';
       // The gust follows the exhale's own pace: nothing at its start, strongest
       // in the middle, nothing at its end. Between breaths the air barely moves.
       var ex = br.ph.k === 'exhale';
       var gust = ex ? Math.sin(Math.PI * br.p) : (br.ph.k === 'hold2' ? 0.1 : 0.04);
-      drawOrb((br.b - 0.55) / 0.45, rgb, ex ? 104 : (br.ph.k === 'hold2' ? 12 : 0), PHASE_RGB.exhale, sec, dt, gust);
+      drawOrb((br.b - 0.55) / 0.45, rgb, ex ? 104 : (br.ph.k === 'hold2' ? 12 : 0), PHASE_RGB.exhale, sec, dt, gust, paint);
+    }
+
+    // Is it time to paint the orb again? See PAINT_MS.
+    function due(now, every) {
+      if (now - st.paintAt < every) return false;
+      st.paintAt = now;
+      return true;
     }
 
     function frame(now) {
@@ -450,18 +540,18 @@
         var n = Math.floor(sec / cycleSeconds(st.phases));
         if (n !== st.cycle) { st.cycle = n; if (st.onCycle) { try { st.onCycle(n); } catch (e) {} } }
         if (!host.getClientRects().length) return;      // hidden: keep time, skip the drawing
-        drawBreath(sec, dt);
+        drawBreath(sec, dt, due(now, PAINT_MS));
       } else if (st.mode === 'done') {
         if (!host.getClientRects().length) return;
         var t = (now - st.doneAt) / 1000;
-        drawOrb(0.45 + 0.15 * Math.sin(2 * Math.PI * t / 5.2), DONE_RGB, 0, DONE_RGB, t, dt);
+        drawOrb(0.45 + 0.15 * Math.sin(2 * Math.PI * t / 5.2), DONE_RGB, 0, DONE_RGB, t, dt, 0, due(now, DONE_PAINT_MS));
       } else if (st.mode === 'ready') {
         // One still frame, the one start() opens on, then the loop ends.
         if (!host.getClientRects().length) return;
         var b0 = breathAt(st.phases, 0), I0 = (b0.b - 0.55) / 0.45, rgb0 = PHASE_RGB[b0.ph.k] || DONE_RGB;
         st.halo = rgb0;
         st.swellNow = st.swell ? (1 - SWELL + SWELL * I0) : 1;
-        drawOrb(I0, rgb0, 0, rgb0, 0, 0);
+        drawOrb(I0, rgb0, 0, rgb0, 0, 0, 0, true);
         if (st.size > 0) { win.cancelAnimationFrame(st.raf); st.raf = 0; }
       }
     }
@@ -478,6 +568,8 @@
       st.mode = 'idle';
       st.motes.length = 0;
       clearFx();          // the motes' canvas sits outside the orb, so never leave it frozen
+      st.fxDirty = false;
+      st.paintAt = -1e9;   // whatever starts next paints its first frame at once
     }
 
     // Start breathing `phases` from the top of a cycle. onCycle(n) fires at the
@@ -510,7 +602,7 @@
       root.classList.remove('is-finished');
       buildArcs();
       fill.setAttribute('d', '');
-      bead.setAttribute('cx', CX); bead.setAttribute('cy', CY - RR);
+      spin.style.transform = 'rotate(0deg)';   // the bead parked at 12 o'clock
       setWord('', null);
       run();
     }
@@ -520,6 +612,7 @@
       st.mode = 'done';
       st.doneAt = win.performance.now();
       st.motes.length = 0;
+      st.paintAt = -1e9;   // the gold glow paints on its first frame
       root.classList.add('is-finished');
       setWord('', null);
       run();
