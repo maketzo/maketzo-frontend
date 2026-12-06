@@ -356,7 +356,7 @@ textarea.mkc-in { resize: none; min-height: 68px; }
 
 /* -- a phone: the panel is the whole screen, sized to the visible area so the keyboard never covers the box; the
    button floats above the tab bar and follows it down when the bar hides (Ed's pick 1A) -- */
-@media (max-width: 767px) {
+@media (max-width: 767px),(pointer:coarse) and (max-height:500px){
   .mkc { --mkc-b: calc(12px + env(safe-area-inset-bottom, 0px) + var(--mkc-lift, 0px)); }
   html.mkpb-on .mkc { --mkc-b: calc(max(var(--pbar-lift, 0px), env(safe-area-inset-bottom, 0px)) + 12px + var(--mkc-lift, 0px)); }
   html.mkpb-on:has(.mk-offer-tab) .mkc { --mkc-b: calc(max(var(--pbar-lift, 0px), env(safe-area-inset-bottom, 0px)) + 68px + var(--mkc-lift, 0px)); }
