@@ -411,6 +411,11 @@
    "sunday-self-tuesday-self",
    "the-hardest-trade-is-no-trade"
   ],
+  "second-entry-different-trade": [
+   "why-winning-traders-skip-trades",
+   "the-trade-you-dont-take-gaha",
+   "edge-is-the-trades-you-skip"
+  ],
   "should-you-learn-day-trading-now-that-ai": [
    "why-scalping-is-so-hard-and-why-most",
    "how-can-you-tell-a-small-cap-is",
@@ -532,7 +537,7 @@
    "stop-trading-randomly"
   ],
   "the-trade-you-dont-take-gaha": [
-   "edge-is-the-trades-you-skip",
+   "second-entry-different-trade",
    "why-winning-traders-skip-trades",
    "winning-traders-skip-more-trades"
   ],
@@ -637,7 +642,7 @@
    "survive-by-losing-small"
   ],
   "why-winning-traders-skip-trades": [
-   "best-trade-you-skipped",
+   "second-entry-different-trade",
    "no-trade-hardest-position",
    "the-trade-you-dont-take"
   ],
