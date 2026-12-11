@@ -31,6 +31,11 @@
    "why-winning-traders-skip-trades",
    "winning-traders-skip-more-trades"
   ],
+  "best-trading-day-red-day": [
+   "give-hands-a-job",
+   "you-walk-past-your-trading-rules",
+   "trading-a-mood-not-system"
+  ],
   "big-winners-sit-on-small-losses": [
    "your-small-trading-account-is-already-red-before",
    "small-loss-is-rent",
@@ -92,7 +97,7 @@
    "low-float-stocks-break-your-rules"
   ],
   "expensive-trades-that-worked": [
-   "you-walk-past-your-trading-rules",
+   "best-trading-day-red-day",
    "journaling-honest-not-different",
    "you-gave-back-the-money"
   ],
@@ -137,7 +142,7 @@
    "build-the-zone-before-bell"
   ],
   "give-hands-a-job": [
-   "expensive-trades-that-worked",
+   "best-trading-day-red-day",
    "you-dont-lose-you-give-it-back",
    "small-account-discipline-harder"
   ],
