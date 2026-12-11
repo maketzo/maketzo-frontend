@@ -101,6 +101,7 @@ RewriteRule ^go/([A-Za-z0-9]{3,32})/?$ /?ref=$1 [R=302,L,QSA]
 # Retired duplicate headlines, 301 to the original. Written by the admin action
 # "Retire duplicate headlines"; the rows stay in blog_posts as status retired so
 # a slug is never reused. Do not hand-edit between the markers.
+RewriteRule ^blog/green-to-red-give-back-profits(\.html)?/?$ /blog/hunt-with-morning-profits [R=301,L]
 RewriteRule ^blog/meditation-as-risk-management(\.html)?/?$ /blog/meditation-is-risk-management [R=301,L]
 RewriteRule ^blog/meditation-is-risk-management-casv(\.html)?/?$ /blog/meditation-is-risk-management [R=301,L]
 RewriteRule ^blog/meditation-is-risk-management-v8f9(\.html)?/?$ /blog/meditation-is-risk-management [R=301,L]
