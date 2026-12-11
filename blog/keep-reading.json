@@ -1,11 +1,6 @@
 {
  "note": "Keep Reading picks per blog post, kept by maketzo-backend lib/blog-keep-reading.js. Do not edit by hand.",
  "picks": {
-  "anchor-image-beats-rules": [
-   "nobody-journals-skipped-trade",
-   "overtrading-nervous-system-not-decision",
-   "the-trade-you-chased-didnt-break-you"
-  ],
   "anchor-image-stops-you-rules-cant": [
    "anchor-photo-expires-habituation",
    "overtrade-sitting-still-feels-losing",
@@ -274,7 +269,7 @@
   "nervous-system-skip-vs-loss": [
    "revenge-market-does-not-know-you-exist",
    "winner-cut-short-overtrading",
-   "anchor-image-beats-rules"
+   "the-trade-you-chased-didnt-break-you"
   ],
   "no-trade-hardest-position": [
    "second-entry-different-trade",
@@ -312,14 +307,14 @@
    "fomo-is-a-tax-you-pay"
   ],
   "overtrading-is-a-nervous-system-problem": [
-   "anchor-image-beats-rules",
    "overtrading-is-a-boredom-problem",
-   "fomo-is-a-tax-you-pay"
+   "fomo-is-a-tax-you-pay",
+   "nobody-journals-skipped-trade"
   ],
   "overtrading-is-an-income-strategy": [
    "profitable-traders-are-boring",
-   "anchor-image-beats-rules",
-   "overtrading-is-a-nervous-system-problem"
+   "overtrading-is-a-nervous-system-problem",
+   "overtrading-nervous-system-not-decision"
   ],
   "overtrading-is-an-unfinished-day": [
    "revenge-market-does-not-know-you-exist",
