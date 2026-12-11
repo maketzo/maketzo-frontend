@@ -108,6 +108,7 @@ RewriteRule ^blog/meditation-is-risk-management-casv(\.html)?/?$ /blog/meditatio
 RewriteRule ^blog/meditation-is-risk-management-v8f9(\.html)?/?$ /blog/meditation-is-risk-management [R=301,L]
 RewriteRule ^blog/meditation-isnt-wellness-risk-management(\.html)?/?$ /blog/meditation-is-risk-management [R=301,L]
 RewriteRule ^blog/overtrading-is-income-strategy(\.html)?/?$ /blog/overtrading-is-an-income-strategy [R=301,L]
+RewriteRule ^blog/photograph-saves-when-rules-dont(\.html)?/?$ /blog/anchor-image-stops-you-rules-cant [R=301,L]
 RewriteRule ^blog/rules-dont-fail-discipline-does-ijh3(\.html)?/?$ /blog/rules-dont-fail-discipline-does [R=301,L]
 RewriteRule ^blog/size-up-trap-winning-dangerous(\.html)?/?$ /blog/winning-makes-you-bigger [R=301,L]
 RewriteRule ^blog/small-account-discipline-harder-h2h6(\.html)?/?$ /blog/small-account-discipline-harder [R=301,L]
