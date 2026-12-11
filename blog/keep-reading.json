@@ -1,6 +1,11 @@
 {
  "note": "Keep Reading picks per blog post, kept by maketzo-backend lib/blog-keep-reading.js. Do not edit by hand.",
  "picks": {
+  "addicted-to-possibility": [
+   "unfollow-the-trader-youre-becoming",
+   "boring-trading-feels-like-underperforming",
+   "grief-of-becoming-boring"
+  ],
   "anchor-image-stops-you-rules-cant": [
    "anchor-photo-expires-habituation",
    "overtrade-sitting-still-feels-losing",
@@ -47,7 +52,7 @@
    "tap-skill-market-wont-teach"
   ],
   "boring-trading-feels-like-underperforming": [
-   "unfollow-the-trader-youre-becoming",
+   "addicted-to-possibility",
    "is-tradervue-worth-it-for-a-small-cap",
    "what-does-the-zella-score-actually-measure"
   ],
@@ -567,7 +572,7 @@
    "hands-take-trades-brain-vetoed"
   ],
   "unfollow-the-trader-youre-becoming": [
-   "boring-trading-feels-like-underperforming",
+   "addicted-to-possibility",
    "grief-of-becoming-boring",
    "yesterdays-miss-tomorrows-watchlist"
   ],
