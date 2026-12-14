@@ -276,7 +276,6 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -301,6 +300,22 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-share-row .mk-share__trigger:hover { background: var(--mk-gold-gradient); color: var(--mk-text-on-gold); }
 .blog-share-row .mk-share__icon { width: 16px; height: 16px; fill: currentColor; }
 .blog-article .blog-credit { margin: 28px auto 0; text-align: left; }
+/* The pull quote is Ed's gold ribbon (2026-12-14: "I don't like the left color border as this looks to Claude-designed").
+   The ribbon is his picture and the quote is live text laid inside it; lib/blog-pull-quote.js sets the size class and
+   golds the last sentence (the template at render, scripts/blog-layout-sweep.js for posts already on the site). The
+   whole ribbon keeps its shape, so the type steps down with the quote's length, and a quote too long for it (pq-xl),
+   like every phone, gets the band: the same ribbon without the M and the chevrons, which grows around the words.
+   Screen blending drops the picture's black ground into the page. These rules sit here, after the main style block, so
+   they also replace the left-border quote that older posts carry there. */
+.pull-quote { --pq-w: min(960px, calc(100vw - 32px)); box-sizing: border-box; width: var(--pq-w); max-width: none; margin: 12px 0 12px calc((100% - var(--pq-w)) / 2); aspect-ratio: 2172 / 490; padding: calc(var(--pq-w) * .057) calc(var(--pq-w) * .158) calc(var(--pq-w) * .06) calc(var(--pq-w) * .2); display: flex; align-items: center; background: url('/assets/blog/callout-ribbon.webp') center / 100% 100% no-repeat; border: 0; border-radius: 0; mix-blend-mode: screen; font-family: var(--mk-font-display); font-style: italic; font-size: calc(var(--pq-w) * 0.031); line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; text-wrap: pretty; color: #F2EEE4; }
+.pull-quote .pq-t { display: block; width: 100%; }
+.pull-quote.pq-s { font-size: calc(var(--pq-w) * 0.039); }
+.pull-quote.pq-l { font-size: calc(var(--pq-w) * 0.026); }
+.pull-quote em { font-style: inherit; padding-right: .12em; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pull-quote.pq-xl { width: auto; aspect-ratio: auto; margin: 16px -8px; padding: 10px 14px; display: block; background: none; border: solid transparent; border-width: 31px 40px 34px; border-image: url('/assets/blog/callout-ribbon-band.webp') 116 146 126 146 fill / 31px 40px 34px / 0 stretch round; font-size: 26px; }
+@media (max-width: 720px) {
+  .pull-quote, .pull-quote.pq-s, .pull-quote.pq-l, .pull-quote.pq-xl { width: auto; aspect-ratio: auto; margin: 12px -10px; padding: 8px 10px; display: block; background: none; border: solid transparent; border-width: 25px 31px 27px; border-image: url('/assets/blog/callout-ribbon-band.webp') 116 146 126 146 fill / 25px 31px 27px / 0 stretch round; font-size: 22px; }
+}
 .final-cta-section { padding: 40px 0 44px !important; }
 .final-cta-title { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
 .final-cta-sub { margin-bottom: 28px; }
@@ -395,7 +410,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <ul><li>A one-minute candle closes back below the level the breakout needed to hold.</li><li>A candle closes below the low of the candle before it.</li><li>The pattern that justified the entry breaks.</li></ul>
   <p>Those are real exit rules, set before entry, and many profitable traders run them with no resting order at all. A hard stop, meanwhile, can be canceled, widened or dragged down a few cents at a time.</p>
   <p><strong>A mental stop is not undisciplined by nature, and a hard stop is not disciplined by nature. What matters is whether you honor the exit condition you set before you entered.</strong></p>
-  <blockquote class="pull-quote">Any stop can be a commitment or a suggestion. The difference becomes clear when keeping it costs you money.</blockquote>
+  <blockquote class="pull-quote"><span class="pq-t">Any stop can be a commitment or a suggestion. <em>The difference becomes clear when keeping it costs you money.</em></span></blockquote>
   <p>A mental stop does carry one extra risk: changing it takes no order to cancel and no button to press. If your stops keep drifting, the problem usually isn't the method. It's the habit of reopening a decision you already made.</p>
 </div>
 
@@ -403,7 +418,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p class="section-eyebrow">WHY IT HAPPENS</p>
   <h2 class="section-title">The 8:45 trader and the 9:47 trader</h2>
   <p>You picked the stop at 8:45 while writing the plan. Price reaches it at 9:47. Your heart rate is up, your eyes have narrowed to one ticker, and your finger is resting on the sell hotkey without pressing it.</p>
-  <blockquote class="pull-quote">The 8:45 version of you was arguing from structure. The 9:47 version is arguing from hope.</blockquote>
+  <blockquote class="pull-quote"><span class="pq-t">The 8:45 version of you was arguing from structure. <em>The 9:47 version is arguing from hope.</em></span></blockquote>
   <p>The 8:45 version usually had the better view. Not because calm is always right, but because under pressure attention can narrow, and the structure that justified the stop can start to matter less than dodging this one loss.</p>
   <p>Psychologists Janet Metcalfe and Walter Mischel proposed in 1999 that self-control runs on two systems, a cool one that is reflective and strategic and a hot one that is emotional and impulsive, and they name stress as one of the things that sets the balance between them. Their model comes from research on delaying gratification, so applying it to a trader at 9:47 is a hypothesis, though many traders will recognize it.</p>
   <p>The question to ask in that moment: <strong>Am I following my exit rule, or writing a new one?</strong></p>
