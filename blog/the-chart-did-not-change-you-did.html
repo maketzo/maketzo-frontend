@@ -272,9 +272,29 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
+.blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
+/* A photo that opens its own section keeps the title beside it. Only an image from the section before gets cleared. */
+.blog-article .prose-wrap > .prose-wrap > figure + h2, .blog-article .prose-wrap > .prose-wrap > figure + .section-eyebrow + h2 { clear: none; }
+/* A real screen of the app (lib/guide-shots.js). Never cropped or feathered the way a stock photo is, and no frame of its own. */
+.blog-article .blog-shot { margin: 28px 0 32px; }
+.blog-article .blog-shot a { display: block; }
+.blog-article .blog-shot img { display: block; width: 100%; height: auto; }
+.blog-article .blog-shot a:hover img { opacity: 0.92; }
+.blog-article .blog-shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--mk-text-tertiary); }
+.blog-article .blog-shot-right { float: right; width: 46%; max-width: 400px; margin: 6px 0 20px 28px; }
+.blog-article .blog-shot-left { float: left; width: 46%; max-width: 400px; margin: 6px 28px 20px 0; }
+@media (max-width: 720px) {
+  .blog-article .blog-shot-right, .blog-article .blog-shot-left { float: none; width: 100%; max-width: none; margin: 20px 0 24px; }
+}
 .blog-article .blog-author-card { margin-top: 36px; padding-top: 24px; }
 .blog-share-row { max-width: 620px; margin: 24px auto 0; padding-top: 24px; border-top: var(--mk-border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .blog-share-row .blog-share-row__ask { margin: 0; font-family: var(--mk-font-display); font-size: 1.5rem; line-height: 1; letter-spacing: var(--mk-track-display); text-transform: uppercase; color: var(--mk-text-primary); }
@@ -292,6 +312,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -381,7 +402,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p>There are a handful of internal states that reliably precede rule violations. If you can name them in real time, you can defuse most of them.</p>
   <ul><li><strong>Tilted:</strong> a recent loss is still loud in your head. You're not sizing the next trade, you're sizing the last one, in reverse.</li><li><strong>Bored:</strong> nothing has moved for forty minutes and your hands want a job. You will invent one.</li><li><strong>Euphoric:</strong> you're up, and up feels like proof. Proof feels like permission. Permission is how green days become red days.</li><li><strong>Fatigued:</strong> you slept poorly, or you've been staring at Level 2 for five hours. Your prefrontal cortex is done. Your amygdala is not.</li><li><strong>Fear-of-missing</strong>: a name is running without you and your identity as a trader feels threatened by the absence.</li></ul>
   <p>None of these are moral failings. They're weather. The problem isn't that the weather exists, it's that most traders don't check the forecast before they leave the house.</p>
-  <blockquote class="pull-quote">You do not have a strategy problem. You have a state problem wearing a strategy problem's clothes.</blockquote>
+  <blockquote class="pull-quote">You do not have a strategy problem. <em>You have a state problem wearing a strategy problem's clothes.</em></blockquote>
 </div>
 
 <div class="prose-wrap">

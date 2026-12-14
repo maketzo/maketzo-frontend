@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -414,7 +421,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p>Picture the morning differently. The watchlist has four names. One triggers early and the trade is taken at the size agreed before the bell, stop where it was written. It pays. A second name fails within one candle and comes off for a small loss. Net green, two trades in.</p>
   <p>Later a third name starts to move. It's close to the setup, not quite there. On another morning this is the trade that gets taken. Today the hand stays off the hotkey, and the stock runs eighty cents without them.</p>
   <p>Here is the part nobody warns you about. They did everything right and still feel like they lost something, and it wasn't money. It was the open-ended day.</p>
-  <blockquote class="pull-quote">Discipline looks like winning. From the inside, it often feels like grief.</blockquote>
+  <blockquote class="pull-quote">Discipline looks like winning. <em>From the inside, it often feels like grief.</em></blockquote>
   <p>None of this makes a strategy pay if the strategy has no edge. A disciplined trader without an edge still loses, only slower. What discipline does is let you find out whether what you're doing works, by removing the trades you took to feel something.</p>
 </div>
 

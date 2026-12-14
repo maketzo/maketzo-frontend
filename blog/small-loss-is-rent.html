@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -395,7 +402,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p>The negotiation has a feel, and you know it.</p>
   <p>Your mouse hovers over the exit button and does not click. Your chest tightens. You open the Level 2 you were not looking at thirty seconds ago. You scroll for someone else's take on the name.</p>
   <p>None of that is trading. All of it is eviction defense.</p>
-  <blockquote class="pull-quote">A small loss is a complete sentence. A big loss is a sentence that started small and got negotiated into a paragraph.</blockquote>
+  <blockquote class="pull-quote">A small loss is a complete sentence. <em>A big loss is a sentence that started small and got negotiated into a paragraph.</em></blockquote>
   <p>The loss that sinks an account is rarely one that was big on entry. It is usually a small loss that got reopened: the trader took a 1R hit, refused to pay it, and watched it become 4R while shopping for a reason not to.</p>
   <p>Not every big loss is a negotiated one. A halt, a gap through your stop or a thin book can fill you well past your number, especially in a low float. <strong>You cannot always control what a loss ends up costing. You can control whether you make the risk larger after you're in.</strong></p>
 </div>
@@ -415,7 +422,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <h2 class="section-title">In the training room, you tap</h2>
   <p>In jiu jitsu, nobody who lasts refuses to tap. The blue belts who argue with armbars become the blue belts who show up to class in a sling, and then the ones who stop showing up. <strong>The tap is how you buy tomorrow's roll.</strong></p>
   <p>Trading is the same shape. The stop is how you buy tomorrow's trade. Pay a planned 0.5R and you come back for the next setup with a clear head and a working account. Refuse, and you spend the next three hours trying to win it back with the account you were trying to protect.</p>
-  <blockquote class="pull-quote">The experienced practitioner doesn't confuse tapping with weakness. They know what refusing to tap could cost.</blockquote>
+  <blockquote class="pull-quote">The experienced practitioner doesn't confuse tapping with weakness. <em>They know what refusing to tap could cost.</em></blockquote>
 </div>
 
 <div class="prose-wrap">

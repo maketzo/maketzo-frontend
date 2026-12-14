@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -418,7 +425,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p>P&amp;L feels objective and rule grading doesn't. A number is public, a kept rule is private, and we tend to trust the one we can show somebody.</p>
   <p>There is a quieter reason too. If you grade the green day honestly, you have to give up the story you were going to tell about it. You have to admit the trade you were proudest of this month was mostly luck wearing your name. Many traders will not do that, because the number is also the story.</p>
   <p>Grading on P&amp;L also blurs two things that are not the same. A losing trade can be exactly the trade you were supposed to take.</p>
-  <blockquote class="pull-quote">A bad trade is not a losing trade. It is one you would not take again if you ran the day back with the same information.</blockquote>
+  <blockquote class="pull-quote">A bad trade is not a losing trade. <em>It is one you would not take again if you ran the day back with the same information.</em></blockquote>
   <p>None of this makes a disciplined red day painless. It is still a loss and you still paid for it. The point is not that red is secretly green. The point is that the scoreboard needs a second column, and on most days that column deserves the harder look.</p>
 </div>
 

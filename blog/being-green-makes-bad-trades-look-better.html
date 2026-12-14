@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -393,7 +400,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <h2 class="section-title">Greed shows up in your size. Lower standards show up in your entries.</h2>
   <p>Most give-back reviews land on the same three words: greed, overconfidence, boredom. The fixes follow from them: size down, walk away, lock in profits. Those can limit the damage, but they don't touch the cause, because on this kind of day your size and your trade count look normal.</p>
   <p>Here is a hypothesis to test against your own trades: the afternoon entries come from the same decision process as the morning ones, run with a lower bar. A B-minus setup gets graded a B, and a B gets graded an A. The chart didn't change. Your standards did.</p>
-  <blockquote class="pull-quote">The chart is the same one you would have skipped at 9:33. The lens is a different color.</blockquote>
+  <blockquote class="pull-quote">The chart is the same one you would have skipped at 9:33. <em>The lens is a different color.</em></blockquote>
   <p>Here is what that looks like in an illustrative example. Say your written rule for a pullback long has five conditions:</p>
   <ul><li>Strong momentum into the move</li><li>Volume confirming the breakout</li><li>A clean pullback on lighter volume</li><li>A level holding nearby</li><li>Clear room to the next resistance</li></ul>
   <p><strong>Before your first trade, flat on the day:</strong> all five are there. It's a valid setup, and you take it.</p>
@@ -420,7 +427,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <ul><li>Was every condition in your written rule for that setup on the chart?</li><li>Would you have taken it flat on the day?</li><li>Did you make an exception to a written rule? A pass means no.</li><li>What could you point to on the chart, not in your gut, that justified the entry?</li></ul>
   <p>That percentage measures one thing: how often your entries met your own written rule. It says nothing about whether the rule is any good. If you have no written rule for a setup yet, that's your first finding.</p>
   <p>Say 90% of your trades pass before the mark and 55% after it, an illustrative gap. That's a reading, not proof, so run it again next month. If it holds, you'll also see which conditions you drop first.</p>
-  <blockquote class="pull-quote">Conviction can rise even as your setups get worse. By the time a trade feels right, the standard has already moved.</blockquote>
+  <blockquote class="pull-quote">Conviction can rise even as your setups get worse. <em>By the time a trade feels right, the standard has already moved.</em></blockquote>
 </div>
 
 <div class="prose-wrap">

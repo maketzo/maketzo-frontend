@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -406,7 +413,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p>Here is what the sequence can look like. The numbers are made up to show the arithmetic, and every trade in it breaks the original plan.</p>
   <ul><li>Trade 1: chased the extended open. +$500.</li><li>Trade 2: same break, a little bigger. +$700.</li><li>Trade 3: bigger again, with a looser stop. +$800.</li><li>Trade 4: the size and the stop the first three taught you. -$2,800.</li></ul>
   <p>That is a 75% win rate, $2,000 in winning trades, and a net of -$800, with zero of four trades taken to plan. It does not have to end this way every time. The point is what the first three did: they made money, and they also set the size of the fourth.</p>
-  <blockquote class="pull-quote">A rule that only holds when it costs you nothing isn't a rule. It's a preference.</blockquote>
+  <blockquote class="pull-quote">A rule that only holds when it costs you nothing isn't a rule. <em>It's a preference.</em></blockquote>
 </div>
 
 <div class="prose-wrap">
@@ -414,7 +421,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <h2 class="section-title">Grade the decision, not the ticket</h2>
   <p>The P&amp;L on a single trade is one data point. The <em>decision</em> behind it is what repeats, because you will make it again every time a similar setup shows up.</p>
   <p>A trade that fit your plan and lost money was still a good decision. A trade that broke your plan and made money was still a bad one. Discipline alone does not make money. The money comes from an actual edge. <strong>What discipline does is let you find out whether your edge is real or whether you have just been getting paid for a while.</strong></p>
-  <blockquote class="pull-quote">The losing rule breaks at least get looked at. The winning ones rewrite you quietly, without a review.</blockquote>
+  <blockquote class="pull-quote">The losing rule breaks at least get looked at. <em>The winning ones rewrite you quietly, without a review.</em></blockquote>
   <p>That is not to say losers get an honest review every time. Traders explain those away too. But a red ticket at least raises the question. A green one almost never does, so you have to raise it yourself. After any outsized green day, especially one that came off a single ticket, open the trade and answer one question in writing: <strong>would I take this exact setup again tomorrow, at the same size, with the same stop, if I didn't already know how it ended?</strong> If the answer is no, flag it as paid but not repeatable, and leave it out of the story you tell in chat.</p>
   <p>Keeping the rule has its own cost, and it is worth saying out loud. The next morning the same stock opens extended again. This time you pass, as your plan says, and it runs a dollar without you. You did everything right and it feels exactly like a loss. Nothing in your P&amp;L will ever record that trade.</p>
 </div>

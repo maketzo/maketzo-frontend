@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -403,7 +410,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <ul><li><strong>On time:</strong> risk $1.00, reward $3.00. It breaks even if it works 25% of the time.</li><li><strong>A dollar twenty-five late:</strong> risk $2.25, reward $1.75. It breaks even only if it works 56.25% of the time.</li></ul>
   <p>That ignores commissions and slippage and assumes full stops and full targets. A worse ratio does not by itself make the late entry a loser. It means the late entry has to be right more than twice as often just to break even, and missing the trigger is not evidence that it will be.</p>
   <p>None of this makes a second entry a bad idea. A stock can break out, extend, pull back, hold a new level and offer a cleaner entry than the first, with a stop you can define from the new structure. That is a legitimate second setup, and sometimes it is the better trade. The chase is different. It is entering an extended move because you missed the trigger, carrying a stop and a target that were built for another price.</p>
-  <blockquote class="pull-quote">The problem isn't taking the second trade. It's taking the first trade too late.</blockquote>
+  <blockquote class="pull-quote">The problem isn't taking the second trade. <em>It's taking the first trade too late.</em></blockquote>
   <p>So the second entry is a new trade. It may turn out to be a better one. But it has to earn that on its own structure, not on your regret over the one you missed. One question sorts the two quickly: <strong>if I had not watched the first move, would I take this entry at this price, with this stop, under my written rules?</strong></p>
 </div>
 
@@ -412,7 +419,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <h2 class="section-title">The worst thing the chase can do is work</h2>
   <p>Sometimes you chase and get paid. Often enough that you remember. The stock extends another two dollars, you sell green, and the lesson that writes itself is that you were right to go.</p>
   <p>The outcome was good. The decision was the same one that loses on the mornings the move does not extend, when a stop wider than you planned takes back more than the winners put in. Grade the decision, not the outcome.</p>
-  <blockquote class="pull-quote">A chase that worked is not proof the chase is good. It is a bill the market has not mailed you yet.</blockquote>
+  <blockquote class="pull-quote">A chase that worked is not proof the chase is good. <em>It is a bill the market has not mailed you yet.</em></blockquote>
   <p>Passing has a cost too, which is why nobody likes it. You watch the move go without you and you feel stupid, as if you failed, even though the failure would have been clicking late. No number on the screen tells you that doing nothing paid, and some days it didn't: the chase would have worked and you will know it. What you protected shows up later, in review, as the late entries that are not in your P&amp;L. Patience does not create an edge where a setup has none. It keeps you from paying a worse price for a trade you had already priced.</p>
 </div>
 
