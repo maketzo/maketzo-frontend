@@ -262,11 +262,14 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
 /* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
-   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
-   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
-   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
-   the old boxed quote those posts still carry above it. */
-.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+   and a gold ribbon that was "too much"): no stripe and no rounded box. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). Between the lines, glass
+   (his "make the callout be glassy in between", pick A1 smoked glass): the app's faked-glass recipe, a top sheen over a
+   translucent slate with a highlight under the top line, never backdrop-filter blur (memory
+   feedback-glass-is-gradient-not-backdrop-blur), and no drop shadow: on a near-black page the lighter slate is what
+   lifts it. It lives here, not in the main style block, so scripts/blog-layout-sweep.js carries it to the posts
+   already on the site, where it overrides the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 24px 30px 26px; background: linear-gradient(155deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 42%, rgba(255,255,255,0) 72%), linear-gradient(180deg, rgba(40,50,66,.55), rgba(16,22,30,.60)); border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.16); font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
 .blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
@@ -301,7 +304,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 18px 18px 20px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
