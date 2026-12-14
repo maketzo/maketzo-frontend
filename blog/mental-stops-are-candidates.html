@@ -276,7 +276,13 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 .blog-article .prose-wrap h2, .blog-article .prose-wrap h3 { text-align: left; margin: 44px 0 16px; text-wrap: balance; }
 .blog-article .prose-wrap .section-eyebrow + h2, .blog-article .prose-wrap .section-eyebrow + h3 { margin-top: 0; }
 .blog-article .prose-wrap > .prose-wrap:first-child > :first-child { margin-top: 0; }
-.blog-article .pull-quote { margin: 32px 0; padding: 28px 32px; }
+/* The pull quote, Ed's pick A (2026-12-14, after "I don't like the left color border as this looks to Claude-designed"
+   and a gold ribbon that was "too much"): no box, no fill, no stripe. A thin gold line above and below, the quote in
+   the display face, its last sentence in gold (lib/blog-pull-quote.js wraps it in <em>). It lives here, not in the
+   main style block, so scripts/blog-layout-sweep.js carries it to the posts already on the site, where it overrides
+   the old boxed quote those posts still carry above it. */
+.blog-article .pull-quote { margin: 36px 0; padding: 22px 0 24px; background: none; border: 0; border-top: var(--mk-border-gold); border-bottom: var(--mk-border-gold); border-radius: 0; font-family: var(--mk-font-display); font-size: 40px; line-height: 1.04; letter-spacing: .01em; text-transform: uppercase; color: var(--mk-text-primary); }
+.blog-article .pull-quote em { font-style: normal; background: var(--mk-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .blog-article .blog-fig-full { max-width: 620px; margin: 32px auto; }
 .blog-article .blog-fig, .blog-article .blog-hero-figure { aspect-ratio: 16/9; }
 .blog-article .prose-wrap > .prose-wrap > h2 { clear: both; }
@@ -310,6 +316,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   .blog-article .prose-wrap .prose-wrap > p:not(.section-eyebrow), .blog-article .prose-wrap .prose-wrap li { font-size: 16px; line-height: 1.6; }
   .blog-article .blog-fig, .blog-article .blog-hero-figure { margin: 4px 0 24px; }
   .blog-share-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blog-article .pull-quote { margin: 28px 0; padding: 16px 0 18px; font-size: 30px; }
   .final-cta-section { padding: 32px 20px 36px !important; }
 }
 </style>
@@ -395,7 +402,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <ul><li>A one-minute candle closes back below the level the breakout needed to hold.</li><li>A candle closes below the low of the candle before it.</li><li>The pattern that justified the entry breaks.</li></ul>
   <p>Those are real exit rules, set before entry, and many profitable traders run them with no resting order at all. A hard stop, meanwhile, can be canceled, widened or dragged down a few cents at a time.</p>
   <p><strong>A mental stop is not undisciplined by nature, and a hard stop is not disciplined by nature. What matters is whether you honor the exit condition you set before you entered.</strong></p>
-  <blockquote class="pull-quote">Any stop can be a commitment or a suggestion. The difference becomes clear when keeping it costs you money.</blockquote>
+  <blockquote class="pull-quote">Any stop can be a commitment or a suggestion. <em>The difference becomes clear when keeping it costs you money.</em></blockquote>
   <p>A mental stop does carry one extra risk: changing it takes no order to cancel and no button to press. If your stops keep drifting, the problem usually isn't the method. It's the habit of reopening a decision you already made.</p>
 </div>
 
@@ -403,7 +410,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <p class="section-eyebrow">WHY IT HAPPENS</p>
   <h2 class="section-title">The 8:45 trader and the 9:47 trader</h2>
   <p>You picked the stop at 8:45 while writing the plan. Price reaches it at 9:47. Your heart rate is up, your eyes have narrowed to one ticker, and your finger is resting on the sell hotkey without pressing it.</p>
-  <blockquote class="pull-quote">The 8:45 version of you was arguing from structure. The 9:47 version is arguing from hope.</blockquote>
+  <blockquote class="pull-quote">The 8:45 version of you was arguing from structure. <em>The 9:47 version is arguing from hope.</em></blockquote>
   <p>The 8:45 version usually had the better view. Not because calm is always right, but because under pressure attention can narrow, and the structure that justified the stop can start to matter less than dodging this one loss.</p>
   <p>Psychologists Janet Metcalfe and Walter Mischel proposed in 1999 that self-control runs on two systems, a cool one that is reflective and strategic and a hot one that is emotional and impulsive, and they name stress as one of the things that sets the balance between them. Their model comes from research on delaying gratification, so applying it to a trader at 9:47 is a hypothesis, though many traders will recognize it.</p>
   <p>The question to ask in that moment: <strong>Am I following my exit rule, or writing a new one?</strong></p>
