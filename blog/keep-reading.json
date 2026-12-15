@@ -276,6 +276,11 @@
    "survive-by-losing-small",
    "small-loss-complete-trade"
   ],
+  "missed-trade-phantom-size": [
+   "yesterdays-miss-tomorrows-watchlist",
+   "the-market-won-t-tell-you-when-to",
+   "anchor-photo-expires-habituation"
+  ],
   "nervous-system-skip-vs-loss": [
    "revenge-market-does-not-know-you-exist",
    "winner-cut-short-overtrading",
@@ -657,9 +662,9 @@
    "edge-is-the-trades-you-skip"
   ],
   "yesterdays-miss-tomorrows-watchlist": [
+   "missed-trade-phantom-size",
    "trades-you-almost-took",
-   "float-rotation-is-the-trade",
-   "why-is-a-stock-up-premarket-with-no"
+   "float-rotation-is-the-trade"
   ],
   "you-gave-back-the-money": [
    "expensive-trades-that-worked",
