@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phantom P&amp;L: counting missed day trades as losses · MAKETZO</title>
-<meta name="description" content="Why counting what you could have made on a missed trade pushes you to chase. A plain look at the phantom math behind FOMO in day trading.">
+<title>FOMO in day trading: the phantom P&amp;L · MAKETZO</title>
+<meta name="description" content="Why missed trades feel like real losses, how phantom P&amp;L drives emotional trading, and a practical exercise to help you stop chasing.">
 <meta name="theme-color" content="#06070A">
-<meta property="og:title" content="The missed trade is priced at a size you would never trade">
-<meta property="og:description" content="Why counting what you could have made on a missed trade pushes you to chase. A plain look at the phantom math behind FOMO in day trading.">
+<meta property="og:title" content="You're chasing money that never existed">
+<meta property="og:description" content="Why missed trades feel like real losses, how phantom P&amp;L drives emotional trading, and a practical exercise to help you stop chasing.">
 <meta property="og:url" content="https://maketzo.co/blog/missed-trade-phantom-size">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://images.unsplash.com/photo-1607184832322-c452fbc4cee2?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxsaXQlMjBzaG9wJTIwd2luZG93JTIwbmlnaHR8ZW58MXwwfHx8MTc5NzM0MzQ3Mnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=crop">
+<meta property="og:image" content="https://media.maketzo.co/blog-images/2097e7d5-53ad-43c3-b0f5-e5df8313222b.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://maketzo.co/blog/missed-trade-phantom-size">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "The missed trade is priced at a size you would never trade",
-  "description": "Why counting what you could have made on a missed trade pushes you to chase. A plain look at the phantom math behind FOMO in day trading.",
-  "datePublished": "2026-12-15T14:04:35.000Z",
-  "dateModified": "2026-12-15T14:04:35.000Z",
+  "headline": "You're chasing money that never existed",
+  "description": "Why missed trades feel like real losses, how phantom P&L drives emotional trading, and a practical exercise to help you stop chasing.",
+  "datePublished": "2026-12-15T14:10:30.000Z",
+  "dateModified": "2026-12-15T14:10:30.000Z",
   "url": "https://maketzo.co/blog/missed-trade-phantom-size",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -39,7 +39,7 @@
       "url": "https://maketzo.co/assets/logo-mark.png"
     }
   },
-  "image": "https://images.unsplash.com/photo-1607184832322-c452fbc4cee2?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxsaXQlMjBzaG9wJTIwd2luZG93JTIwbmlnaHR8ZW58MXwwfHx8MTc5NzM0MzQ3Mnww&ixlib=rb-4.1.0&w=1600&q=80&fm=jpg&fit=crop"
+  "image": "https://media.maketzo.co/blog-images/2097e7d5-53ad-43c3-b0f5-e5df8313222b.jpg"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,10 +370,10 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
   <div class="page-hero-inner">
     <p class="blog-back-wrap"><a class="blog-back-link" href="/blog">&larr; All posts</a></p>
     <p class="page-hero-eyebrow">FOMO</p>
-    <h1 class="page-hero-title">The missed trade is priced at a size you would never trade</h1>
-    <p class="page-hero-sub">FOMO is arithmetic. You take the move you skipped at maximum size, with perfect fills, then chase a real loss to repay an imaginary one.</p>
+    <h1 class="page-hero-title">You're chasing money that never existed</h1>
+    <p class="page-hero-sub">FOMO is arithmetic. You calculate the move you missed at maximum size, with perfect fills, then risk real money to recover an imaginary loss.</p>
     <div class="blog-byline-wrap"><span class="blog-byline-strip">Ludy D. <span class="dot">&middot;</span> Tue Dec 15</span></div><div class="blog-share-mini-wrap"><span class="mk-share blog-share-mini">
-    <button class="mk-share__trigger" type="button" data-share-source="blog-missed-trade-phantom-size-byline" data-share-title="The missed trade is priced at a size you would never trade" data-share-url="https://maketzo.co/blog/missed-trade-phantom-size" data-share-text="FOMO is arithmetic. You take the move you skipped at maximum size, with perfect fills, then chase a real loss to repay an imaginary one." data-share-subject="The missed trade is priced at a size you would never trade" aria-haspopup="dialog" aria-label="Share this post">
+    <button class="mk-share__trigger" type="button" data-share-source="blog-missed-trade-phantom-size-byline" data-share-title="You're chasing money that never existed" data-share-url="https://maketzo.co/blog/missed-trade-phantom-size" data-share-text="FOMO is arithmetic. You calculate the move you missed at maximum size, with perfect fills, then risk real money to recover an imaginary loss." data-share-subject="You're chasing money that never existed" aria-haspopup="dialog" aria-label="Share this post">
       <svg class="mk-share__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
       <span>Share</span>
     </button>
@@ -390,10 +390,91 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
 <section class="section blog-article">
   <div class="section-inner">
     <div class="prose-wrap blog-prose-clear">
-      <div class="prose-wrap"><p>Nobody counts a missed trade at the size they actually trade.</p><p>Watch yourself the next time a stock runs without you. Within about fifteen seconds you have done arithmetic nobody taught you and nobody asked for. A dollar of range times a share count you have never actually sent equals a number you now feel like you lost. That number sits in your chest for the rest of the morning. It will not go away on its own. It tends to go away when you take a trade.</p><p>Call that number the phantom P&L. It is a lie three times over, and it is the most expensive calculation in day trading. This is what FOMO is, underneath the feeling: counting a move you did not take as money you did not make, and then trading to recover what was never there.</p></div><figure class="blog-fig blog-fig-full"><img src="https://images.unsplash.com/photo-1607184832322-c452fbc4cee2?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxsaXQlMjBzaG9wJTIwd2luZG93JTIwbmlnaHR8ZW58MXwwfHx8MTc5NzM0MzQ3Mnww&amp;ixlib=rb-4.1.0&amp;w=1600&amp;q=80&amp;fm=jpg&amp;fit=crop" alt="bicycles parked in front of store"></figure><div class="prose-wrap"><p class="section-eyebrow">THE FIRST LIE</p><h2 class="section-title">The size is one you would not have taken</h2><p>You did not trade the move. But in your head, you take it at a size you have never actually clicked. Maybe your real starter is 500 shares. Maybe on a good day you are a 2,000 share trader at a full scaled-in position. The phantom trade, somehow, is 5,000. Always the biggest clip you have ever imagined. Never the starter. Never the half-size you would really have sent when the setup first printed, before it proved itself.</p><p><strong>The size is the first lie, and it is usually the biggest one.</strong> If the real version of this trade had triggered, the real version of you would have clicked a smaller button, tested the water, and scaled if it held. You know this because you can look back at any screenshot of your actual fills from a trade you did take that morning. They are not the maximum size you keep multiplying in your head.</p></div><div class="prose-wrap"><figure class="blog-fig blog-fig-left"><img src="https://images.unsplash.com/photo-1692342380430-6fa4010758bb?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxibHVycmVkJTIwdHJhaW4lMjBzdGF0aW9uJTIwcGxhdGZvcm18ZW58MXwwfHx8MTc5NzM0MzQ3M3ww&amp;ixlib=rb-4.1.0&amp;w=1600&amp;q=80&amp;fm=jpg&amp;fit=crop" alt="a train station with a train on the tracks" loading="lazy" decoding="async"></figure><p class="section-eyebrow">THE SECOND LIE</p><h2 class="section-title">You would not have caught the bottom. You would not have sold the top.</h2><p>The phantom trade enters at the exact candle that marks the base and exits one tick below the high. Nobody trades that way. Not you, not the trader whose alert you saw, not the person whose screenshot you are jealous of after the close.</p><p>In the real trade you did not take, you would have hesitated through the first green candle to confirm it was not a trap. You would have entered the second or third one, thirty or forty cents off the base, with a stop that risked something, not nothing. You would have taken partials into the first pop. You would have given back some of the top and some of the bottom, because that is what a real human with a real finger on a real hotkey does.</p><p>Run the math on those assumptions and often the move is a third of the number sitting in your chest. Sometimes a quarter. Occasionally, if the stop would have hit on the first shakeout, it is a small red number.</p></div><div class="prose-wrap"><h2 class="section-title">What the phantom costs you</h2><p>None of this would matter if the number just sat there. The problem is what it pushes you to do next.</p><blockquote class="pull-quote">You chase real money to make back money that never existed.</blockquote><p>Many traders, after they finish the arithmetic, start hunting. The hunt is not for a setup. The hunt is for a stock that can produce a dollar figure that cancels the fake one. The scanner gets refreshed harder. The watchlist gets opened again. A ticker that would have been a skip at nine fifty-two becomes a maybe at ten twenty-three. The setup does not need to be clean. It needs to be <em>fast</em>, because the phantom is accruing interest.</p><p>The trade that comes out of this hunt is almost never the one you would take on a calm morning. The entry is late. The size is bigger than usual, because the goal is not a quality trade, it is a specific dollar amount. The stop is tighter than the chart can support, because you cannot afford to be wrong. Put the morning side by side.</p><p>Trader A skipped the first move and waited for a second setup that met her written criteria. She passed on three in a row. By eleven she took one that fit, risked her normal amount, made a modest green trade, and closed the platform at her written stop time.</p><p>Trader B skipped the same first move, started counting what she could have had, found a sympathy play at ten forty-three, sized up a clip and a half to make it back, got stopped, averaged down once, got stopped again. Minus 600 dollars. Of that, the market took about 150 in slippage on a thin name. The decision added the other 450. One of those two losses was the cost of participating. The other was invented at nine fifty-two and paid for at ten fifty-six.</p><blockquote class="pull-quote">The missed trade is the only trade you take at maximum size, with perfect fills, on a chart that has already finished.</blockquote><p>Grade Trader B on whether she kept the rules she wrote before the open, not on the P&L. By that measure the loss itself is not the problem. The chase trade did not meet any criterion she had written down, and she took it anyway. That is a bad trade, regardless of whether a different day's market might have let it work.</p></div><div class="prose-wrap"><p class="section-eyebrow">THE MAKETZO FIELD TEST</p><h2 class="section-title">Weigh the phantom against a real fill</h2><p>For your next five sessions, run this. It does not require you to sit on anything.</p><ol><li>When you catch yourself calculating what a missed move would have been, write the number in a note. One line. Ticker, imagined size, imagined gain.</li><li>Next to it, write the size you actually traded the last five times you entered that kind of setup. Not the biggest you have ever done. The average.</li><li>If the ticker still looks interesting, set a single alert at the level you would have actually entered on a real signal. No chart watching. Move on.</li><li>After the close, pull the chart back up. Walk through the fills you would have realistically made, with the smaller size, the delayed entry, the partial exits. Write what that trade actually would have paid.</li></ol><p>One honest question at the end of the week: how many of your phantom P&Ls, graded against the trade you would have really made, would still have hurt enough to chase?</p><p>This experiment will not make you money. It shows you how much of the pressure to chase is built on arithmetic that was never going to happen.</p></div><div class="prose-wrap"><p>The phantom is persuasive because it compares the best version of a trade you did not take to the worst version of a day you are still living in. Take away the bad math and most of the urge to chase goes with it. What is left is a Tuesday with a stock you were not ready for, which is what it always was.</p></div><div class="prose-wrap"><p>If you want to put numbers to the phantom instead of feeling them, <a href="/trade-replay">Trade Replay</a> is a free MAKETZO tool where you enter the fills you would have realistically made on a past chart and see what the trade actually would have paid. Run it on the setup you missed this week. The phantom usually does not survive the exercise.</p>
-<figure class="blog-shot blog-shot-full"><a href="/trade-replay" data-cta-source="guide-screen-replay-2" data-cta-target="trade-replay"><img src="/assets/guides/trade-replay-2.webp?v=4" alt="Trade Replay testing how to scale out: five fills with position, average cost and profit on each row, and two charts." width="1524" height="1560" loading="lazy" decoding="async"></a><figcaption>Practice scaling in and out on a past chart, and see what each fill would have earned.</figcaption></figure></div>
+      <div class="prose-wrap">
+  <p>Traders rarely count a missed trade at the size they actually trade.</p>
+  <p>Say a stock runs from $5 to $6 while you watch. Before the move is over you have done the sum: 5,000 shares, a dollar of range, $5,000. You did not lose $5,000, but it sits in your chest as if you did, and it tends to stay there until you take a trade.</p>
+  <p>Call that number the <strong>phantom P&amp;L</strong>. It is a big part of FOMO in day trading: counting a move you did not take as money you lost, then chasing another trade to get it back. Boredom and other people's screenshots feed FOMO too, but the arithmetic is the part you can check. And this arithmetic is a lie three times over.</p>
+</div>
+
+<figure class="blog-fig blog-fig-full"><img src="https://media.maketzo.co/blog-images/2097e7d5-53ad-43c3-b0f5-e5df8313222b.jpg" alt="Trading screen shows a stock rising from $5 to $6, with a phantom $5,000 profit contrasted against $0 in actual P&amp;L."></figure><div class="prose-wrap">
+  <p class="section-eyebrow">THE FIRST LIE</p>
+  <h2 class="section-title">The size is one you would not have taken</h2>
+  <p>Maybe your real starter is 500 shares. Maybe on a good day you build to 2,000. The phantom trade is somehow 5,000, the biggest clip you have ever imagined sending.</p>
+  <p><strong>The size is the first lie, and it is often the biggest one.</strong> Look at the first order on any trade you did take this week. That is closer to what you would have sent here, before the setup had proved anything. At 500 shares, the same dollar of range is $500, and that still assumes perfect fills.</p>
+</div>
+
+<div class="prose-wrap"><figure class="blog-fig blog-fig-left"><img src="https://images.unsplash.com/photo-1692342380430-6fa4010758bb?ixid=M3w5NTQxMzl8MHwxfHNlYXJjaHwxfHxibHVycmVkJTIwdHJhaW4lMjBzdGF0aW9uJTIwcGxhdGZvcm18ZW58MXwwfHx8MTc5NzM0MzQ3M3ww&amp;ixlib=rb-4.1.0&amp;w=1600&amp;q=80&amp;fm=jpg&amp;fit=crop" alt="a train station with a train on the tracks" loading="lazy" decoding="async"></figure>
+  <p class="section-eyebrow">THE SECOND LIE</p>
+  <h2 class="section-title">You would not have bought the bottom and sold the top</h2>
+  <p>The phantom enters on the candle that marks the base and exits a tick below the high. Traders do get one of those fills now and then. Getting both on the same trade is rare.</p>
+  <p>More likely, you wait through the first green candle to make sure it is not a trap. You get in at $5.40 with a stop at $5.20. You sell half at $5.70, because it is green and your finger is already on the hotkey. The rest goes at $5.90 when the push stalls. On 500 shares, that trade makes $200.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">THE THIRD LIE</p>
+  <h2 class="section-title">You assume you would have stayed in</h2>
+  <p>On the finished chart, the first pullback is a dip you barely notice. Live, with shares on, you would not have known whether it was a dip or the start of the collapse. You might have sold everything into it. If it had traded through $5.20 first, you would have been stopped out for about $100, then watched the stock go to $6 anyway.</p>
+  <p><strong>Hindsight removes the uncertainty you would have had to trade through.</strong></p>
+</div>
+
+<div class="prose-wrap">
+  <h2 class="section-title">The same move, counted twice</h2>
+  <p>This is an illustration, before commissions and fees. Your own figures will differ.</p>
+  <ul><li><strong>The size.</strong> Phantom: 5,000 shares. Realistic: 500.</li><li><strong>The fills.</strong> Phantom: in at $5.00, out at $6.00. Realistic: in at $5.40, half out at $5.70, the rest at $5.90.</li><li><strong>The hold.</strong> Phantom: the whole move, never in doubt. Realistic: a pullback to sit through and a stop that might have hit.</li><li><strong>Gross profit.</strong> Phantom: $5,000. Realistic: $200, if the trade worked at all.</li></ul>
+  <p>What might have been a $200 opportunity has become a $5,000 emotional debt. And none of that debt is real.</p>
+  <blockquote class="pull-quote">The missed trade is the only trade you take at maximum size, with perfect fills, on a chart that has already finished.</blockquote>
+  <p>Some misses do deserve your attention. If the setup met your written criteria and you froze, review it after the close, at your real size and with realistic fills. Hesitating on your own setup is something you can work on. Today's session still does not owe you the money.</p>
+</div>
+
+<div class="prose-wrap">
+  <h2 class="section-title">What the phantom costs you</h2>
+  <p>The number would be harmless if it just sat there. The trouble is the trade it pushes you into next.</p>
+  <blockquote class="pull-quote">You chase real money to make back money that never existed.</blockquote>
+  <p>Once the sum is done, many traders start hunting. The hunt is not for a setup. The hunt is for a stock that can produce a dollar figure that cancels the fake one. A ticker that was a skip at nine fifty-two becomes a maybe at ten twenty-three. It no longer has to be clean, only <em>fast</em>, because the phantom is accruing interest.</p>
+  <p>The trade that comes out of that hunt is often one you would have passed on during a calm morning. The entry is late. The size is bigger than usual, because you are trading toward a dollar amount. The stop is tighter than the chart can support, or it is missing.</p>
+  <p>Some of what you want back may have nothing to do with money. You want to be the trader who saw it coming. That is hard to notice while another ticker is running, so put one question between you and the next order.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">BEFORE YOUR NEXT TRADE</p>
+  <blockquote class="pull-quote">Am I trading the setup in front of me, or trying to recover a phantom P&amp;L?</blockquote>
+  <p>You can ask that tomorrow morning, in the seconds before you press the buy hotkey. If the honest answer is the phantom, leave the order unsent.</p>
+</div>
+
+<div class="prose-wrap">
+  <h2 class="section-title">Which trader had the better morning?</h2>
+  <p>Two traders miss that same run to $6. Both normally start with 500 shares.</p>
+  <ul><li><strong>Trader A, down $100.</strong> She passes on three tickers that do not meet her written criteria. The fourth does. She buys 500 shares at $4.20 with a stop at $4.00. The level fails within one candle and she takes the stop.</li><li><strong>Trader B, up $600.</strong> She does the phantom math and finds a sympathy play that fits nothing she wrote down. She buys 1,500 shares at $3.40. It drops, so she adds 1,500 more at $3.10. At $2.95 she is down $900 with no stop. Then a sudden spike hits $3.45 and she sells it all.</li></ul>
+  <p>Trader A had the better morning. Her $100 was the planned cost of a trade that met her rules. Trader B oversized, averaged down and got rescued, and <strong>the $600 may be the most dangerous part, because it can teach her that chasing works.</strong> Next time the spike may not come, and she will be holding 3,000 shares of a stock she never had a reason to own.</p>
+  <p>Keeping your rules does not make a strategy without an edge pay. But it is hard to find out whether you have an edge while you are trading to repay a number you made up.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">THE MAKETZO FIELD TEST</p>
+  <h2 class="section-title">Write your rules down before you see the chart</h2>
+  <p>Run this for your next five sessions. The order matters, because once you know how a move ended, your &quot;realistic&quot; fills start to improve.</p>
+  <ol><li>Before the open, write your normal rules for the setup you trade most: entry criteria, usual starter size, what proves you wrong, and how you scale in and out.</li><li>When you catch yourself pricing a missed move, write down the ticker, the time and the trade you imagined: entry, share size and phantom dollar amount. Set an alert if your rules would call for a new setup at some level, then move on.</li><li>After the close, go to your own charting platform and open the chart shortly before the original setup developed, with everything later out of sight. Step forward one candle at a time and apply the rules you wrote that morning. If your entry never triggers, or your stop would have hit, write that down.</li><li>Calculate what the trade might have produced under your normal execution rules, and put it next to the one you imagined: entry, size and dollars.</li></ol>
+  <p>At the end of the week, answer one honest question: how many of those phantom numbers still look worth chasing next to the trade your rules would have taken?</p>
+  <p>Every result here is hypothetical, and five sessions cannot tell you whether your setup pays. This will not make you money. It can show you how much of the pressure to chase came from a number you built yourself.</p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">THE CLOSE</p>
+  <h2 class="section-title">It was never your $5,000</h2>
+  <p>The phantom is persuasive because it compares the best version of a trade you did not take to the worst version of a day you are still living in.</p>
+  <p>Correcting the math will not end FOMO, and some mornings the honest number will still sting. But $200 you might have made is a lot less to carry into the next trade than $5,000 that never existed.</p>
+  <p><strong>Missing a trade is not a trading loss. Chasing it can become one.</strong></p>
+</div>
+
+<div class="prose-wrap">
+  <p class="section-eyebrow">MAKETZO TRADE REPLAY</p>
+  <h2 class="section-title">Put your phantom P&amp;L to the test</h2>
+  <p>Reconstruct the trade you missed using your normal position size, realistic entries and partial exits. Bring the fills you marked on your own chart, and Trade Replay does the math. See how much of that missed profit was opportunity, and how much was imagination.</p>
+  <p><a href="/trade-replay">Try MAKETZO Trade Replay for free</a></p>
+<figure class="blog-shot blog-shot-full"><a href="/trade-replay" data-cta-source="guide-screen-replay-2" data-cta-target="trade-replay"><img src="/assets/guides/trade-replay-2.webp?v=4" alt="Trade Replay testing how to scale out: five fills with position, average cost and profit on each row, and two charts." width="1524" height="1560" loading="lazy" decoding="async"></a><figcaption>Practice scaling in and out on a past chart, and see what each fill would have earned.</figcaption></figure>
+</div>
       <div class="blog-fig-clear" aria-hidden="true"></div>
-      <p class="blog-credit">Photo by Anne Nygård on Unsplash &middot; Photo by Sugarman Joe on Unsplash</p>
+      <p class="blog-credit">Photo by Sugarman Joe on Unsplash</p>
       <aside class="blog-author-card">
         
         <div>
@@ -404,7 +485,7 @@ footer { background: var(--mk-obsidian-950); border-top: var(--mk-border-hairlin
       <div class="blog-share-row">
         <p class="blog-share-row__ask">Know a trader who needs this?</p>
         <div class="mk-share blog-share">
-          <button class="mk-share__trigger" type="button" data-share-source="blog-missed-trade-phantom-size" data-share-title="The missed trade is priced at a size you would never trade" data-share-url="https://maketzo.co/blog/missed-trade-phantom-size" data-share-text="FOMO is arithmetic. You take the move you skipped at maximum size, with perfect fills, then chase a real loss to repay an imaginary one." data-share-subject="The missed trade is priced at a size you would never trade" aria-haspopup="dialog">
+          <button class="mk-share__trigger" type="button" data-share-source="blog-missed-trade-phantom-size" data-share-title="You're chasing money that never existed" data-share-url="https://maketzo.co/blog/missed-trade-phantom-size" data-share-text="FOMO is arithmetic. You calculate the move you missed at maximum size, with perfect fills, then risk real money to recover an imaginary loss." data-share-subject="You're chasing money that never existed" aria-haspopup="dialog">
             <svg class="mk-share__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
             <span>Share with a trading friend</span>
           </button>
