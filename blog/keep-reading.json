@@ -66,6 +66,11 @@
    "low-float-arguments-not-levels",
    "hands-take-trades-brain-vetoed"
   ],
+  "cant-sit-out-still-watching": [
+   "cut-size-after-loss",
+   "profitable-or-right",
+   "stop-chasing-your-best-day"
+  ],
   "clean-entry-decided-before-setup": [
    "random-trades-dont-feel-random",
    "perfect-entry-before-the-click",
