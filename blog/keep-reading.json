@@ -117,8 +117,8 @@
    "strategy-or-mood-random-trading"
   ],
   "float-rotation-is-the-trade": [
+   "low-float-only-an-hour",
    "why-is-a-stock-up-premarket-with-no",
-   "how-do-you-use-the-investors-underground-chat",
    "nobody-rolls-cold-pre-market"
   ],
   "fomo-bill-three-trades-later": [
@@ -245,6 +245,11 @@
    "last-twenty-trades-real-strategy",
    "clean-entry-decided-before-setup",
    "random-trades-dont-feel-random"
+  ],
+  "low-float-only-an-hour": [
+   "float-rotation-is-the-trade",
+   "cant-sit-out-still-watching",
+   "cut-size-after-loss"
   ],
   "low-float-punishes-size-not-thesis": [
    "small-loss-complete-trade",
