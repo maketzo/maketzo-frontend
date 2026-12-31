@@ -27,7 +27,7 @@
    "trading-operating-system-not-motivation"
   ],
   "best-trade-you-skipped": [
-   "second-entry-different-trade",
+   "skip-trade-you-didnt-see",
    "why-winning-traders-skip-trades",
    "winning-traders-skip-more-trades"
   ],
@@ -692,7 +692,7 @@
    "clean-entry-decided-before-setup"
   ],
   "winning-traders-skip-more-trades": [
-   "second-entry-different-trade",
+   "skip-trade-you-didnt-see",
    "best-trade-you-skipped",
    "edge-is-the-trades-you-skip"
   ],
