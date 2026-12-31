@@ -302,8 +302,8 @@
    "winner-cut-short-overtrading"
   ],
   "no-trade-hardest-position": [
+   "skip-trade-you-didnt-see",
    "second-entry-different-trade",
-   "edge-is-the-trades-you-skip",
    "the-trade-you-dont-take-gaha"
   ],
   "nobody-journals-skipped-trade": [
@@ -562,8 +562,8 @@
    "fomo-narrows-vision-missed-trade"
   ],
   "the-trade-you-dont-take": [
+   "skip-trade-you-didnt-see",
    "second-entry-different-trade",
-   "no-trade-hardest-position",
    "best-trade-you-skipped"
   ],
   "the-trade-you-dont-take-3pj6": [
