@@ -442,7 +442,7 @@
    "the-hardest-trade-is-no-trade"
   ],
   "second-entry-different-trade": [
-   "why-winning-traders-skip-trades",
+   "skip-trade-you-didnt-see",
    "the-trade-you-dont-take-gaha",
    "edge-is-the-trades-you-skip"
   ],
@@ -460,6 +460,11 @@
    "mental-stops-are-candidates",
    "bigger-clip-different-trade",
    "small-losses-keep-you-dangerous"
+  ],
+  "skip-trade-you-didnt-see": [
+   "winning-traders-skip-more-trades",
+   "best-trade-you-skipped",
+   "no-trade-hardest-position"
   ],
   "small-account-discipline-harder": [
    "rules-dont-fail-discipline-does",
@@ -672,7 +677,7 @@
    "survive-by-losing-small"
   ],
   "why-winning-traders-skip-trades": [
-   "second-entry-different-trade",
+   "skip-trade-you-didnt-see",
    "no-trade-hardest-position",
    "the-trade-you-dont-take"
   ],
